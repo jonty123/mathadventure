@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State Test Practice — Learning Adventure</title>
+<script src="g3-math-items.js"></script>
+<style>
+:root { --z:1; --teal:#1f6f7a; --teal-d:#174f57; --green:#2e9e5b; --bg:#fff; --fg:#111; --muted:#5d6b73; --line:#cfd8dc; --panel:#f4f8f9; --sel:#d7ecf0; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family: "Segoe UI", Verdana, Arial, sans-serif; background:#e8f1f3; color:var(--fg); }
+button { font-family:inherit; cursor:pointer; }
+.hidden { display:none !important; }
+
+/* ── color contrast themes (apply to test area) ── */
+body.c-rose  .item-area, body.c-rose  .stage { --bg:#ffe4ec; --fg:#000; }
+body.c-yb    .item-area, body.c-yb    .stage { --bg:#0b2a6f; --fg:#ffe34d; --line:#ffe34d; }
+body.c-rev   .item-area, body.c-rev   .stage { --bg:#000; --fg:#fff; --line:#bbb; }
+body.f-dys .item-area { font-family: Verdana, Tahoma, sans-serif; letter-spacing:.05em; word-spacing:.12em; line-height:1.7; }
+
+/* ── landing pages ── */
+.page { max-width:860px; margin:30px auto; background:#fff; border-radius:14px; box-shadow:0 6px 24px rgba(0,0,0,.12); overflow:hidden; }
+.page-head { background:linear-gradient(90deg,#1f6f7a,#2e9e5b); color:#fff; padding:18px 26px; display:flex; align-items:center; justify-content:space-between; }
+.page-head h1 { font-size:1.45em; font-weight:600; }
+.page-head a { color:#fff; font-size:.9em; }
+.page-body { padding:24px 28px; }
+.page-body h2 { color:var(--teal); font-weight:500; font-size:1.9em; margin-bottom:10px; }
+.page-body p { margin:8px 0; line-height:1.5; }
+.btn { background:var(--teal); color:#fff; border:none; border-radius:24px; padding:11px 26px; font-size:1em; }
+.btn:hover { background:var(--teal-d); }
+.btn.alt { background:#fff; color:var(--teal); border:2px solid var(--teal); }
+.btn.green { background:var(--green); }
+.btn-row { display:flex; gap:12px; flex-wrap:wrap; margin-top:18px; }
+.card-test { border:2px solid var(--line); border-radius:12px; padding:16px 18px; margin:14px 0; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.card-test .t { font-weight:600; font-size:1.1em; }
+.card-test .s { color:var(--muted); font-size:.9em; }
+.soon { opacity:.55; }
+table.hist { width:100%; border-collapse:collapse; margin-top:8px; font-size:.95em; }
+table.hist th, table.hist td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; }
+table.hist th { color:var(--muted); font-weight:600; }
+.set-row { display:grid; grid-template-columns:200px 1fr; align-items:center; gap:10px; padding:12px 0; border-bottom:1px solid var(--line); }
+.set-row select { padding:8px; font-size:1em; border-radius:6px; border:1px solid #9bb; min-width:220px; }
+.sec-title { color:var(--teal); font-size:1.1em; margin-top:16px; font-weight:600; }
+
+/* ── TEST SHELL ── */
+#shell { position:fixed; inset:0; display:flex; flex-direction:column; background:#fff; }
+.topbar { display:flex; align-items:center; gap:10px; padding:4px 8px; font-size:13px; border-bottom:1px solid #ddd; background:#f9fbfb; }
+.topbar .items-btn { border:1px solid #888; background:#fff; border-radius:4px; padding:2px 8px; font-size:13px; }
+.progress { width:130px; height:12px; border:1px solid #555; border-radius:2px; overflow:hidden; background:#fff; }
+.progress > div { height:100%; background:#1d4f8c; width:0; transition:width .3s; }
+.topbar .who { color:#333; } .topbar .spacer { flex:1; }
+.sq-btn { width:24px; height:22px; border:1px solid #888; border-radius:3px; background:#fff; font-weight:700; font-size:13px; }
+.sq-btn.pause { background:#ffd9a6; }
+.toolbar { display:flex; align-items:flex-start; gap:6px; padding:6px 10px 2px; border-bottom:2px dotted #8fd3e8; }
+.tool { display:flex; flex-direction:column; align-items:center; font-size:11px; color:#333; background:none; border:none; width:52px; }
+.tool .ic { width:30px; height:30px; border-radius:50%; border:2px solid var(--green); display:flex; align-items:center; justify-content:center; font-size:15px; color:var(--green); background:#fff; margin-bottom:2px; }
+.tool.primary .ic { background:var(--teal); border-color:var(--teal); color:#fff; }
+.tool:disabled { opacity:.35; cursor:default; }
+.tool.on .ic { background:var(--green); color:#fff; }
+.toolbar .spacer { flex:1; }
+
+.items-menu { position:absolute; top:26px; left:6px; z-index:50; background:#fff; border:1px solid #999; box-shadow:0 4px 18px rgba(0,0,0,.25); padding:10px; display:grid; grid-template-columns:repeat(8, 64px); gap:6px; border-radius:6px; }
+.pill { border:1px solid #aaa; border-radius:14px; background:#fff; padding:4px 0; font-size:13px; position:relative; }
+.pill.cur { background:#111; color:#fff; }
+.pill.unans::after { content:''; position:absolute; top:-3px; right:-3px; width:9px; height:9px; border-radius:50%; background:#e67e22; }
+.pill.flag::before { content:'⚑'; color:#c0392b; position:absolute; left:4px; top:2px; font-size:12px; }
+
+.stage { flex:1; overflow:auto; background:var(--bg); color:var(--fg); position:relative; }
+.item-area { max-width:1000px; margin:0 auto; padding:26px 20px 140px; font-size:calc(18px * var(--z)); background:var(--bg); color:var(--fg); }
+.item-head { display:flex; align-items:flex-end; border-bottom:1px solid #6aa0ad; margin-bottom:22px; position:relative; }
+.qnum { background:var(--teal); color:#fff; font-weight:700; font-size:1.25em; padding:6px 10px; min-width:38px; text-align:center; }
+.saved { font-size:11px; color:var(--muted); padding:0 8px 2px; }
+.item-menu-btn { position:absolute; right:0; bottom:6px; width:34px; height:30px; border-radius:50%; border:1px solid #888; background:#fff; font-size:16px; }
+.ctx { position:absolute; right:0; top:100%; background:#fff; border:1px solid #aaa; box-shadow:0 4px 16px rgba(0,0,0,.2); z-index:40; min-width:190px; color:#111; font-size:15px; }
+.ctx div { padding:9px 14px; cursor:pointer; } .ctx div:hover { background:#eef6f8; }
+.flag-badge { color:#c0392b; font-size:14px; margin-left:8px; padding-bottom:4px; }
+
+.stem p, .stem ul { margin:0 0 16px; line-height:1.55; } .stem ul { padding-left:28px; } .stem li { margin:6px 0; }
+.stem .big { font-size:1.15em; } .stem .row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.stem .hint-small { font-size:.85em; color:var(--muted); }
+.tbl-title { font-weight:700; text-align:center; max-width:330px; }
+.data-table { border-collapse:collapse; margin:4px 0 16px; } .data-table th, .data-table td { border:2px solid var(--fg); padding:6px 18px; text-align:center; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:.85em; line-height:1.05; margin:0 2px; }
+.frac > span:first-child { border-bottom:1.5px solid currentColor; padding:0 2px; }
+.blank-box { display:inline-block; width:.9em; height:.9em; border:1.5px solid currentColor; vertical-align:middle; margin:0 3px; }
+.svgwrap svg text { fill:currentColor; }
+svg { max-width:100%; }
+
+.split { display:grid; grid-template-columns: minmax(240px, 34%) 1fr; gap:28px; }
+.split .item-head { grid-column:1; }
+
+/* choices */
+.choice { display:flex; align-items:center; gap:14px; border:1px solid #d5dde0; border-radius:4px; padding:12px 16px; margin:10px 0; max-width:560px; cursor:pointer; background:var(--bg); }
+.choice:hover { border-color:#6aa0ad; }
+.choice.sel { border:2px solid #1d4f8c; background:var(--sel); color:#111; }
+.choice .letter { width:22px; height:22px; border:1.5px solid currentColor; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex:none; }
+.choice.sel .letter { background:#111; color:#fff; }
+.choice .box { width:18px; height:18px; border:1.5px solid currentColor; border-radius:3px; flex:none; display:flex; align-items:center; justify-content:center; font-size:14px; }
+
+/* match table */
+table.match { border-collapse:collapse; margin:6px 0; }
+table.match td, table.match th { border:1px solid #bbb; padding:6px 12px; text-align:center; font-size:1.05em; }
+table.match .mcell { cursor:pointer; width:46px; } table.match .mcell span { display:inline-block; width:18px; height:18px; border:1.5px solid #555; border-radius:3px; line-height:16px; font-size:14px; }
+table.match .mcell.on span { background:#1d4f8c; color:#fff; }
+
+/* equation editor + keypad */
+.eq-box { border:1px solid #888; border-radius:4px; min-height:46px; padding:6px 10px; font-family: "Times New Roman", serif; font-size:1.25em; background:#fff; color:#111; cursor:text; display:flex; align-items:center; flex-wrap:wrap; max-width:560px; }
+.eq-box.focus { outline:2px solid #6ab7d0; }
+.eq-box .caret { display:inline-block; width:1.5px; height:1.1em; background:#111; animation:blink 1s step-end infinite; margin:0 1px; }
+@keyframes blink { 50% { opacity:0; } }
+.eq-frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 3px; }
+.eq-frac .n { border-bottom:1.5px solid #111; padding:0 3px; min-width:14px; text-align:center; min-height:1em; }
+.eq-frac .d { padding:0 3px; min-width:14px; text-align:center; min-height:1em; }
+.eq-slot-empty { display:inline-block; width:.7em; height:.9em; background:#ccc; vertical-align:middle; }
+.keypad { border:1px solid #9cc9d6; border-radius:4px; max-width:560px; margin-top:6px; background:#fff; color:#111; }
+.kp-nav { display:flex; gap:10px; padding:6px 8px; background:#f2f4f5; border-bottom:1px solid #ddd; }
+.kp-nav button { width:30px; height:24px; border-radius:12px; border:1px solid #555; background:#fff; font-size:13px; }
+.kp-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; padding:6px; max-width:330px; }
+.kp-grid.ops { grid-template-columns:repeat(7, 1fr); max-width:none; }
+.kp-grid button { height:34px; border:1px solid #bbb; background:#fff; border-radius:2px; font-family:"Times New Roman",serif; font-size:17px; }
+.kp-grid button:hover { background:#eef6f8; }
+.kp-grid .blank { border:none; background:none; pointer-events:none; }
+.docked { position:fixed; left:0; right:0; bottom:0; z-index:60; background:#fff; border-top:1px solid #aaa; box-shadow:0 -4px 14px rgba(0,0,0,.15); max-width:none; margin:0; }
+.docked .kp-close { margin-left:auto; border-radius:50%; width:24px; }
+.inline-box { display:inline-flex; align-items:center; border:1px solid #888; border-radius:4px; min-width:90px; height:32px; vertical-align:middle; background:#fff; color:#111; padding:0 4px; cursor:pointer; margin:0 4px; }
+.inline-box .eq-box { border:none; min-height:0; padding:0 2px; font-size:1em; flex:1; }
+.inline-box .kbd { font-size:14px; opacity:.7; padding-left:4px; }
+select.dd { font-size:.95em; padding:4px 6px; min-width:150px; border:1px solid #888; border-radius:4px; background:#eee; color:#111; margin:0 4px; }
+
+/* interactive canvases */
+.ia { user-select:none; touch-action:none; }
+.ia-box { border:1px solid #1d4f8c; display:inline-block; background:#fff; color:#111; }
+.fm-controls { display:flex; align-items:center; gap:14px; margin:12px 0 18px; font-size:1em; }
+.fm-controls .rb { width:34px; height:34px; border-radius:50%; background:var(--teal); color:#fff; border:none; font-size:18px; font-weight:700; }
+.fm-controls .cnt { width:30px; text-align:center; color:var(--muted); font-weight:700; }
+.fm-controls .reset { background:var(--teal); color:#fff; border:none; padding:6px 12px; font-size:.95em; }
+.nld-wrap { position:relative; width:520px; height:300px; border:1px solid #1d4f8c; background:#fff; color:#111; }
+.nld-tray { position:absolute; left:0; right:0; bottom:0; height:84px; background:#d7d7d7; }
+.nld-chip { position:absolute; width:46px; text-align:center; cursor:grab; font-size:17px; touch-action:none; }
+.nld-chip .arr { color:#1565e0; font-size:24px; line-height:20px; }
+.nld-chip.placed { border:1.5px solid #1d4f8c; background:#fff; }
+.status-line { border:1px solid #c7dde3; min-height:24px; font-size:12px; padding:4px 6px; color:#1d4f8c; margin-top:4px; max-width:520px; }
+
+/* line reader */
+#lineReader { position:fixed; left:0; right:0; height:40px; pointer-events:none; background:rgba(255,235,59,.25); border-top:2px solid #f1c40f; border-bottom:2px solid #f1c40f; z-index:30; }
+
+/* modals */
+.overlay { position:fixed; inset:0; background:rgba(40,40,40,.55); display:flex; align-items:center; justify-content:center; z-index:100; }
+.modal { background:#fff; border-radius:4px; display:flex; max-width:560px; width:92%; box-shadow:0 8px 28px rgba(0,0,0,.35); }
+.modal .bar { width:80px; background:var(--teal); color:#fff; display:flex; align-items:flex-start; justify-content:center; padding-top:18px; font-size:34px; border-right:6px solid #2bb3e8; }
+.modal .body { padding:18px 20px; flex:1; }
+.modal h3 { margin-bottom:8px; } .modal p { margin:6px 0; line-height:1.45; }
+.modal textarea { width:100%; height:160px; font-size:15px; padding:8px; }
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#333; color:#fff; padding:8px 18px; border-radius:20px; z-index:120; font-size:14px; }
+
+/* review page */
+.review-wrap { max-width:640px; margin:30px auto; background:#fff; border-radius:10px; box-shadow:0 4px 18px rgba(0,0,0,.15); overflow:hidden; color:#111; }
+.review-wrap h2 { font-size:2em; color:#1b2a5a; padding:20px 22px 10px; background:#f3fafb; border-bottom:1px solid #b7d4db; }
+.review-grid { display:grid; grid-template-columns:repeat(10, 1fr); gap:8px; padding:14px 18px; }
+.review-foot { display:flex; gap:18px; align-items:center; padding:18px 22px; border-top:1px solid #b7d4db; }
+
+/* results */
+.score-hero { display:flex; gap:24px; align-items:center; background:#f3fafb; border:1px solid #cfe3e8; border-radius:12px; padding:18px; margin:10px 0 16px; }
+.score-big { font-size:2.6em; font-weight:700; color:var(--teal); }
+.topic-row { display:grid; grid-template-columns:200px 1fr 70px; align-items:center; gap:10px; margin:7px 0; font-size:.95em; }
+.topic-bar { height:14px; background:#e5ecee; border-radius:7px; overflow:hidden; } .topic-bar > div { height:100%; background:var(--green); }
+.rev-card { border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:12px 0; }
+.rev-card.bad { border-left:6px solid #d35400; } .rev-card.good { border-left:6px solid var(--green); }
+.rev-card .hdr { display:flex; justify-content:space-between; font-weight:600; margin-bottom:8px; }
+.rev-card .stem { font-size:15px; } .rev-card .stem svg { max-height:200px; }
+.ans-line { margin:4px 0; font-size:.95em; } .ans-line b { display:inline-block; width:120px; }
+.explain { background:#fff8e6; border-radius:8px; padding:10px 12px; margin-top:8px; font-size:.95em; line-height:1.45; }
+.filter-row { display:flex; gap:10px; margin:10px 0; }
+@media (max-width: 760px) { .split { grid-template-columns:1fr; } .items-menu { grid-template-columns:repeat(5,52px); } .nld-wrap { transform:scale(.7); transform-origin:left top; } }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HOME ═══════════ -->
+<section id="pgHome" class="page">
+  <div class="page-head"><h1>🏁 State Test Practice</h1><a href="../index.html">← Back to Learning Adventure</a></div>
+  <div class="page-body">
+    <h2>Your Tests</h2>
+    <p id="whoLine"></p>
+    <div id="noStudent" class="hidden">
+      <p>Please go back to the Learning Adventure home page and enter your name first, so your scores can be saved.</p>
+      <div class="btn-row"><a class="btn" href="../index.html" style="text-decoration:none">Go to home page</a></div>
+    </div>
+    <div id="testList"></div>
+    <div class="sec-title">📈 My past results</div>
+    <div id="historyBox"><p class="s">Loading…</p></div>
+  </div>
+</section>
+
+<!-- ═══════════ SETTINGS ═══════════ -->
+<section id="pgSettings" class="page hidden">
+  <div class="page-head"><h1>Choose Settings</h1></div>
+  <div class="page-body">
+    <p>Review the test settings. You can change the options if you need to.</p>
+    <div class="sec-title" id="setTitle"></div>
+    <div class="sec-title">👁 Visual Tools</div>
+    <div class="set-row"><label for="sContrast">Color Contrast</label>
+      <select id="sContrast"><option value="">Black on White (default)</option><option value="c-rose">Black on Rose</option><option value="c-yb">Yellow on Blue</option><option value="c-rev">Reverse Contrast</option></select></div>
+    <div class="set-row"><label for="sZoom">Zoom</label>
+      <select id="sZoom"><option value="1">1X (default)</option><option value="1.2">1.2X</option><option value="1.4">1.4X</option><option value="1.7">1.7X</option><option value="2">2X</option></select></div>
+    <div class="sec-title">🎯 Focus Tools</div>
+    <div class="set-row"><label for="sFont">Easy-Read Font</label><select id="sFont"><option value="">Off</option><option value="f-dys">On</option></select></div>
+    <div class="set-row"><label for="sLine">Line Reader</label><select id="sLine"><option value="">Off</option><option value="1">On</option></select></div>
+    <div class="btn-row"><button class="btn" id="btnSettingsOK">Select</button><button class="btn alt" id="btnSettingsBack">Go Back</button></div>
+  </div>
+</section>
+
+<!-- ═══════════ INSTRUCTIONS ═══════════ -->
+<section id="pgInstr" class="page hidden">
+  <div class="page-head"><h1>Instructions and Help</h1></div>
+  <div class="page-body">
+    <p>You may select the <b>?</b> button to see this help at any time during your test.</p>
+    <div class="sec-title">Things to keep in mind</div>
+    <ul style="padding-left:24px;line-height:1.8">
+      <li>Take as much time as you need — this test is not timed.</li>
+      <li>Answer every question as best you can. You can go back to any question.</li>
+      <li>Use <b>⚑ Mark for Review</b> (in the ☰ menu on each question) if you want to come back to it.</li>
+      <li>Use the on-screen keypad to type answers. Use the <b>▭/▭</b> key to make a fraction.</li>
+      <li>When you finish, check the review page, then press <b>Submit Test</b>.</li>
+    </ul>
+    <div class="btn-row"><button class="btn green" id="btnBegin">Begin Test Now</button></div>
+  </div>
+</section>
+
+<!-- ═══════════ TEST SHELL ═══════════ -->
+<div id="shell" class="hidden">
+  <div class="topbar">
+    <button class="items-btn" id="btnItems">Items ▾</button>
+    <div class="progress"><div id="progFill"></div></div><span id="progPct">0%</span>
+    <span id="shellTitle" style="font-weight:600"></span><span class="who" id="shellWho"></span>
+    <span class="spacer"></span>
+    <button class="sq-btn" id="btnHelp" title="Help">?</button>
+    <button class="sq-btn pause" id="btnPause" title="Pause">Ⅱ</button>
+  </div>
+  <div class="toolbar">
+    <button class="tool" id="btnBack"><span class="ic">←</span>Back</button>
+    <button class="tool primary" id="btnNext"><span class="ic">→</span>Next</button>
+    <button class="tool" id="btnSave"><span class="ic">💾</span>Save</button>
+    <span class="spacer"></span>
+    <button class="tool" id="btnLine"><span class="ic">▤</span>Line Reader</button>
+    <button class="tool" id="btnNotes"><span class="ic">✎</span>Notes</button>
+    <button class="tool" id="btnZoomOut"><span class="ic">－</span>Zoom Out</button>
+    <button class="tool" id="btnZoomIn"><span class="ic">＋</span>Zoom In</button>
+  </div>
+  <div id="itemsMenu" class="items-menu hidden"></div>
+  <div class="stage" id="stage"><div class="item-area" id="itemArea"></div></div>
+  <div id="dockHost"></div>
+</div>
+<div id="lineReader" class="hidden"></div>
+
+<!-- ═══════════ REVIEW PAGE ═══════════ -->
+<section id="pgReview" class="hidden" style="padding:10px">
+  <div class="review-wrap">
+    <h2>You reached the end of the test!</h2>
+    <p style="padding:10px 22px 0">To review an answer, select its question number. A ⚑ flag shows questions you marked for review, and an orange dot shows questions with no answer yet.</p>
+    <div class="review-grid" id="reviewGrid"></div>
+    <div class="review-foot"><button class="btn" id="btnSubmit">Submit Test</button>
+      <div style="font-size:.95em">Finish and submit your test. You will <i>not</i> be able to change your answers after you submit.</div></div>
+    <div style="padding:0 22px 18px"><button class="btn alt" id="btnBackToTest">← Back to the test</button></div>
+  </div>
+</section>
+
+<!-- ═══════════ RESULTS ═══════════ -->
+<section id="pgResults" class="page hidden">
+  <div class="page-head"><h1>Your Results</h1><a href="#" id="lnkHome">Done</a></div>
+  <div class="page-body" id="resultsBody"></div>
+</section>
+
+<div id="modalHost"></div>
+
+<script type="module">
+
+const PARENT_EMAIL = 'jonty123@gmail.com';
+const ENCRYPTED_CONFIG = "NkMVGCgvExxMTlczLEhRYU0RUhdKPDw5BhNRGxAdIQ0RKRclOQEXJ0JcZHlnUBREFkRpSVtAOBUcLC4JFwwAVk9QCFNEWlkyAgoRSE15UxsZYwcdGiQGFxYLFQUCS1FfXxZ/RxMACh4uBg1oKUNOSiwFAg0DFRIbBh8JAAIxXUFeRwc/CgtAKgQ2HSIPExFMTlcfBEZYX1U0DABfXEZ9B0EPKwgGDSMFBQAdABoABFVVHFUjFUFeRxkuFgpAKggaDxIBGAELBjwWRwgSCgxgUltBU0xzXU4Qb01WCTEUPwFMTldDXwoIAQNrVlVKXUx8VENWKANOWiVTRVVYFhEUVwUGUVFnUFsXVkVzV1sNbwwRCTIRBAADERsGLFYSCBYUSDFCUSJ/NjEVByxWFQ==";
+function decryptConfig(enc, pass) { try { const d = atob(enc); let r = ''; for (let i = 0; i < d.length; i++) r += String.fromCharCode(d.charCodeAt(i) ^ pass.charCodeAt(i % pass.length)); return JSON.parse(r); } catch (e) { return null; } }
+
+let db = null, collection, addDoc, getDocs, query, where;
+const dbReady = (async () => {
+  try {
+    const cfg = decryptConfig(ENCRYPTED_CONFIG, 'MathAdventure2024SecretKey!'); if (!cfg) return;
+    const appMod = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js');
+    const fs = await import('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js');
+    ({ collection, addDoc, getDocs, query, where } = fs);
+    db = fs.getFirestore(appMod.initializeApp(cfg));
+  } catch (e) { db = null; }
+})();
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const student = { name: localStorage.getItem('mathapp-student-name'), id: localStorage.getItem('mathapp-student-id') };
+const BANKS = window.STATE_TEST_BANKS;
+const TESTS = [
+  { key: 'g3-math', title: 'Grade 3 Math Practice Test', desc: '31 questions · not timed · new questions every time' },
+  { key: 'g3-ela-reading', title: 'Grade 3 ELA Reading Practice Test', desc: 'Coming soon', soon: true },
+  { key: 'g3-ela-writing', title: 'Grade 3 ELA Writing Practice Test', desc: 'Coming soon', soon: true }
+];
+
+// ═══════════════════ state ═══════════════════
+let S = null;          // current session {bank, seed, resp, flags, notes, idx, elapsed, settings, startedAt, savedAt}
+let ITEMS = [];
+let BANK = null;
+let timerHandle = null, paused = false;
+const progKey = (bankKey) => `stp-inprogress-${bankKey}-${student.id}`;
+const histKey = () => `stp-history-${student.id}`;
+
+function show(id) { ['pgHome', 'pgSettings', 'pgInstr', 'pgReview', 'pgResults'].forEach((p) => $(p).classList.toggle('hidden', p !== id)); $('shell').classList.toggle('hidden', id !== 'shell'); document.body.style.overflow = id === 'shell' ? 'hidden' : ''; if (id !== 'shell') $('lineReader').classList.add('hidden'); }
+function toast(msg) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 1600); }
+function persist() { if (!S) return; S.savedAt = Date.now(); localStorage.setItem(progKey(S.bank), JSON.stringify(S)); }
+
+// ═══════════════════ HOME ═══════════════════
+function renderHome() {
+  show('pgHome');
+  if (!student.name || !student.id) { $('noStudent').classList.remove('hidden'); $('whoLine').textContent = ''; $('testList').innerHTML = ''; $('historyBox').innerHTML = ''; return; }
+  $('whoLine').innerHTML = `Student: <b>${esc(student.name)}</b> · Grade 3`;
+  $('testList').innerHTML = TESTS.map((t) => {
+    const ip = !t.soon && localStorage.getItem(progKey(t.key));
+    return `<div class="card-test ${t.soon ? 'soon' : ''}"><div><div class="t">${t.title}</div><div class="s">${t.desc}</div></div>
+      <div class="btn-row" style="margin:0">${t.soon ? '' : (ip ? `<button class="btn green" data-resume="${t.key}">Resume</button><button class="btn alt" data-start="${t.key}">Start New</button>` : `<button class="btn" data-start="${t.key}">Start</button>`)}</div></div>`;
+  }).join('');
+  $('testList').querySelectorAll('[data-start]').forEach((b) => b.onclick = () => { const k = b.dataset.start; if (localStorage.getItem(progKey(k)) && !confirm('Start a brand-new test? Your unfinished test will be thrown away.')) return; newSession(k); });
+  $('testList').querySelectorAll('[data-resume]').forEach((b) => b.onclick = () => resumeSession(b.dataset.resume));
+  loadHistory();
+}
+
+async function loadHistory() {
+  await Promise.race([dbReady, new Promise((r) => setTimeout(r, 4000))]);
+  const local = JSON.parse(localStorage.getItem(histKey()) || '[]');
+  let rows = local.slice();
+  if (db && student.id && !student.id.startsWith('local-')) {
+    try {
+      const snap = await Promise.race([getDocs(query(collection(db, 'submissions'), where('studentId', '==', student.id), where('category', '==', 'State Test Practice'))), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))]);
+      const remote = snap.docs.map((d) => d.data());
+      const seen = new Set(rows.map((r) => r.sessionId));
+      remote.forEach((r) => { if (!seen.has(r.sessionId)) rows.push(r); });
+    } catch (e) { /* offline: local only */ }
+  }
+  rows.sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''));
+  if (!rows.length) { $('historyBox').innerHTML = '<p class="s" style="color:#5d6b73">No tests finished yet. Your scores will show up here.</p>'; return; }
+  $('historyBox').innerHTML = `<table class="hist"><tr><th>Date</th><th>Test</th><th>Score</th><th>Time</th><th></th></tr>${rows.map((r, i) => `<tr>
+    <td>${new Date(r.completedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td>
+    <td>${esc(r.testTitle || r.difficulty || 'Practice test')}</td><td><b>${r.score}/${r.totalQuestions}</b> (${Math.round(100 * r.score / r.totalQuestions)}%)</td>
+    <td>${fmtTime(r.timeTaken || 0)}</td><td>${r.questions ? `<a href="#" data-hist="${i}">Review</a>` : ''}</td></tr>`).join('')}</table>`;
+  $('historyBox').querySelectorAll('[data-hist]').forEach((a) => a.onclick = (e) => { e.preventDefault(); renderResults(rows[+a.dataset.hist], true); });
+}
+const fmtTime = (s) => { const m = Math.floor(s / 60); return m ? `${m} min` : `${s} sec`; };
+
+// ═══════════════════ SESSION ═══════════════════
+function newSession(bankKey) {
+  S = { bank: bankKey, seed: (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0, resp: {}, flags: {}, notes: {}, idx: 0, elapsed: 0, settings: { contrast: '', zoom: 1, font: '', line: '' }, startedAt: new Date().toISOString(), sessionId: 'st-' + Date.now() };
+  BANK = BANKS[bankKey]; ITEMS = BANK.buildTest(S.seed);
+  openSettings();
+}
+function resumeSession(bankKey) {
+  S = JSON.parse(localStorage.getItem(progKey(bankKey)));
+  BANK = BANKS[bankKey]; ITEMS = BANK.buildTest(S.seed);
+  openSettings();
+}
+function openSettings() {
+  $('setTitle').textContent = BANK.title;
+  $('sContrast').value = S.settings.contrast; $('sZoom').value = String(S.settings.zoom); $('sFont').value = S.settings.font; $('sLine').value = S.settings.line;
+  show('pgSettings');
+}
+$('btnSettingsBack').onclick = () => renderHome();
+$('btnSettingsOK').onclick = () => {
+  S.settings = { contrast: $('sContrast').value, zoom: +$('sZoom').value, font: $('sFont').value, line: $('sLine').value };
+  applySettings(); persist(); show('pgInstr');
+};
+$('btnBegin').onclick = () => startShell();
+function applySettings() {
+  document.body.classList.remove('c-rose', 'c-yb', 'c-rev', 'f-dys');
+  if (S.settings.contrast) document.body.classList.add(S.settings.contrast);
+  if (S.settings.font) document.body.classList.add(S.settings.font);
+  document.documentElement.style.setProperty('--z', S.settings.zoom);
+  $('btnLine').classList.toggle('on', !!S.settings.line);
+}
+
+function startShell() {
+  show('shell');
+  $('shellTitle').textContent = BANK.title; $('shellWho').textContent = `  ${student.name}`;
+  paused = false; clearInterval(timerHandle); timerHandle = setInterval(() => { if (!paused) S.elapsed++; }, 1000);
+  renderItem();
+}
+
+// ═══════════════════ EQUATION EDITOR ═══════════════════
+class MathEditor {
+  constructor(state, onChange) {
+    this.t = state && state.t ? JSON.parse(JSON.stringify(state.t)) : [];
+    this.c = state && state.c ? { ...state.c } : { f: -1, part: null, pos: this.t.length };
+    this.hist = []; this.fut = []; this.onChange = onChange || (() => {}); this.el = null;
+  }
+  state() { return { t: this.t, c: this.c }; }
+  snap() { this.hist.push(JSON.stringify(this.state())); if (this.hist.length > 60) this.hist.shift(); this.fut = []; }
+  restore(js) { const s = JSON.parse(js); this.t = s.t; this.c = s.c; }
+  list() { return this.c.f < 0 ? this.t : this.t[this.c.f][this.c.part]; }
+  changed() { this.render(); this.onChange(this.state()); }
+  insert(ch) { this.snap(); this.list().splice(this.c.pos, 0, ch); this.c.pos++; this.changed(); }
+  insertFrac() {
+    this.snap();
+    if (this.c.f >= 0) { this.changed(); return; }
+    let k = this.c.pos; const pull = [];
+    while (k > 0 && typeof this.t[k - 1] === 'string' && /[0-9.]/.test(this.t[k - 1])) { pull.unshift(this.t[k - 1]); k--; }
+    this.t.splice(k, pull.length, { n: pull, d: [] });
+    this.c = pull.length ? { f: k, part: 'd', pos: 0 } : { f: k, part: 'n', pos: 0 };
+    this.changed();
+  }
+  right() {
+    const c = this.c;
+    if (c.f < 0) { if (c.pos < this.t.length) { const tok = this.t[c.pos]; if (typeof tok === 'object') this.c = { f: c.pos, part: 'n', pos: 0 }; else c.pos++; } }
+    else { const L = this.t[c.f][c.part]; if (c.pos < L.length) c.pos++; else if (c.part === 'n') this.c = { f: c.f, part: 'd', pos: 0 }; else this.c = { f: -1, part: null, pos: c.f + 1 }; }
+    this.render(); this.onChange(this.state());
+  }
+  left() {
+    const c = this.c;
+    if (c.f < 0) { if (c.pos > 0) { const tok = this.t[c.pos - 1]; if (typeof tok === 'object') this.c = { f: c.pos - 1, part: 'd', pos: tok.d.length }; else c.pos--; } }
+    else { if (c.pos > 0) c.pos--; else if (c.part === 'd') this.c = { f: c.f, part: 'n', pos: this.t[c.f].n.length }; else this.c = { f: -1, part: null, pos: c.f }; }
+    this.render(); this.onChange(this.state());
+  }
+  back() {
+    this.snap(); const c = this.c;
+    if (c.f < 0) { if (c.pos > 0) { this.t.splice(c.pos - 1, 1); c.pos--; } }
+    else {
+      const fr = this.t[c.f], L = fr[c.part];
+      if (c.pos > 0) { L.splice(c.pos - 1, 1); c.pos--; }
+      else if (c.part === 'd') { this.c = { f: c.f, part: 'n', pos: fr.n.length }; }
+      else { const keep = fr.n.concat(fr.d); this.t.splice(c.f, 1, ...keep); this.c = { f: -1, part: null, pos: c.f + fr.n.length }; }
+    }
+    this.changed();
+  }
+  undo() { if (!this.hist.length) return; this.fut.push(JSON.stringify(this.state())); this.restore(this.hist.pop()); this.changed(); }
+  redo() { if (!this.fut.length) return; this.hist.push(JSON.stringify(this.state())); this.restore(this.fut.pop()); this.changed(); }
+  text() { return this.t.map((x) => (typeof x === 'object' ? `${x.n.join('')}/${x.d.join('')}` : x)).join(''); }
+  expr() { return this.t.map((x) => (typeof x === 'object' ? `(${x.n.join('')}/${x.d.join('')})` : x)).join('').replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-'); }
+  render() {
+    if (!this.el) return;
+    const c = this.c, caret = '<span class="caret"></span>', focused = this.el.classList.contains('focus');
+    const seg = (L, isCur) => { let h = ''; for (let i = 0; i <= L.length; i++) { if (isCur && focused && i === c.pos) h += caret; if (i < L.length) h += esc(L[i]); } return h || (isCur && focused ? '' : '<span class="eq-slot-empty"></span>'); };
+    let h = '';
+    for (let i = 0; i <= this.t.length; i++) {
+      if (c.f < 0 && focused && i === c.pos) h += caret;
+      if (i === this.t.length) break;
+      const tok = this.t[i];
+      if (typeof tok === 'object') h += `<span class="eq-frac"><span class="n">${seg(tok.n, c.f === i && c.part === 'n')}</span><span class="d">${seg(tok.d, c.f === i && c.part === 'd')}</span></span>`;
+      else h += `<span>${esc(tok)}</span>`;
+    }
+    this.el.innerHTML = h || (focused ? caret : '&nbsp;');
+  }
+  key(e) {
+    const k = e.key;
+    if (/^[0-9.]$/.test(k)) this.insert(k);
+    else if (k === '/') this.insertFrac();
+    else if (k === 'Backspace') this.back();
+    else if (k === 'ArrowRight') this.right(); else if (k === 'ArrowLeft') this.left();
+    else if (this.ops && '+-*=<>()'.includes(k)) this.insert({ '-': '−', '*': '×' }[k] || k);
+    else if (this.variable && k.toLowerCase() === this.variable) this.insert(this.variable);
+    else return; e.preventDefault();
+  }
+}
+let activeEditor = null;
+function focusEditor(ed) {
+  if (activeEditor && activeEditor !== ed && activeEditor.el) { activeEditor.el.classList.remove('focus'); activeEditor.render(); }
+  activeEditor = ed; if (ed && ed.el) { ed.el.classList.add('focus'); ed.render(); }
+}
+document.addEventListener('keydown', (e) => { if (!$('shell').classList.contains('hidden') && activeEditor && !document.querySelector('.overlay')) activeEditor.key(e); });
+
+function keypadHTML(opts = {}) {
+  const nav = `<div class="kp-nav"><button data-k="left" title="Move left">⬅</button><button data-k="right" title="Move right">➡</button><button data-k="undo" title="Undo">↶</button><button data-k="redo" title="Redo">↷</button><button data-k="back" title="Delete">⌫</button>${opts.docked ? '<button class="kp-close" data-k="close" title="Close">✕</button>' : ''}</div>`;
+  const fracBtn = '<button data-k="frac" title="Fraction"><span class="frac" style="font-size:11px"><span>▢</span><span>▢</span></span></button>';
+  if (!opts.ops) return nav + `<div class="kp-grid">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '.'].map((d) => `<button data-k="${d}">${d}</button>`).join('')}${fracBtn}</div>`;
+  const v = opts.variable ? `<button data-k="${opts.variable}"><i>${opts.variable}</i></button>` : '<button class="blank"></button>';
+  const rows = [['1', '2', '3', 'VAR', 'blank', 'blank', 'blank'], ['4', '5', '6', '+', '−', '×', '÷'], ['7', '8', '9', '<', '=', '>', 'blank'], ['0', '.', 'FRAC', '()', 'blank', 'blank', 'blank']];
+  return nav + `<div class="kp-grid ops">${rows.flat().map((k) => k === 'VAR' ? v : k === 'FRAC' ? fracBtn : k === 'blank' ? '<button class="blank"></button>' : `<button data-k="${k}">${k}</button>`).join('')}</div>`;
+}
+function wireKeypad(root, getEd, onClose) {
+  root.querySelectorAll('button[data-k]').forEach((b) => b.addEventListener('mousedown', (e) => e.preventDefault()));
+  root.querySelectorAll('button[data-k]').forEach((b) => b.onclick = () => {
+    const k = b.dataset.k, ed = getEd(); if (k === 'close') { onClose && onClose(); return; } if (!ed) return;
+    if (!ed.el.classList.contains('focus')) focusEditor(ed);
+    if (k === 'left') ed.left(); else if (k === 'right') ed.right(); else if (k === 'undo') ed.undo(); else if (k === 'redo') ed.redo(); else if (k === 'back') ed.back();
+    else if (k === 'frac') ed.insertFrac(); else if (k === '()') { ed.insert('('); ed.insert(')'); ed.left(); } else ed.insert(k);
+  });
+}
+function editorAns(state) { if (!state) return null; const e = new MathEditor(state); const text = e.text(); return text ? { text, expr: e.expr() } : null; }
+
+// ═══════════════════ ITEM RENDERING ═══════════════════
+function getResp(i) { return S.resp[i]; }
+function setResp(i, v) { S.resp[i] = v; S.lastSaved = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); persist(); updateProgress(); const sv = document.querySelector('.saved'); if (sv) sv.textContent = 'Last Saved: ' + S.lastSaved; }
+function isAnswered(it, r) {
+  if (r == null) return false;
+  switch (it.type) {
+    case 'numpad': return !!editorAns(r);
+    case 'mcq': return r != null;
+    case 'multi': return Array.isArray(r) && r.length > 0;
+    case 'match': return Object.keys(r).length > 0;
+    case 'cloze': case 'inline': return Object.keys(r.dd || {}).length + Object.values(r.box || {}).filter((b) => editorAns(b)).length > 0;
+    case 'nlplot': return r.tick != null;
+    case 'nldrag': return Object.values(r).some((v) => v != null);
+    case 'fmodel': return r.parts > 1 || (r.shaded || []).length > 0;
+    case 'bargraph': return Object.values(r).some((v) => v > 0);
+    case 'griddraw': return (r.points || []).length > 0;
+  }
+  return false;
+}
+function ansFor(it, r) {
+  if (it.type === 'numpad') return editorAns(r);
+  if (it.type === 'cloze' || it.type === 'inline') { const out = {}; Object.entries((r && r.box) || {}).forEach(([k, v]) => out[k] = editorAns(v)); return out; }
+  return null;
+}
+function grade(it, r) { try { return !!it.check(r, ansFor(it, r) || (it.type === 'cloze' || it.type === 'inline' ? {} : null)); } catch (e) { return false; } }
+function answerText(it, r) { try { return it.answerText(r, ansFor(it, r) || (it.type === 'cloze' || it.type === 'inline' ? {} : null)); } catch (e) { return '(no answer)'; } }
+
+function updateProgress() { const n = ITEMS.filter((it, i) => isAnswered(it, S.resp[i])).length; const p = Math.round(100 * n / ITEMS.length); $('progFill').style.width = p + '%'; $('progPct').textContent = p + '%'; }
+
+function renderItem() {
+  activeEditor = null; $('dockHost').innerHTML = ''; closeMenus();
+  const i = S.idx, it = ITEMS[i], area = $('itemArea');
+  $('btnBack').disabled = i === 0;
+  const head = `<div class="item-head"><div class="qnum">${i + 1}</div>${S.flags[i] ? '<span class="flag-badge">⚑ Marked for review</span>' : ''}<span class="saved">${S.lastSaved && isAnswered(it, S.resp[i]) ? 'Last Saved: ' + S.lastSaved : ''}</span>
+    <button class="item-menu-btn" id="itemMenuBtn" title="Item options">☰</button>
+    <div class="ctx hidden" id="ctxMenu"><div data-a="flag">${S.flags[i] ? '⚑ Unmark for Review' : '⚑ Mark for Review'}</div><div data-a="notes">✎ Notes</div></div></div>`;
+  const body = `<div class="stem svgwrap">${it.stem}</div><div class="resp" id="resp"></div>`;
+  area.innerHTML = it.layout === 'split' ? `<div class="split"><div>${head}<div class="stem svgwrap">${it.stem}</div></div><div class="resp" id="resp" style="padding-top:30px"></div></div>` : head + body;
+  $('itemMenuBtn').onclick = (e) => { e.stopPropagation(); $('ctxMenu').classList.toggle('hidden'); };
+  $('ctxMenu').querySelectorAll('div').forEach((d) => d.onclick = () => { if (d.dataset.a === 'flag') { S.flags[i] = !S.flags[i]; persist(); renderItem(); } else openNotes(); });
+  RENDER[it.type]($('resp'), it, i);
+  updateProgress(); $('stage').scrollTop = 0;
+}
+
+const RENDER = {};
+RENDER.mcq = (el, it, i) => {
+  el.innerHTML = it.options.map((o, k) => `<div class="choice ${getResp(i) === k ? 'sel' : ''}" data-k="${k}"><span class="letter">${'ABCDEFG'[k]}</span><span>${o}</span></div>`).join('');
+  el.querySelectorAll('.choice').forEach((c) => c.onclick = () => { setResp(i, +c.dataset.k); RENDER.mcq(el, it, i); });
+};
+RENDER.multi = (el, it, i) => {
+  const r = getResp(i) || [];
+  el.innerHTML = it.options.map((o, k) => `<div class="choice ${r.includes(k) ? 'sel' : ''}" data-k="${k}"><span class="box">${r.includes(k) ? '✓' : ''}</span><span>${o}</span></div>`).join('');
+  el.querySelectorAll('.choice').forEach((c) => c.onclick = () => { const k = +c.dataset.k; const cur = (getResp(i) || []).slice(); const p = cur.indexOf(k); p >= 0 ? cur.splice(p, 1) : cur.push(k); setResp(i, cur); RENDER.multi(el, it, i); });
+};
+RENDER.match = (el, it, i) => {
+  const r = getResp(i) || {};
+  el.innerHTML = `<table class="match"><tr><th></th>${it.cols.map((c) => `<th>${c}</th>`).join('')}</tr>${it.rowsHtml.map((row, ri) => `<tr><td>${row}</td>${it.cols.map((c, ci) => `<td class="mcell ${r[ri] === ci ? 'on' : ''}" data-r="${ri}" data-c="${ci}"><span>${r[ri] === ci ? '✓' : ''}</span></td>`).join('')}</tr>`).join('')}</table>`;
+  el.querySelectorAll('.mcell').forEach((td) => td.onclick = () => { const cur = { ...(getResp(i) || {}) }; const ri = +td.dataset.r, ci = +td.dataset.c; if (cur[ri] === ci) delete cur[ri]; else cur[ri] = ci; setResp(i, cur); RENDER.match(el, it, i); });
+};
+RENDER.numpad = (el, it, i) => {
+  el.innerHTML = `<div class="eq-box" tabindex="0"></div><div class="keypad">${keypadHTML({ ops: it.ops, variable: it.variable })}</div>`;
+  const ed = new MathEditor(getResp(i), (st) => setResp(i, st)); ed.el = el.querySelector('.eq-box'); ed.ops = it.ops; ed.variable = it.variable;
+  ed.el.onclick = () => focusEditor(ed); focusEditor(ed);
+  wireKeypad(el.querySelector('.keypad'), () => ed);
+};
+function renderCloze(el, it, i) {
+  const parts = it.parts || it.inline, r = getResp(i) || { dd: {}, box: {} };
+  let html = '', ddN = 0; const slots = [];
+  parts.forEach((p) => { if (typeof p === 'string') html += p; else { html += `<span data-slot="${slots.length}"></span>`; slots.push(p.dd ? { dd: p.dd, k: ddN++ } : { box: p.box }); } });
+  el.innerHTML = `<div class="cloze big">${html}</div>`;
+  const save = (fn) => { const cur = JSON.parse(JSON.stringify(getResp(i) || { dd: {}, box: {} })); cur.dd = cur.dd || {}; cur.box = cur.box || {}; fn(cur); setResp(i, cur); };
+  const editors = {};
+  slots.forEach((s, n) => {
+    const host = el.querySelector(`[data-slot="${n}"]`);
+    if (s.dd) {
+      const v = r.dd && r.dd[s.k];
+      host.innerHTML = `<select class="dd"><option value=""></option>${s.dd.map((o, k) => `<option value="${k}" ${v === k ? 'selected' : ''}>${o}</option>`).join('')}</select>`;
+      host.querySelector('select').onchange = (e) => save((cur) => { if (e.target.value === '') delete cur.dd[s.k]; else cur.dd[s.k] = +e.target.value; });
+    } else {
+      host.innerHTML = `<span class="inline-box"><span class="eq-box"></span><span class="kbd">⌨</span></span>`;
+      const ed = new MathEditor(r.box && r.box[s.box], (st) => save((cur) => { cur.box[s.box] = st; })); ed.el = host.querySelector('.eq-box'); ed.ops = false; editors[s.box] = ed; ed.render();
+      host.querySelector('.inline-box').onclick = () => { focusEditor(ed); openDock(it); };
+    }
+  });
+}
+RENDER.cloze = renderCloze; RENDER.inline = renderCloze;
+function openDock(it) {
+  const host = $('dockHost'); if (host.firstChild) return;
+  host.innerHTML = `<div class="keypad docked">${keypadHTML({ docked: true })}</div>`;
+  wireKeypad(host.firstChild, () => activeEditor, () => { host.innerHTML = ''; focusEditor(null); });
+}
+
+// number line: click to plot
+RENDER.nlplot = (el, it, i) => {
+  const d = it.intervals, W = 600, x0 = 60, x1 = 540, y = 70, st = (x1 - x0) / d, r = getResp(i);
+  let s = `<svg class="ia" width="${W}" height="130" viewBox="0 0 ${W} 130"><line x1="${x0 - 30}" y1="${y}" x2="${x1 + 30}" y2="${y}" stroke="currentColor" stroke-width="2.5"/>
+    <polygon points="${x0 - 36},${y} ${x0 - 24},${y - 7} ${x0 - 24},${y + 7}" fill="currentColor"/><polygon points="${x1 + 36},${y} ${x1 + 24},${y - 7} ${x1 + 24},${y + 7}" fill="currentColor"/>`;
+  for (let k = 0; k <= d; k++) { const x = x0 + k * st, big = it.labels[k] !== undefined; s += `<line x1="${x}" y1="${y - (big ? 14 : 10)}" x2="${x}" y2="${y + (big ? 14 : 10)}" stroke="currentColor" stroke-width="${big ? 3 : 2}"/>${big ? `<text x="${x}" y="${y + 40}" text-anchor="middle" font-size="18" fill="currentColor">${it.labels[k]}</text>` : ''}`; }
+  if (r && r.tick != null) { const x = x0 + r.tick * st; s += `<circle cx="${x}" cy="${y}" r="20" fill="#bbb" opacity=".45"/><circle cx="${x}" cy="${y}" r="7" fill="#555"/>`; }
+  for (let k = 0; k <= d; k++) s += `<rect data-t="${k}" x="${x0 + k * st - st / 2}" y="${y - 30}" width="${st}" height="60" fill="transparent" style="cursor:pointer"/>`;
+  el.innerHTML = s + '</svg><div class="status-line">Click on the number line to plot a point. Click the point again to remove it.</div>';
+  el.querySelectorAll('rect[data-t]').forEach((rc) => rc.onclick = () => { const t = +rc.dataset.t; setResp(i, r && r.tick === t ? {} : { tick: t }); RENDER.nlplot(el, it, i); });
+};
+
+// number line: drag labels
+RENDER.nldrag = (el, it, i) => {
+  const N = it.intervals, W = 520, x0 = 40, x1 = 480, y = 140, st = (x1 - x0) / N; const r = { ...(getResp(i) || {}) };
+  let svg = `<svg width="${W}" height="216" style="position:absolute;left:0;top:0"><line x1="${x0 - 22}" y1="${y}" x2="${x1 + 22}" y2="${y}" stroke="#000" stroke-width="2"/><polygon points="${x0 - 28},${y} ${x0 - 18},${y - 6} ${x0 - 18},${y + 6}"/><polygon points="${x1 + 28},${y} ${x1 + 18},${y - 6} ${x1 + 18},${y + 6}"/>`;
+  for (let k = 0; k <= N; k++) svg += `<line x1="${x0 + k * st}" y1="${y - 9}" x2="${x0 + k * st}" y2="${y + 9}" stroke="#000" stroke-width="2"/>`;
+  svg += '</svg>';
+  el.innerHTML = `<div class="nld-wrap ia">${svg}<div class="nld-tray"></div></div><div class="status-line">Drag each label onto a tick mark. Drag it back to the gray area to remove it.</div>`;
+  const wrap = el.querySelector('.nld-wrap');
+  const trayPos = (k) => ({ left: 70 + k * 150, top: 300 - 76 });
+  it.labels.forEach((lab, k) => {
+    const chip = document.createElement('div'); chip.className = 'nld-chip'; chip.innerHTML = `<div>${lab.html}</div><div class="arr">⬇</div>`; wrap.appendChild(chip);
+    const place = () => {
+      if (r[lab.key] != null) { chip.classList.add('placed'); chip.style.left = (x0 + r[lab.key] * st - 23) + 'px'; chip.style.top = (y - 66) + 'px'; }
+      else { chip.classList.remove('placed'); const p = trayPos(k); chip.style.left = p.left + 'px'; chip.style.top = p.top + 'px'; }
+    };
+    place();
+    chip.onpointerdown = (e) => {
+      e.preventDefault(); chip.setPointerCapture(e.pointerId); const box = wrap.getBoundingClientRect(); const scale = box.width / W;
+      const move = (ev) => { chip.style.left = ((ev.clientX - box.left) / scale - 23) + 'px'; chip.style.top = ((ev.clientY - box.top) / scale - 50) + 'px'; };
+      const up = (ev) => {
+        chip.onpointermove = null; chip.onpointerup = null;
+        const px = (ev.clientX - box.left) / scale, py = (ev.clientY - box.top) / scale; const t = Math.round((px - x0) / st);
+        if (py < 216 && t >= 0 && t <= N && Math.abs(px - (x0 + t * st)) < st / 2 + 2) { Object.keys(r).forEach((kk) => { if (r[kk] === t && kk !== lab.key) r[kk] = null; }); r[lab.key] = t; } else r[lab.key] = null;
+        setResp(i, { ...r }); RENDER.nldrag(el, it, i);
+      };
+      chip.onpointermove = move; chip.onpointerup = up;
+    };
+  });
+};
+
+// fraction model
+RENDER.fmodel = (el, it, i) => {
+  const r = getResp(i) || { parts: 1, shaded: [] }; const n = r.parts, sh = new Set(r.shaded || []);
+  const S0 = 200, cx = 110, cy = 110, rad = 95; let svg = `<svg class="ia" width="${it.shape === 'circle' ? 220 : 340}" height="220">`;
+  if (it.shape === 'circle') {
+    if (n === 1) svg += `<circle data-p="0" cx="${cx}" cy="${cy}" r="${rad}" fill="${sh.has(0) ? '#8fd1ef' : '#fff'}" stroke="#000" stroke-width="1.5"/>`;
+    else for (let k = 0; k < n; k++) {
+      const a0 = -Math.PI / 2 + 2 * Math.PI * k / n, a1 = -Math.PI / 2 + 2 * Math.PI * (k + 1) / n;
+      svg += `<path data-p="${k}" d="M${cx},${cy} L${cx + rad * Math.cos(a0)},${cy + rad * Math.sin(a0)} A${rad},${rad} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${cx + rad * Math.cos(a1)},${cy + rad * Math.sin(a1)} Z" fill="${sh.has(k) ? '#8fd1ef' : '#fff'}" stroke="#000" stroke-width="1.5"/>`;
+    }
+  } else { const w = 320 / n; for (let k = 0; k < n; k++) svg += `<rect data-p="${k}" x="${10 + k * w}" y="40" width="${w}" height="140" fill="${sh.has(k) ? '#8fd1ef' : '#fff'}" stroke="#000" stroke-width="1.5"/>`; }
+  svg += '</svg>';
+  el.innerHTML = `<div class="fm-controls">Number of Parts <button class="rb" data-a="-">−</button><span class="cnt">${n}</span><button class="rb" data-a="+">+</button><button class="reset" data-a="0">Reset</button></div><div class="ia-box" style="padding:6px">${svg}</div>`;
+  el.querySelectorAll('[data-a]').forEach((b) => b.onclick = () => { const a = b.dataset.a; let p = n; if (a === '+') p = Math.min(it.maxParts, n + 1); if (a === '-') p = Math.max(1, n - 1); if (a === '0') p = 1; setResp(i, { parts: p, shaded: [] }); RENDER.fmodel(el, it, i); });
+  el.querySelectorAll('[data-p]').forEach((p) => { p.style.cursor = 'pointer'; p.onclick = () => { const k = +p.dataset.p; sh.has(k) ? sh.delete(k) : sh.add(k); setResp(i, { parts: n, shaded: [...sh] }); RENDER.fmodel(el, it, i); }; });
+};
+
+// bar graph
+RENDER.bargraph = (el, it, i) => {
+  const r = getResp(i) || {}; const W = 440, H = 400, x0 = 70, y0 = 350, top = 40, ph = y0 - top, k = it.cats.length, cw = (W - x0 - 20) / k;
+  const yOf = (v) => y0 - (v / it.max) * ph;
+  let svg = `<svg class="ia" width="${W}" height="${H}"><text x="${W / 2 + 20}" y="22" text-anchor="middle" font-weight="700" font-size="17">${it.title}</text>`;
+  for (let c = 0; c < k; c++) svg += `<rect x="${x0 + c * cw + cw * 0.22}" y="${top}" width="${cw * 0.56}" height="${ph}" fill="#eef6f8"/>`;
+  for (let v = it.step; v <= it.max; v += it.step) svg += `<line x1="${x0}" y1="${yOf(v)}" x2="${W - 20}" y2="${yOf(v)}" stroke="#bbb" stroke-dasharray="${v % it.labelStep ? '2,3' : '4,2'}"/>`;
+  for (let v = 0; v <= it.max; v += it.labelStep) svg += `<text x="${x0 - 10}" y="${yOf(v) + 5}" text-anchor="end" font-size="14">${v}</text>`;
+  svg += `<line x1="${x0}" y1="${y0}" x2="${W - 20}" y2="${y0}" stroke="#000"/><line x1="${x0}" y1="${y0}" x2="${x0}" y2="${top - 6}" stroke="#000"/>`;
+  svg += `<text transform="translate(18 ${top + ph / 2}) rotate(-90)" text-anchor="middle" font-size="14" font-weight="700">${it.ylabel}</text>`;
+  it.cats.forEach((c, j) => { const v = r[j] || 0, x = x0 + j * cw + cw * 0.22; if (v) svg += `<rect x="${x}" y="${yOf(v)}" width="${cw * 0.56}" height="${y0 - yOf(v)}" fill="#111"/>`; svg += `<text x="${x + cw * 0.28}" y="${y0 + 20}" text-anchor="middle" font-size="14">${c}</text>`; svg += `<rect data-c="${j}" x="${x}" y="${top - 8}" width="${cw * 0.56}" height="${ph + 16}" fill="transparent" style="cursor:pointer"/>`; });
+  el.innerHTML = `<div class="ia-box">${svg}</svg></div><div class="status-line">Click inside a column to set the height of its bar.</div>`;
+  el.querySelectorAll('rect[data-c]').forEach((rc) => rc.onclick = (e) => {
+    const box = rc.ownerSVGElement.getBoundingClientRect(); const py = (e.clientY - box.top) * (H / box.height);
+    let v = Math.round(((y0 - py) / ph) * it.max / it.step) * it.step; v = Math.max(0, Math.min(it.max, v));
+    setResp(i, { ...(getResp(i) || {}), [rc.dataset.c]: v }); RENDER.bargraph(el, it, i);
+  });
+};
+
+// grid drawing
+RENDER.griddraw = (el, it, i) => {
+  const r = getResp(i) || { points: [] }, pts = r.points || [], cs = 34, W = it.cols * cs, H = it.rows * cs;
+  let svg = `<svg class="ia" width="${W + 2}" height="${H + 2}" style="display:block">`;
+  for (let c = 0; c <= it.cols; c++) svg += `<line x1="${1 + c * cs}" y1="1" x2="${1 + c * cs}" y2="${H + 1}" stroke="#c9c6ef"/>`;
+  for (let q = 0; q <= it.rows; q++) svg += `<line x1="1" y1="${1 + q * cs}" x2="${W + 1}" y2="${1 + q * cs}" stroke="#c9c6ef"/>`;
+  if (pts.length > 1) svg += `<polygon points="${pts.map((p) => `${1 + p[0] * cs},${1 + p[1] * cs}`).join(' ')}" fill="${pts.length > 2 ? 'rgba(31,111,122,.12)' : 'none'}" stroke="#1f5f67" stroke-width="3"/>`;
+  pts.forEach((p) => svg += `<circle cx="${1 + p[0] * cs}" cy="${1 + p[1] * cs}" r="13" fill="#1f6f7a" opacity=".15"/><circle cx="${1 + p[0] * cs}" cy="${1 + p[1] * cs}" r="6" fill="#1f5f67"/>`);
+  if (it.key) svg += `<rect x="${W - 5 * cs + 1}" y="${H - 1.6 * cs}" width="${4.7 * cs}" height="${1.4 * cs}" fill="#fff" stroke="#000"/><rect x="${W - 4.8 * cs}" y="${H - 1.3 * cs}" width="${cs * 0.8}" height="${cs * 0.8}" fill="#fff" stroke="#000"/><text x="${W - 3.85 * cs}" y="${H - 0.7 * cs}" font-size="14">= 1 ${it.key}</text>`;
+  svg += `<rect id="gdHit" x="0" y="0" width="${W + 2}" height="${H + 2}" fill="transparent" style="cursor:crosshair"/></svg>`;
+  el.innerHTML = `<div class="ia-box" style="border:2px solid #2b3cc4">${svg}</div><div class="status-line">Click where grid lines cross to add corners. Click a corner again to remove it. <a href="#" id="gdClear">Clear all</a></div>`;
+  el.querySelector('#gdHit').onclick = (e) => {
+    const box = e.target.ownerSVGElement.getBoundingClientRect(); const sc = (W + 2) / box.width;
+    const gx = Math.round(((e.clientX - box.left) * sc - 1) / cs), gy = Math.round(((e.clientY - box.top) * sc - 1) / cs);
+    if (gx < 0 || gy < 0 || gx > it.cols || gy > it.rows) return;
+    const cur = pts.slice(); const at = cur.findIndex((p) => p[0] === gx && p[1] === gy);
+    if (at >= 0) cur.splice(at, 1); else cur.push([gx, gy]);
+    setResp(i, { points: cur }); RENDER.griddraw(el, it, i);
+  };
+  el.querySelector('#gdClear').onclick = (e) => { e.preventDefault(); setResp(i, { points: [] }); RENDER.griddraw(el, it, i); };
+};
+
+// ═══════════════════ SHELL CONTROLS ═══════════════════
+function closeMenus() { $('itemsMenu').classList.add('hidden'); const c = $('ctxMenu'); if (c) c.classList.add('hidden'); }
+document.addEventListener('click', (e) => { if (!e.target.closest('#itemsMenu') && !e.target.closest('#btnItems')) $('itemsMenu').classList.add('hidden'); if (!e.target.closest('.item-head')) { const c = $('ctxMenu'); if (c) c.classList.add('hidden'); } });
+$('btnNext').onclick = () => { if (S.idx < ITEMS.length - 1) { S.idx++; persist(); renderItem(); } else openReview(); };
+$('btnBack').onclick = () => { if (S.idx > 0) { S.idx--; persist(); renderItem(); } };
+$('btnSave').onclick = () => { persist(); toast('Your answers are saved'); };
+$('btnZoomIn').onclick = () => { S.settings.zoom = Math.min(2, +(S.settings.zoom + 0.2).toFixed(1)); applySettings(); persist(); };
+$('btnZoomOut').onclick = () => { S.settings.zoom = Math.max(0.8, +(S.settings.zoom - 0.2).toFixed(1)); applySettings(); persist(); };
+$('btnLine').onclick = () => { S.settings.line = S.settings.line ? '' : '1'; applySettings(); persist(); if (!S.settings.line) $('lineReader').classList.add('hidden'); };
+document.addEventListener('mousemove', (e) => { if (S && S.settings.line && !$('shell').classList.contains('hidden')) { const lr = $('lineReader'); lr.classList.remove('hidden'); lr.style.top = (e.clientY - 20) + 'px'; } });
+$('btnItems').onclick = (e) => {
+  e.stopPropagation(); const m = $('itemsMenu');
+  m.innerHTML = ITEMS.map((it, k) => `<button class="pill ${k === S.idx ? 'cur' : ''} ${isAnswered(it, S.resp[k]) ? '' : 'unans'} ${S.flags[k] ? 'flag' : ''}" data-k="${k}">${k + 1}</button>`).join('') + '<button class="pill" data-k="review">Review</button>';
+  m.classList.toggle('hidden');
+  m.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { m.classList.add('hidden'); if (b.dataset.k === 'review') openReview(); else { S.idx = +b.dataset.k; persist(); renderItem(); } });
+};
+$('btnNotes').onclick = () => openNotes();
+$('btnHelp').onclick = () => modal('❓', `<h3>Help</h3><p><b>Back / Next</b> move between questions. <b>Items</b> lets you jump to any question.</p><p><b>☰ menu</b> on a question: Mark for Review, Notes.</p><p><b>Keypad</b>: use the buttons to type. ▢/▢ makes a fraction — type the top number, press ➡, then the bottom number.</p><p><b>Line Reader</b> highlights the line under your mouse. <b>Zoom</b> makes things bigger or smaller.</p><p><b>Pause</b> saves everything; you can come back later.</p>`, [{ t: 'Close' }]);
+$('btnPause').onclick = () => { paused = true; persist(); modal('Ⅱ', '<h3>Test paused</h3><p>Your answers are saved. You can resume now, or leave and come back later — press <b>Resume</b> on the test page.</p>', [{ t: 'Resume', fn: () => { paused = false; } }, { t: 'Leave for now', alt: true, fn: () => { clearInterval(timerHandle); renderHome(); } }]); };
+function openNotes() {
+  const i = S.idx; modal('✎', `<h3>Notes for question ${i + 1}</h3><textarea id="notesTxt" placeholder="Use this space to work out your answer…">${esc(S.notes[i] || '')}</textarea>`, [{ t: 'Save', fn: () => { S.notes[i] = $('notesTxt').value; persist(); } }, { t: 'Cancel', alt: true }]);
+  setTimeout(() => $('notesTxt') && $('notesTxt').focus(), 50);
+}
+function modal(icon, html, buttons) {
+  const host = $('modalHost'); host.innerHTML = `<div class="overlay"><div class="modal"><div class="bar">${icon}</div><div class="body">${html}<div class="btn-row" style="justify-content:flex-end">${buttons.map((b, k) => `<button class="btn ${b.alt ? 'alt' : ''}" data-b="${k}">${b.t}</button>`).join('')}</div></div></div></div>`;
+  host.querySelectorAll('[data-b]').forEach((b) => b.onclick = () => { const fn = buttons[+b.dataset.b].fn; host.innerHTML = ''; fn && fn(); });
+}
+
+// ═══════════════════ REVIEW + SUBMIT ═══════════════════
+function openReview() {
+  persist(); show('pgReview');
+  $('reviewGrid').innerHTML = ITEMS.map((it, k) => `<button class="pill ${isAnswered(it, S.resp[k]) ? '' : 'unans'} ${S.flags[k] ? 'flag' : ''}" data-k="${k}">${k + 1}</button>`).join('');
+  $('reviewGrid').querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { S.idx = +b.dataset.k; show('shell'); renderItem(); });
+}
+$('btnBackToTest').onclick = () => { show('shell'); renderItem(); };
+$('btnSubmit').onclick = () => {
+  const un = ITEMS.filter((it, k) => !isAnswered(it, S.resp[k])).length;
+  modal('🔔', `<h3>Attention</h3><p>${un ? `You have <b>${un}</b> question${un > 1 ? 's' : ''} with no answer. ` : ''}Are you sure you want to submit your test? You will not be able to change your answers.</p>`, [{ t: 'Yes, submit', fn: submitTest }, { t: 'No', alt: true }]);
+};
+
+async function submitTest() {
+  clearInterval(timerHandle);
+  const questions = ITEMS.map((it, k) => {
+    const r = S.resp[k];
+    return { n: k + 1, topic: it.topic, std: it.std, type: it.type, stemHtml: it.stem, question: htmlToText(it.stem), userAnswer: isAnswered(it, r) ? answerText(it, r) : '(no answer)', correctAnswer: it.correctText, isCorrect: grade(it, r), explanation: it.explanation };
+  });
+  const score = questions.filter((q) => q.isCorrect).length;
+  const sub = {
+    studentId: student.id, studentName: student.name, subject: BANK.subject, grade: BANK.grade, category: 'State Test Practice', difficulty: BANK.title, testTitle: BANK.title,
+    score, totalQuestions: ITEMS.length, isTest: true, completedAt: new Date().toISOString(), sessionId: S.sessionId, timeTaken: S.elapsed, seed: S.seed, questions
+  };
+  const hist = JSON.parse(localStorage.getItem(histKey()) || '[]'); hist.push(sub);
+  while (JSON.stringify(hist).length > 1500000 && hist.length > 1) hist.shift();
+  localStorage.setItem(histKey(), JSON.stringify(hist));
+  localStorage.removeItem(progKey(S.bank));
+  let cloud = false;
+  await Promise.race([dbReady, new Promise((r) => setTimeout(r, 4000))]);
+  if (db && !student.id.startsWith('local-')) { try { cloud = await Promise.race([addDoc(collection(db, 'submissions'), sub).then(() => true), new Promise((r) => setTimeout(() => r(false), 8000))]); } catch (e) { cloud = false; } }
+  renderResults(sub, false, cloud);
+}
+function htmlToText(h) { const d = document.createElement('div'); d.innerHTML = h.replace(/<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g, ' $1/$2 ').replace(/<svg[\s\S]*?<\/svg>/g, ' [picture] ').replace(/<\/p>|<\/li>/g, ' '); return d.textContent.replace(/\s+/g, ' ').trim(); }
+
+// ═══════════════════ RESULTS ═══════════════════
+function topicStats(qs) { const m = {}; qs.forEach((q) => { m[q.topic] = m[q.topic] || { c: 0, t: 0 }; m[q.topic].t++; if (q.isCorrect) m[q.topic].c++; }); return m; }
+function renderResults(sub, fromHistory, cloud) {
+  show('pgResults'); document.body.classList.remove('c-rose', 'c-yb', 'c-rev', 'f-dys');
+  const pct = Math.round(100 * sub.score / sub.totalQuestions), ts = topicStats(sub.questions || []);
+  const msg = pct >= 90 ? 'Outstanding! 🌟' : pct >= 75 ? 'Great work! 🎉' : pct >= 60 ? 'Good effort — keep practicing! 💪' : 'Nice try — let’s learn from the mistakes! 📚';
+  const missed = (sub.questions || []).filter((q) => !q.isCorrect);
+  $('resultsBody').innerHTML = `
+    <div class="score-hero"><div class="score-big">${sub.score}/${sub.totalQuestions}</div>
+      <div><div style="font-size:1.3em;font-weight:600">${pct}% · ${msg}</div><div class="s" style="color:#5d6b73">${esc(sub.testTitle || '')} · ${new Date(sub.completedAt).toLocaleString()} · Time: ${fmtTime(sub.timeTaken || 0)}</div>
+      ${fromHistory ? '' : `<div class="s" style="color:#5d6b73">${cloud ? '✓ Saved to your Learning Adventure account' : '✓ Saved on this device'}</div>`}</div></div>
+    <div class="btn-row"><button class="btn green" id="btnEmail">📧 Email results to Dad</button><button class="btn alt" id="btnAgain">Take a new practice test</button></div>
+    <div class="sec-title">How you did in each area</div>
+    ${Object.entries(ts).map(([t, v]) => `<div class="topic-row"><div>${t}</div><div class="topic-bar"><div style="width:${100 * v.c / v.t}%"></div></div><div>${v.c}/${v.t}</div></div>`).join('')}
+    <div class="sec-title">Review your answers</div>
+    <div class="filter-row"><button class="btn" data-f="bad">Show mistakes (${missed.length})</button><button class="btn alt" data-f="all">Show all</button></div>
+    <div id="revList"></div>`;
+  const drawList = (f) => { const list = (sub.questions || []).filter((q) => f === 'all' || !q.isCorrect); $('revList').innerHTML = list.length ? list.map((q) => `<div class="rev-card ${q.isCorrect ? 'good' : 'bad'}"><div class="hdr"><span>Question ${q.n} · ${q.topic}</span><span>${q.isCorrect ? '✅ Correct' : '❌ Not quite'}</span></div>
+      <div class="stem svgwrap">${q.stemHtml || esc(q.question)}</div>
+      <div class="ans-line"><b>Your answer:</b> ${esc(q.userAnswer)}</div>${q.isCorrect ? '' : `<div class="ans-line"><b>Correct answer:</b> ${esc(q.correctAnswer)}</div>`}
+      <div class="explain">💡 ${esc(q.explanation)}</div></div>`).join('') : '<p>No mistakes — every answer was correct! 🎉</p>'; };
+  drawList(missed.length ? 'bad' : 'all');
+  $('resultsBody').querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { $('resultsBody').querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('alt', x !== b)); drawList(b.dataset.f); });
+  $('btnEmail').onclick = () => emailResults(sub);
+  $('btnAgain').onclick = () => newSession(sub.questions ? 'g3-math' : 'g3-math');
+}
+$('lnkHome').onclick = (e) => { e.preventDefault(); renderHome(); };
+
+function emailResults(sub) {
+  const pct = Math.round(100 * sub.score / sub.totalQuestions), ts = topicStats(sub.questions || []);
+  const subject = `${sub.studentName} – ${sub.testTitle}: ${sub.score}/${sub.totalQuestions} (${pct}%)`;
+  let body = `Hi Dad,\n\nI finished a practice test!\n\n${sub.testTitle}\nDate: ${new Date(sub.completedAt).toLocaleString()}\nScore: ${sub.score} out of ${sub.totalQuestions} (${pct}%)\nTime: ${fmtTime(sub.timeTaken || 0)}\n\nBy topic:\n`;
+  Object.entries(ts).forEach(([t, v]) => body += `- ${t}: ${v.c}/${v.t}\n`);
+  const missed = (sub.questions || []).filter((q) => !q.isCorrect);
+  if (missed.length) {
+    body += `\nQuestions I missed:\n`;
+    let shown = 0;
+    for (const q of missed) {
+      const line = `\nQ${q.n} (${q.topic}): ${q.question.slice(0, 160)}${q.question.length > 160 ? '…' : ''}\n   My answer: ${q.userAnswer}\n   Correct: ${q.correctAnswer}\n`;
+      if (body.length + line.length > 1700) { body += `\n…and ${missed.length - shown} more (see the app for details).\n`; break; }
+      body += line; shown++;
+    }
+  } else body += `\nI got every question right!\n`;
+  body += `\n— Sent from Learning Adventure`;
+  window.location.href = `mailto:${PARENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+// expose for testing
+window.__stp = { get S() { return S; }, get ITEMS() { return ITEMS; }, grade, isAnswered, renderItem, openReview, submitTest, newSession };
+renderHome();
+</script>
+</body>
+</html>

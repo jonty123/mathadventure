@@ -396,6 +396,7 @@ const SUBJECTS = [
     { key: 'history',               emoji: '🌍', label: 'History',    bg: 'linear-gradient(135deg,#ffeaa7 0%,#e17055 100%)' },
     { key: 'geography',             emoji: '🗺️',  label: 'Geography',  bg: 'linear-gradient(135deg,#81ecec 0%,#00cec9 100%)' },
     { key: 'reading-comprehension', emoji: '📚', label: 'Reading',    bg: 'linear-gradient(135deg,#fd79a8 0%,#e84393 100%)' },
+    { key: 'state-test',            emoji: '🏁', label: 'State Test Practice', bg: 'linear-gradient(135deg,#1f6f7a 0%,#2e9e5b 100%)' },
 ];
 
 function renderSubjectSelector() {
@@ -409,6 +410,7 @@ function renderSubjectSelector() {
 }
 
 function selectSubject(key) {
+    if (key === 'state-test') { window.location.href = 'state-test/index.html'; return; }
     selectedSubject = key;
     document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('selected'));
     document.getElementById(`subject-card-${key}`).classList.add('selected');
