@@ -593,9 +593,15 @@
 
   // ── geometry helpers ──
   function round2(x) { return Math.round(x * 100) / 100; }
+  // order corners around their center so click order never makes a "bowtie"
+  function orderPoints(points) {
+    if (!points || points.length < 3) return points || [];
+    const cx = points.reduce((s, p) => s + p[0], 0) / points.length, cy = points.reduce((s, p) => s + p[1], 0) / points.length;
+    return points.slice().sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+  }
   function polyInfo(points) {
     if (!points || points.length < 3) return null;
-    const P = points, n = P.length; let a2 = 0, per = 0; const vec = [], len = [];
+    const P = orderPoints(points), n = P.length; let a2 = 0, per = 0; const vec = [], len = [];
     for (let i = 0; i < n; i++) { const p = P[i], q = P[(i + 1) % n]; a2 += p[0] * q[1] - q[0] * p[1]; const v = [q[0] - p[0], q[1] - p[1]]; vec.push(v); const l = Math.hypot(v[0], v[1]); len.push(l); per += l; }
     const dot = (u, v) => u[0] * v[0] + u[1] * v[1];
     const right = vec.map((v, i) => dot(v, vec[(i + 1) % n]) === 0);
@@ -642,6 +648,6 @@
   window.STATE_TEST_BANKS = window.STATE_TEST_BANKS || {};
   window.STATE_TEST_BANKS['g3-math'] = {
     key: 'g3-math', title: 'Grade 3 Math Practice Test', subject: 'state-test-math', grade: 'grade3',
-    buildTest, templates: T, safeEval, polyInfo
+    buildTest, templates: T, safeEval, polyInfo, orderPoints
   };
 })();
