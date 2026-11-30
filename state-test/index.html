@@ -111,7 +111,11 @@ table.match .mcell.on span { background:#1d4f8c; color:#fff; }
 .eq-frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 3px; }
 .eq-frac .n { border-bottom:1.5px solid #111; padding:0 3px; min-width:14px; text-align:center; min-height:1em; }
 .eq-frac .d { padding:0 3px; min-width:14px; text-align:center; min-height:1em; }
-.eq-slot-empty { display:inline-block; width:.7em; height:.9em; background:#ccc; vertical-align:middle; }
+.eq-slot-empty { display:inline-flex; align-items:center; justify-content:center; min-width:1.1em; height:1.1em; border:1.5px dashed #8a9aa0; background:#eef3f4; vertical-align:middle; cursor:pointer; }
+.eq-slot-empty.cur { border:1.5px solid #1d6fa5; background:#e3f1fa; }
+.eq-frac .n, .eq-frac .d { cursor:pointer; }
+.eq-frac .n { margin-bottom:2px; } .eq-frac .d { margin-top:2px; }
+.eq-tip { font-size:13px; color:#5d6b73; margin-top:6px; max-width:560px; }
 .keypad { border:1px solid #9cc9d6; border-radius:4px; max-width:560px; margin-top:6px; background:#fff; color:#111; }
 .kp-nav { display:flex; gap:10px; padding:6px 8px; background:#f2f4f5; border-bottom:1px solid #ddd; }
 .kp-nav button { width:30px; height:24px; border-radius:12px; border:1px solid #555; background:#fff; font-size:13px; }
@@ -139,6 +143,7 @@ select.dd { font-size:.95em; padding:4px 6px; min-width:150px; border:1px solid 
 .nld-chip { position:absolute; width:46px; text-align:center; cursor:grab; font-size:17px; touch-action:none; }
 .nld-chip .arr { color:#1565e0; font-size:24px; line-height:20px; }
 .nld-chip.placed { border:1.5px solid #1d4f8c; background:#fff; }
+.gd-tools { display:flex; gap:12px; align-items:center; margin-top:8px; } .gd-tools .btn { padding:6px 16px; font-size:.9em; }
 .status-line { border:1px solid #c7dde3; min-height:24px; font-size:12px; padding:4px 6px; color:#1d4f8c; margin-top:4px; max-width:520px; }
 
 /* line reader */
@@ -400,8 +405,11 @@ class MathEditor {
   changed() { this.render(); this.onChange(this.state()); }
   insert(ch) { this.snap(); this.list().splice(this.c.pos, 0, ch); this.c.pos++; this.changed(); }
   insertFrac() {
+    if (this.c.f >= 0) { // already in a fraction: the fraction key jumps top → bottom → out
+      this.c = this.c.part === 'n' ? { f: this.c.f, part: 'd', pos: this.t[this.c.f].d.length } : { f: -1, part: null, pos: this.c.f + 1 };
+      this.render(); this.onChange(this.state()); return;
+    }
     this.snap();
-    if (this.c.f >= 0) { this.changed(); return; }
     let k = this.c.pos; const pull = [];
     while (k > 0 && typeof this.t[k - 1] === 'string' && /[0-9.]/.test(this.t[k - 1])) { pull.unshift(this.t[k - 1]); k--; }
     this.t.splice(k, pull.length, { n: pull, d: [] });
@@ -431,6 +439,12 @@ class MathEditor {
     }
     this.changed();
   }
+  goPart(part) { if (this.c.f >= 0) { this.c = { f: this.c.f, part, pos: this.t[this.c.f][part].length }; this.render(); this.onChange(this.state()); } }
+  place(f, part) { // caret from a click
+    if (f == null || f < 0) this.c = { f: -1, part: null, pos: this.t.length };
+    else this.c = { f, part, pos: this.t[f][part].length };
+    focusEditor(this); this.render();
+  }
   undo() { if (!this.hist.length) return; this.fut.push(JSON.stringify(this.state())); this.restore(this.hist.pop()); this.changed(); }
   redo() { if (!this.fut.length) return; this.hist.push(JSON.stringify(this.state())); this.restore(this.fut.pop()); this.changed(); }
   text() { return this.t.map((x) => (typeof x === 'object' ? `${x.n.join('')}/${x.d.join('')}` : x)).join(''); }
@@ -438,13 +452,13 @@ class MathEditor {
   render() {
     if (!this.el) return;
     const c = this.c, caret = '<span class="caret"></span>', focused = this.el.classList.contains('focus');
-    const seg = (L, isCur) => { let h = ''; for (let i = 0; i <= L.length; i++) { if (isCur && focused && i === c.pos) h += caret; if (i < L.length) h += esc(L[i]); } return h || (isCur && focused ? '' : '<span class="eq-slot-empty"></span>'); };
+    const seg = (L, isCur) => { let h = ''; for (let i = 0; i <= L.length; i++) { if (isCur && focused && i === c.pos) h += caret; if (i < L.length) h += esc(L[i]); } return L.length ? h : `<span class="eq-slot-empty ${isCur && focused ? 'cur' : ''}">${h}</span>`; };
     let h = '';
     for (let i = 0; i <= this.t.length; i++) {
       if (c.f < 0 && focused && i === c.pos) h += caret;
       if (i === this.t.length) break;
       const tok = this.t[i];
-      if (typeof tok === 'object') h += `<span class="eq-frac"><span class="n">${seg(tok.n, c.f === i && c.part === 'n')}</span><span class="d">${seg(tok.d, c.f === i && c.part === 'd')}</span></span>`;
+      if (typeof tok === 'object') h += `<span class="eq-frac"><span class="n" data-f="${i}" data-part="n">${seg(tok.n, c.f === i && c.part === 'n')}</span><span class="d" data-f="${i}" data-part="d">${seg(tok.d, c.f === i && c.part === 'd')}</span></span>`;
       else h += `<span>${esc(tok)}</span>`;
     }
     this.el.innerHTML = h || (focused ? caret : '&nbsp;');
@@ -455,10 +469,15 @@ class MathEditor {
     else if (k === '/') this.insertFrac();
     else if (k === 'Backspace') this.back();
     else if (k === 'ArrowRight') this.right(); else if (k === 'ArrowLeft') this.left();
+    else if (k === 'ArrowDown') this.goPart('d'); else if (k === 'ArrowUp') this.goPart('n');
+    else if (k === 'Tab' && this.c.f >= 0) this.insertFrac();
     else if (this.ops && '+-*=<>()'.includes(k)) this.insert({ '-': '−', '*': '×' }[k] || k);
     else if (this.variable && k.toLowerCase() === this.variable) this.insert(this.variable);
     else return; e.preventDefault();
   }
+}
+function wireEditorClicks(ed) {
+  ed.el.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); const part = e.target.closest('[data-part]'); if (part && ed.el.contains(part)) ed.place(+part.dataset.f, part.dataset.part); else ed.place(-1); });
 }
 let activeEditor = null;
 function focusEditor(ed) {
@@ -546,9 +565,9 @@ RENDER.match = (el, it, i) => {
   el.querySelectorAll('.mcell').forEach((td) => td.onclick = () => { const cur = { ...(getResp(i) || {}) }; const ri = +td.dataset.r, ci = +td.dataset.c; if (cur[ri] === ci) delete cur[ri]; else cur[ri] = ci; setResp(i, cur); RENDER.match(el, it, i); });
 };
 RENDER.numpad = (el, it, i) => {
-  el.innerHTML = `<div class="eq-box" tabindex="0"></div><div class="keypad">${keypadHTML({ ops: it.ops, variable: it.variable })}</div>`;
+  el.innerHTML = `<div class="eq-box" tabindex="0"></div><div class="keypad">${keypadHTML({ ops: it.ops, variable: it.variable })}</div><div class="eq-tip">Fractions: press <b>▢/▢</b>, type the top number, then tap the bottom box (or press <b>▢/▢</b> again) and type the bottom number.</div>`;
   const ed = new MathEditor(getResp(i), (st) => setResp(i, st)); ed.el = el.querySelector('.eq-box'); ed.ops = it.ops; ed.variable = it.variable;
-  ed.el.onclick = () => focusEditor(ed); focusEditor(ed);
+  wireEditorClicks(ed); focusEditor(ed);
   wireKeypad(el.querySelector('.keypad'), () => ed);
 };
 function renderCloze(el, it, i) {
@@ -567,7 +586,8 @@ function renderCloze(el, it, i) {
     } else {
       host.innerHTML = `<span class="inline-box"><span class="eq-box"></span><span class="kbd">⌨</span></span>`;
       const ed = new MathEditor(r.box && r.box[s.box], (st) => save((cur) => { cur.box[s.box] = st; })); ed.el = host.querySelector('.eq-box'); ed.ops = false; editors[s.box] = ed; ed.render();
-      host.querySelector('.inline-box').onclick = () => { focusEditor(ed); openDock(it); };
+      wireEditorClicks(ed); ed.el.addEventListener('mousedown', () => openDock(it));
+      host.querySelector('.inline-box').onclick = () => { if (activeEditor !== ed) focusEditor(ed); openDock(it); };
     }
   });
 }
@@ -656,26 +676,56 @@ RENDER.bargraph = (el, it, i) => {
   });
 };
 
-// grid drawing
+// grid drawing: drag corner-to-corner for a rectangle, click points to add corners, drag a corner to move it, click a corner to remove it
 RENDER.griddraw = (el, it, i) => {
-  const r = getResp(i) || { points: [] }, pts = r.points || [], cs = 34, W = it.cols * cs, H = it.rows * cs;
-  let svg = `<svg class="ia" width="${W + 2}" height="${H + 2}" style="display:block">`;
-  for (let c = 0; c <= it.cols; c++) svg += `<line x1="${1 + c * cs}" y1="1" x2="${1 + c * cs}" y2="${H + 1}" stroke="#c9c6ef"/>`;
-  for (let q = 0; q <= it.rows; q++) svg += `<line x1="1" y1="${1 + q * cs}" x2="${W + 1}" y2="${1 + q * cs}" stroke="#c9c6ef"/>`;
-  if (pts.length > 1) svg += `<polygon points="${pts.map((p) => `${1 + p[0] * cs},${1 + p[1] * cs}`).join(' ')}" fill="${pts.length > 2 ? 'rgba(31,111,122,.12)' : 'none'}" stroke="#1f5f67" stroke-width="3"/>`;
-  pts.forEach((p) => svg += `<circle cx="${1 + p[0] * cs}" cy="${1 + p[1] * cs}" r="13" fill="#1f6f7a" opacity=".15"/><circle cx="${1 + p[0] * cs}" cy="${1 + p[1] * cs}" r="6" fill="#1f5f67"/>`);
-  if (it.key) svg += `<rect x="${W - 5 * cs + 1}" y="${H - 1.6 * cs}" width="${4.7 * cs}" height="${1.4 * cs}" fill="#fff" stroke="#000"/><rect x="${W - 4.8 * cs}" y="${H - 1.3 * cs}" width="${cs * 0.8}" height="${cs * 0.8}" fill="#fff" stroke="#000"/><text x="${W - 3.85 * cs}" y="${H - 0.7 * cs}" font-size="14">= 1 ${it.key}</text>`;
-  svg += `<rect id="gdHit" x="0" y="0" width="${W + 2}" height="${H + 2}" fill="transparent" style="cursor:crosshair"/></svg>`;
-  el.innerHTML = `<div class="ia-box" style="border:2px solid #2b3cc4">${svg}</div><div class="status-line">Click where grid lines cross to add corners. Click a corner again to remove it. <a href="#" id="gdClear">Clear all</a></div>`;
-  el.querySelector('#gdHit').onclick = (e) => {
-    const box = e.target.ownerSVGElement.getBoundingClientRect(); const sc = (W + 2) / box.width;
-    const gx = Math.round(((e.clientX - box.left) * sc - 1) / cs), gy = Math.round(((e.clientY - box.top) * sc - 1) / cs);
-    if (gx < 0 || gy < 0 || gx > it.cols || gy > it.rows) return;
-    const cur = pts.slice(); const at = cur.findIndex((p) => p[0] === gx && p[1] === gy);
-    if (at >= 0) cur.splice(at, 1); else cur.push([gx, gy]);
-    setResp(i, { points: cur }); RENDER.griddraw(el, it, i);
+  const cs = 36, W = it.cols * cs, H = it.rows * cs, order = BANK.orderPoints || ((p) => p);
+  let pts = ((getResp(i) || {}).points || []).map((p) => p.slice());
+  el.innerHTML = `<div class="ia-box gd-box" style="border:2px solid #2b3cc4"><svg class="ia" width="${W + 2}" height="${H + 2}" viewBox="0 0 ${W + 2} ${H + 2}" style="display:block"></svg></div>
+    <div class="gd-tools"><button class="btn alt gd-clear">Clear</button></div>
+    <div class="status-line">To draw a rectangle, <b>press on one corner and drag to the opposite corner</b>. You can also click grid points to add corners one at a time. Drag a corner to move it. Click a corner to remove it.</div>`;
+  const svg = el.querySelector('svg');
+  const X = (g) => 1 + g * cs;
+  const draw = (shape, hover, live) => {
+    const P = order(shape);
+    let s = '';
+    for (let c = 0; c <= it.cols; c++) s += `<line x1="${X(c)}" y1="1" x2="${X(c)}" y2="${H + 1}" stroke="#c9c6ef"/>`;
+    for (let q = 0; q <= it.rows; q++) s += `<line x1="1" y1="${X(q)}" x2="${W + 1}" y2="${X(q)}" stroke="#c9c6ef"/>`;
+    if (it.key) s += `<rect x="${W - 5 * cs + 1}" y="${H - 1.6 * cs}" width="${4.7 * cs}" height="${1.4 * cs}" fill="#fff" stroke="#000"/><rect x="${W - 4.8 * cs}" y="${H - 1.3 * cs}" width="${cs * 0.8}" height="${cs * 0.8}" fill="#fff" stroke="#000"/><text x="${W - 3.85 * cs}" y="${H - 0.7 * cs}" font-size="14">= 1 ${it.key}</text>`;
+    if (P.length > 1) s += `<polygon points="${P.map((p) => `${X(p[0])},${X(p[1])}`).join(' ')}" fill="${P.length > 2 ? 'rgba(31,111,122,.15)' : 'none'}" stroke="#1f5f67" stroke-width="3" ${live ? 'stroke-dasharray="7,4"' : ''}/>`;
+    P.forEach((p) => s += `<circle cx="${X(p[0])}" cy="${X(p[1])}" r="14" fill="#1f6f7a" opacity=".15"/><circle cx="${X(p[0])}" cy="${X(p[1])}" r="6.5" fill="#1f5f67"/>`);
+    if (hover) s += `<circle cx="${X(hover[0])}" cy="${X(hover[1])}" r="7" fill="none" stroke="#e67e22" stroke-width="2.5"/>`;
+    svg.innerHTML = s;
   };
-  el.querySelector('#gdClear').onclick = (e) => { e.preventDefault(); setResp(i, { points: [] }); RENDER.griddraw(el, it, i); };
+  const toGrid = (ev) => { const b = svg.getBoundingClientRect(), sc = (W + 2) / b.width; const gx = Math.round(((ev.clientX - b.left) * sc - 1) / cs), gy = Math.round(((ev.clientY - b.top) * sc - 1) / cs); return [Math.max(0, Math.min(it.cols, gx)), Math.max(0, Math.min(it.rows, gy))]; };
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+  const commit = () => { pts = order(pts); setResp(i, { points: pts.map((p) => p.slice()) }); draw(pts); };
+  let drag = null;
+  svg.addEventListener('pointermove', (ev) => {
+    const g = toGrid(ev);
+    if (!drag) { draw(pts, g); return; }
+    drag.cur = g; if (!same(g, drag.start)) drag.moved = true;
+    if (drag.mode === 'move') { const tmp = pts.map((p, k) => (k === drag.k ? g : p)); draw(tmp, g, true); }
+    else if (drag.moved && g[0] !== drag.start[0] && g[1] !== drag.start[1]) { const a = drag.start; draw([a, [g[0], a[1]], g, [a[0], g[1]]], g, true); }
+    else draw(pts, g);
+  });
+  svg.addEventListener('pointerleave', () => { if (!drag) draw(pts); });
+  svg.addEventListener('pointerdown', (ev) => {
+    ev.preventDefault(); svg.setPointerCapture(ev.pointerId);
+    const g = toGrid(ev), k = pts.findIndex((p) => same(p, g));
+    drag = { start: g, cur: g, k, mode: k >= 0 ? 'move' : 'new', moved: false };
+  });
+  svg.addEventListener('pointerup', () => {
+    if (!drag) return; const d = drag; drag = null; const g = d.cur;
+    if (d.mode === 'move') {
+      if (!d.moved) pts.splice(d.k, 1);                                         // click on a corner = remove it
+      else if (!pts.some((p, k) => k !== d.k && same(p, g))) pts[d.k] = g;      // drag a corner = move it
+    } else if (d.moved && g[0] !== d.start[0] && g[1] !== d.start[1]) {
+      const a = d.start; pts = [a, [g[0], a[1]], g, [a[0], g[1]]];              // drag on empty grid = rectangle
+    } else if (!d.moved) pts.push(g);                                           // click = add a corner
+    commit();
+  });
+  el.querySelector('.gd-clear').onclick = () => { pts = []; commit(); };
+  draw(pts);
 };
 
 // ═══════════════════ SHELL CONTROLS ═══════════════════
