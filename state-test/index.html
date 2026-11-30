@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>State Test Practice — Learning Adventure</title>
 <script src="g3-math-items.js"></script>
+<script src="g3-ela-reading-items.js"></script>
+<script src="g3-ela-writing-items.js"></script>
 <style>
 :root { --z:1; --teal:#1f6f7a; --teal-d:#174f57; --green:#2e9e5b; --bg:#fff; --fg:#111; --muted:#5d6b73; --line:#cfd8dc; --panel:#f4f8f9; --sel:#d7ecf0; }
 * { box-sizing:border-box; margin:0; padding:0; }
@@ -177,6 +179,60 @@ select.dd { font-size:.95em; padding:4px 6px; min-width:150px; border:1px solid 
 .explain { background:#fff8e6; border-radius:8px; padding:10px 12px; margin-top:8px; font-size:.95em; line-height:1.45; }
 .filter-row { display:flex; gap:10px; margin:10px 0; }
 @media (max-width: 760px) { .split { grid-template-columns:1fr; } .items-menu { grid-template-columns:repeat(5,52px); } .nld-wrap { transform:scale(.7); transform-origin:left top; } }
+
+/* ── reading / writing: passage + item panes ── */
+.item-area.pl { max-width:none; padding:0; height:100%; }
+.stage:has(.item-area.pl) { overflow:hidden; }
+.ps-layout { display:grid; grid-template-columns: 1fr 1fr; height:100%; }
+.ps-pane { overflow:auto; padding:22px 28px 120px; border-right:3px solid #c9d3d6; background:var(--bg); line-height:1.6; }
+.it-pane { overflow:auto; display:flex; flex-direction:column; }
+.it-inner { padding:20px 26px 140px; }
+.ps-main { font-size:1.25em; margin:0 0 10px; }
+.ps-title { font-size:1.1em; margin:22px 0 10px; color:var(--fg); } .ps-title:first-child { margin-top:0; }
+.ps-sub { font-size:1em; margin:16px 0 6px; }
+.ps-para { display:flex; gap:12px; margin:0 0 12px; } .ps-para p { margin:0; }
+.ps-n { flex:none; min-width:22px; height:22px; border:1px solid #9aa9ae; border-radius:3px; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; color:#4a5a60; margin-top:3px; }
+.ps-gloss { border-top:1px solid var(--line); margin:12px 0; padding-top:8px; font-size:.92em; } .ps-gloss p { margin:4px 0; }
+mark.hl { background:#ffe46b; color:#111; }
+.set-tabs { display:flex; flex-wrap:wrap; gap:4px; padding:10px 18px 0; border-bottom:1px solid var(--line); background:var(--panel); position:sticky; top:0; z-index:5; }
+.stab { border:1px solid #b7c3c7; border-bottom:none; background:#e6edef; padding:6px 12px; font-weight:700; cursor:pointer; border-radius:4px 4px 0 0; font-size:15px; color:#234; }
+.stab.cur { background:#fff; color:var(--teal-d); box-shadow:0 2px 0 #fff; }
+.stab.done::after { content:' ✓'; color:var(--green); }
+.part-lbl { font-weight:700; color:var(--teal-d); margin:18px 0 6px; font-size:1.05em; }
+.short-box { width:100%; min-height:200px; font:inherit; font-size:.95em; padding:10px; border:1px solid #9aa9ae; border-radius:4px; resize:vertical; }
+.hot-p { display:flex; gap:12px; margin:10px 0; line-height:1.7; } .hot-p p { margin:0; }
+.hs { cursor:pointer; border-radius:3px; padding:1px 0; } .hs:hover { background:#efe6fb; }
+.hs.on { background:#7b4bc4; color:#fff; }
+.hot.rv .hs { cursor:default; } .hs.ok { background:#cdeed9; } .hs.no { background:#f9d3c4; text-decoration:line-through; }
+.ed-essay { line-height:1.9; } .ed-essay p { margin:0 0 14px; }
+.ed-hl { position:relative; background:#fff1a8; border-bottom:2px solid #c9a400; cursor:pointer; padding:1px 2px; }
+.ed-hl.changed { background:#dfeefe; border-bottom-color:#1d4f8c; }
+.ed-hl s { color:#888; } .ed-new { font-weight:700; color:#1d4f8c; }
+.ed-pop { position:absolute; left:0; top:calc(100% + 4px); background:#fff; border:1px solid #888; box-shadow:0 4px 16px rgba(0,0,0,.25); z-index:30; min-width:170px; font-size:15px; line-height:1.3; cursor:default; color:#111; }
+.ed-pop-h { padding:8px 12px; background:var(--panel); font-weight:700; border-bottom:1px solid var(--line); white-space:nowrap; }
+.ed-opt { padding:8px 14px; cursor:pointer; } .ed-opt:hover { background:var(--sel); } .ed-opt.cur { font-weight:700; }
+.ed-rv.ok { background:#cdeed9; padding:1px 3px; } .ed-rv.no { background:#f9d3c4; padding:1px 3px; } .ed-rv s { color:#a33; }
+.rte { border:1px solid #9aa9ae; border-radius:4px; display:flex; flex-direction:column; }
+.rte-bar { display:flex; flex-wrap:wrap; gap:2px; padding:5px; background:var(--panel); border-bottom:1px solid var(--line); }
+.rte-bar button { min-width:32px; height:30px; border:1px solid transparent; background:none; cursor:pointer; font-size:14px; border-radius:3px; color:#223; }
+.rte-bar button:hover { border-color:#aab; background:#fff; } .rte-bar button.on { background:#d7ecf0; border-color:#8ab; }
+.rte-bar .sep { width:1px; background:#c3cdd0; margin:3px 4px; }
+.rte-body { min-height:340px; padding:12px 14px; font-size:.95em; line-height:1.6; outline:none; }
+.rte-foot { border-top:1px solid var(--line); padding:5px 10px; font-size:13px; color:var(--muted); text-align:right; }
+.listen-box { margin:8px 0 18px; }
+.player { display:flex; align-items:center; gap:10px; background:#eef3f4; border:1px solid var(--line); border-radius:24px; padding:6px 12px; max-width:420px; }
+.pl-btn { width:34px; height:34px; border-radius:50%; border:none; background:var(--teal); color:#fff; cursor:pointer; font-size:14px; }
+.pl-btn:disabled { background:#9aa; }
+.pl-bar { flex:1; height:6px; background:#cfd8dc; border-radius:3px; overflow:hidden; } .pl-bar div { height:100%; width:0; background:var(--teal); transition:width .3s; }
+.pl-time { font-size:13px; color:var(--muted); min-width:34px; } .pl-rate { font-size:13px; }
+.pl-note { font-size:13px; color:#a35; margin:4px 0; }
+.pl-words { margin-top:6px; background:none; border:none; color:var(--teal); text-decoration:underline; cursor:pointer; font-size:14px; padding:0; }
+.pl-script { margin-top:8px; padding:10px 12px; background:#f7fafb; border-left:3px solid var(--teal); font-size:.95em; white-space:pre-wrap; }
+.rv-opt { padding:4px 8px; margin:3px 0; border-radius:4px; font-size:.95em; } .rv-opt.ok { background:#cdeed9; } .rv-opt.no { background:#f9d3c4; }
+.explain ul { list-style:none; padding-left:4px; margin:4px 0 0; }
+.rubric { display:grid; gap:6px; margin:10px 0; max-width:520px; } .rubric div { display:flex; justify-content:space-between; background:var(--panel); padding:6px 10px; border-radius:6px; }
+.essay-out { white-space:pre-wrap; background:#fafcfc; border:1px solid var(--line); border-radius:6px; padding:10px 12px; margin:6px 0 10px; line-height:1.55; font-size:.95em; }
+@media (max-width: 760px) { .ps-layout { grid-template-columns:1fr; height:auto; } .item-area.pl { height:auto; } .stage:has(.item-area.pl) { overflow:auto; } .ps-pane, .it-pane { overflow:visible; } .ps-pane { border-right:none; border-bottom:3px solid #c9d3d6; } .set-tabs { position:static; } }
 </style>
 </head>
 <body>
@@ -301,14 +357,24 @@ const student = { name: localStorage.getItem('mathapp-student-name'), id: localS
 const BANKS = window.STATE_TEST_BANKS;
 const TESTS = [
   { key: 'g3-math', title: 'Grade 3 Math Practice Test', desc: '31 questions · not timed · new questions every time' },
-  { key: 'g3-ela-reading', title: 'Grade 3 ELA Reading Practice Test', desc: 'Coming soon', soon: true },
-  { key: 'g3-ela-writing', title: 'Grade 3 ELA Writing Practice Test', desc: 'Coming soon', soon: true }
+  { key: 'g3-ela-reading', title: 'Grade 3 ELA Reading Practice Test', desc: '20 questions · stories, articles, listening & editing · not timed' },
+  { key: 'g3-ela-writing', title: 'Grade 3 ELA Writing Practice Test', desc: 'Read 2 sources, write 1 opinion essay · not timed' }
 ];
 
 // ═══════════════════ state ═══════════════════
 let S = null;          // current session {bank, seed, resp, flags, notes, idx, elapsed, settings, startedAt, savedAt}
 let ITEMS = [];
+let SETS = {};
+let LABELS = [];
 let BANK = null;
+const PANE_HTML = {};   // passage panes keep highlights while moving between questions
+function loadTest() {
+  const built = BANK.buildTest(S.seed);
+  ITEMS = Array.isArray(built) ? built : built.items; SETS = (built && built.sets) || {};
+  let n = 1; LABELS = ITEMS.map((it) => { const s = it.span || 1, l = s > 1 ? `${n} - ${n + s - 1}` : String(n); n += s; return l; });
+  Object.keys(PANE_HTML).forEach((k) => delete PANE_HTML[k]);
+}
+const ptsOf = (it) => it.points || 1;
 let timerHandle = null, paused = false;
 const progKey = (bankKey) => `stp-inprogress-${bankKey}-${student.id}`;
 const histKey = () => `stp-history-${student.id}`;
@@ -357,12 +423,12 @@ const fmtTime = (s) => { const m = Math.floor(s / 60); return m ? `${m} min` : `
 // ═══════════════════ SESSION ═══════════════════
 function newSession(bankKey) {
   S = { bank: bankKey, seed: (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0, resp: {}, flags: {}, notes: {}, idx: 0, elapsed: 0, settings: { contrast: '', zoom: 1, font: '', line: '' }, startedAt: new Date().toISOString(), sessionId: 'st-' + Date.now() };
-  BANK = BANKS[bankKey]; ITEMS = BANK.buildTest(S.seed);
+  BANK = BANKS[bankKey]; loadTest();
   openSettings();
 }
 function resumeSession(bankKey) {
   S = JSON.parse(localStorage.getItem(progKey(bankKey)));
-  BANK = BANKS[bankKey]; ITEMS = BANK.buildTest(S.seed);
+  BANK = BANKS[bankKey]; loadTest();
   openSettings();
 }
 function openSettings() {
@@ -507,7 +573,7 @@ function editorAns(state) { if (!state) return null; const e = new MathEditor(st
 
 // ═══════════════════ ITEM RENDERING ═══════════════════
 function getResp(i) { return S.resp[i]; }
-function setResp(i, v) { S.resp[i] = v; S.lastSaved = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); persist(); updateProgress(); const sv = document.querySelector('.saved'); if (sv) sv.textContent = 'Last Saved: ' + S.lastSaved; }
+function setResp(i, v) { S.resp[i] = v; S.lastSaved = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); persist(); updateProgress(); const sv = document.querySelector('.saved'); if (sv) sv.textContent = 'Last Saved: ' + S.lastSaved; const tb = document.querySelector('.stab.cur'); if (tb) tb.classList.toggle('done', isAnswered(ITEMS[i], v)); }
 function isAnswered(it, r) {
   if (r == null) return false;
   switch (it.type) {
@@ -521,6 +587,11 @@ function isAnswered(it, r) {
     case 'fmodel': return r.parts > 1 || (r.shaded || []).length > 0;
     case 'bargraph': return Object.values(r).some((v) => v > 0);
     case 'griddraw': return (r.points || []).length > 0;
+    case 'ebsr': return r.a != null || r.b != null;
+    case 'short': return typeof r === 'string' && r.trim().length > 0;
+    case 'hottext': return Array.isArray(r) && r.length > 0;
+    case 'editing': return Object.keys(r).length > 0;
+    case 'essay': return !!(r.text && r.text.trim());
   }
   return false;
 }
@@ -530,23 +601,88 @@ function ansFor(it, r) {
   return null;
 }
 function grade(it, r) { try { return !!it.check(r, ansFor(it, r) || (it.type === 'cloze' || it.type === 'inline' ? {} : null)); } catch (e) { return false; } }
+function earned(it, r) { try { return it.score ? Math.max(0, Math.min(ptsOf(it), it.score(r))) : (grade(it, r) ? 1 : 0); } catch (e) { return 0; } }
 function answerText(it, r) { try { return it.answerText(r, ansFor(it, r) || (it.type === 'cloze' || it.type === 'inline' ? {} : null)); } catch (e) { return '(no answer)'; } }
 
 function updateProgress() { const n = ITEMS.filter((it, i) => isAnswered(it, S.resp[i])).length; const p = Math.round(100 * n / ITEMS.length); $('progFill').style.width = p + '%'; $('progPct').textContent = p + '%'; }
 
 function renderItem() {
-  activeEditor = null; $('dockHost').innerHTML = ''; closeMenus();
+  activeEditor = null; $('dockHost').innerHTML = ''; closeMenus(); stopListening();
+  savePane();
   const i = S.idx, it = ITEMS[i], area = $('itemArea');
   $('btnBack').disabled = i === 0;
-  const head = `<div class="item-head"><div class="qnum">${i + 1}</div>${S.flags[i] ? '<span class="flag-badge">⚑ Marked for review</span>' : ''}<span class="saved">${S.lastSaved && isAnswered(it, S.resp[i]) ? 'Last Saved: ' + S.lastSaved : ''}</span>
+  const head = `<div class="item-head"><div class="qnum">${LABELS[i]}</div>${S.flags[i] ? '<span class="flag-badge">⚑ Marked for review</span>' : ''}<span class="saved">${S.lastSaved && isAnswered(it, S.resp[i]) ? 'Last Saved: ' + S.lastSaved : ''}</span>
     <button class="item-menu-btn" id="itemMenuBtn" title="Item options">☰</button>
-    <div class="ctx hidden" id="ctxMenu"><div data-a="flag">${S.flags[i] ? '⚑ Unmark for Review' : '⚑ Mark for Review'}</div><div data-a="notes">✎ Notes</div></div></div>`;
+    <div class="ctx hidden" id="ctxMenu"><div data-a="flag">${S.flags[i] ? '⚑ Unmark for Review' : '⚑ Mark for Review'}</div>${it.set ? '<div data-a="hl">🖍 Highlight Selection</div><div data-a="unhl">Clear Highlights</div>' : ''}<div data-a="notes">✎ Notes</div></div></div>`;
   const body = `<div class="stem svgwrap">${it.stem}</div><div class="resp" id="resp"></div>`;
-  area.innerHTML = it.layout === 'split' ? `<div class="split"><div>${head}<div class="stem svgwrap">${it.stem}</div></div><div class="resp" id="resp" style="padding-top:30px"></div></div>` : head + body;
+  area.classList.toggle('pl', !!(it.set && SETS[it.set]));
+  if (it.set && SETS[it.set]) {
+    const same = ITEMS.map((x, k) => k).filter((k) => ITEMS[k].set === it.set);
+    const tabs = same.length > 1 ? `<div class="set-tabs">${same.map((k) => `<button class="stab ${k === i ? 'cur' : ''} ${isAnswered(ITEMS[k], S.resp[k]) ? 'done' : ''}" data-k="${k}">${LABELS[k]}</button>`).join('')}</div>` : '';
+    area.innerHTML = `<div class="ps-layout"><div class="ps-pane" id="psPane" data-set="${it.set}">${PANE_HTML[it.set] || SETS[it.set].html}</div><div class="it-pane">${tabs}<div class="it-inner">${head}${body}</div></div></div>`;
+    const pane = $('psPane'); if (PANE_SCROLL[it.set]) pane.scrollTop = PANE_SCROLL[it.set];
+    pane.onscroll = () => { PANE_SCROLL[it.set] = pane.scrollTop; };
+    initListen(pane, SETS[it.set].listen);
+    area.querySelectorAll('.stab').forEach((b) => b.onclick = () => { S.idx = +b.dataset.k; persist(); renderItem(); });
+  } else {
+    area.innerHTML = it.layout === 'split' ? `<div class="split"><div>${head}<div class="stem svgwrap">${it.stem}</div></div><div class="resp" id="resp" style="padding-top:30px"></div></div>` : head + body;
+  }
   $('itemMenuBtn').onclick = (e) => { e.stopPropagation(); $('ctxMenu').classList.toggle('hidden'); };
-  $('ctxMenu').querySelectorAll('div').forEach((d) => d.onclick = () => { if (d.dataset.a === 'flag') { S.flags[i] = !S.flags[i]; persist(); renderItem(); } else openNotes(); });
+  $('ctxMenu').querySelectorAll('div').forEach((d) => d.onmousedown = (e) => e.preventDefault());
+  $('ctxMenu').querySelectorAll('div').forEach((d) => d.onclick = () => {
+    const a = d.dataset.a;
+    if (a === 'flag') { S.flags[i] = !S.flags[i]; persist(); renderItem(); }
+    else if (a === 'hl') { highlightSelection(); $('ctxMenu').classList.add('hidden'); }
+    else if (a === 'unhl') { const pn = $('psPane'); if (pn) { pn.querySelectorAll('mark.hl').forEach((m) => m.replaceWith(...m.childNodes)); savePane(); } $('ctxMenu').classList.add('hidden'); }
+    else openNotes();
+  });
   RENDER[it.type]($('resp'), it, i);
   updateProgress(); $('stage').scrollTop = 0;
+}
+const PANE_SCROLL = {};
+function savePane() { const pn = document.getElementById('psPane'); if (pn) { const c = pn.cloneNode(true); c.querySelectorAll('.listen-box').forEach((b) => b.innerHTML = ''); PANE_HTML[pn.dataset.set] = c.innerHTML; } }
+function highlightSelection() {
+  const sel = window.getSelection(); const pn = $('psPane');
+  if (!sel || sel.isCollapsed || !pn || !pn.contains(sel.anchorNode)) { toast('First select some words in the passage'); return; }
+  const range = sel.getRangeAt(0);
+  // wrap each text node in the selection
+  const walker = document.createTreeWalker(range.commonAncestorContainer.nodeType === 3 ? range.commonAncestorContainer.parentNode : range.commonAncestorContainer, NodeFilter.SHOW_TEXT);
+  const nodes = []; while (walker.nextNode()) { const n = walker.currentNode; if (range.intersectsNode(n) && pn.contains(n) && n.textContent.trim()) nodes.push(n); }
+  nodes.forEach((n) => {
+    let s = 0, e = n.textContent.length;
+    if (n === range.startContainer) s = range.startOffset; if (n === range.endContainer) e = range.endOffset;
+    if (e <= s) return;
+    const mid = n.splitText(s); mid.splitText(e - s);
+    const m = document.createElement('mark'); m.className = 'hl'; mid.parentNode.insertBefore(m, mid); m.appendChild(mid);
+  });
+  sel.removeAllRanges(); savePane();
+}
+
+// ── listening passage (read aloud by the device's built-in voice) ──
+let LISTEN = null;
+function stopListening() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} if (LISTEN && LISTEN.timer) clearInterval(LISTEN.timer); LISTEN = null; }
+function initListen(pane, L) {
+  const box = pane.querySelector('.listen-box'); if (!box || !L) return;
+  const ok = 'speechSynthesis' in window;
+  box.innerHTML = `<div class="player"><button class="pl-btn" title="Play">▶</button><div class="pl-bar"><div></div></div><span class="pl-time">0:00</span>
+    <select class="pl-rate" title="Speed"><option value="0.8">0.8x</option><option value="1" selected>1.0x</option><option value="1.2">1.2x</option></select></div>
+    <div class="pl-note">${ok ? '' : 'Audio is not available on this device. Read the words instead.'}</div>
+    <button class="pl-words">${ok ? 'Show the words' : 'Hide the words'}</button><div class="pl-script ${ok ? 'hidden' : ''}">${esc(L.script)}</div>`;
+  const btn = box.querySelector('.pl-btn'), bar = box.querySelector('.pl-bar > div'), tm = box.querySelector('.pl-time');
+  box.querySelector('.pl-words').onclick = (e) => { const s = box.querySelector('.pl-script'); s.classList.toggle('hidden'); e.target.textContent = s.classList.contains('hidden') ? 'Show the words' : 'Hide the words'; };
+  if (!ok) { btn.disabled = true; return; }
+  btn.onclick = () => {
+    if (LISTEN && LISTEN.playing) { speechSynthesis.pause(); LISTEN.playing = false; btn.textContent = '▶'; return; }
+    if (LISTEN && !LISTEN.playing && speechSynthesis.paused) { speechSynthesis.resume(); LISTEN.playing = true; btn.textContent = '❚❚'; return; }
+    stopListening();
+    const u = new SpeechSynthesisUtterance(L.script); u.rate = +box.querySelector('.pl-rate').value; u.lang = 'en-US';
+    const voices = speechSynthesis.getVoices().filter((v) => /^en(-|_)US/i.test(v.lang)); if (voices.length) u.voice = voices.find((v) => /natural|samantha|aria|jenny|google us/i.test(v.name)) || voices[0];
+    LISTEN = { playing: true, t0: Date.now(), timer: null };
+    u.onboundary = (ev) => { bar.style.width = Math.min(100, 100 * ev.charIndex / L.script.length) + '%'; };
+    u.onend = () => { if (LISTEN) clearInterval(LISTEN.timer); bar.style.width = '100%'; btn.textContent = '▶'; LISTEN = null; };
+    LISTEN.timer = setInterval(() => { if (LISTEN && LISTEN.playing) { const s = Math.round((Date.now() - LISTEN.t0) / 1000); tm.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 500);
+    btn.textContent = '❚❚'; bar.style.width = '0'; speechSynthesis.speak(u);
+  };
 }
 
 const RENDER = {};
@@ -728,6 +864,70 @@ RENDER.griddraw = (el, it, i) => {
   draw(pts);
 };
 
+// ── two-part question (Part A / Part B) ──
+RENDER.ebsr = (el, it, i) => {
+  const r = getResp(i) || {};
+  const part = (key, P) => `<div class="part-lbl">Part ${key.toUpperCase()}</div><p>${P.q}</p>` + P.options.map((o, k) => `<div class="choice ${r[key] === k ? 'sel' : ''}" data-p="${key}" data-k="${k}"><span class="letter">${'ABCD'[k]}</span><span>${o}</span></div>`).join('');
+  el.innerHTML = part('a', it.partA) + part('b', it.partB);
+  el.querySelectorAll('.choice').forEach((c) => c.onclick = () => { const cur = { ...(getResp(i) || {}) }; cur[c.dataset.p] = +c.dataset.k; setResp(i, cur); RENDER.ebsr(el, it, i); });
+};
+// ── short written answer ──
+RENDER.short = (el, it, i) => {
+  el.innerHTML = `<textarea class="short-box" spellcheck="true" placeholder="Type your answer here…"></textarea>`;
+  const ta = el.querySelector('textarea'); ta.value = getResp(i) || '';
+  ta.oninput = () => setResp(i, ta.value);
+};
+// ── click a sentence (hot text) ──
+RENDER.hottext = (el, it, i) => {
+  const r = getResp(i) || [];
+  el.innerHTML = `<div class="hot">${it.excerpt.map((p) => `<div class="hot-p"><span class="ps-n">${p.n}</span><p>${p.s.map((s, k) => `<span class="hs ${r.includes(p.n + ':' + k) ? 'on' : ''}" data-key="${p.n}:${k}">${s}</span>`).join(' ')}</p></div>`).join('')}</div>`;
+  el.querySelectorAll('.hs').forEach((s) => s.onclick = () => {
+    const k = s.dataset.key; let cur = (getResp(i) || []).slice();
+    if (cur.includes(k)) cur = cur.filter((x) => x !== k); else { cur.push(k); while (cur.length > (it.maxSel || 1)) cur.shift(); }
+    setResp(i, cur); RENDER.hottext(el, it, i);
+  });
+};
+// ── editing: click a highlight, choose the replacement ──
+RENDER.editing = (el, it, i) => {
+  const r = getResp(i) || {};
+  el.innerHTML = `<div class="ed-essay">${it.essayHtml}</div>`;
+  el.querySelectorAll('.ed-hl').forEach((sp) => {
+    const b = +sp.dataset.b, bl = it.blanks[b], ch = r[b];
+    sp.innerHTML = ch && ch !== bl.orig ? `<s>${esc(bl.orig)}</s> <span class="ed-new">${esc(ch)}</span>` : esc(bl.orig);
+    sp.classList.toggle('changed', !!ch);
+    sp.onclick = (e) => {
+      e.stopPropagation(); document.querySelectorAll('.ed-pop').forEach((x) => x.remove());
+      const pop = document.createElement('div'); pop.className = 'ed-pop';
+      pop.innerHTML = `<div class="ed-pop-h">Replace "${esc(bl.orig)}" with:</div>` + bl.opts.map((o) => `<div class="ed-opt ${ch === o ? 'cur' : ''}">${esc(o)}</div>`).join('');
+      sp.appendChild(pop);
+      pop.querySelectorAll('.ed-opt').forEach((op, k) => op.onclick = (ev) => { ev.stopPropagation(); const cur = { ...(getResp(i) || {}) }; cur[b] = bl.opts[k]; setResp(i, cur); RENDER.editing(el, it, i); });
+    };
+  });
+};
+document.addEventListener('click', () => document.querySelectorAll('.ed-pop').forEach((x) => x.remove()));
+// ── essay editor ──
+RENDER.essay = (el, it, i) => {
+  const r = getResp(i) || {};
+  el.innerHTML = `<div class="rte"><div class="rte-bar">
+      <button data-c="bold" title="Bold"><b>B</b></button><button data-c="italic" title="Italic"><i>I</i></button><button data-c="underline" title="Underline"><u>U</u></button>
+      <span class="sep"></span><button data-c="insertOrderedList" title="Numbered list">1.</button><button data-c="insertUnorderedList" title="Bulleted list">•</button>
+      <button data-c="indent" title="Indent">⇥</button><button data-c="outdent" title="Outdent">⇤</button>
+      <span class="sep"></span><button data-c="undo" title="Undo">↶</button><button data-c="redo" title="Redo">↷</button>
+      <span class="sep"></span><button data-c="spell" title="Spell check on/off" class="${r.spell === false ? '' : 'on'}">abc✓</button></div>
+    <div class="rte-body" contenteditable="true" spellcheck="${r.spell === false ? 'false' : 'true'}"></div>
+    <div class="rte-foot"><span class="wc"></span></div></div>`;
+  const body = el.querySelector('.rte-body'); body.innerHTML = r.html || '<div><br></div>';
+  const wc = el.querySelector('.wc');
+  const count = () => { const t = body.innerText.trim(); const w = t ? t.split(/\s+/).length : 0; wc.textContent = `# Words ${w}/4000   # Chars ${t.length}/20000`; };
+  const save = () => { const cur = getResp(i) || {}; setResp(i, { ...cur, html: body.innerHTML, text: body.innerText.replace(/\n{3,}/g, '\n\n') }); count(); };
+  body.addEventListener('input', save); count();
+  el.querySelectorAll('.rte-bar button').forEach((b) => { b.onmousedown = (e) => e.preventDefault(); b.onclick = () => {
+    const c = b.dataset.c;
+    if (c === 'spell') { const on = body.getAttribute('spellcheck') !== 'true'; body.setAttribute('spellcheck', on); b.classList.toggle('on', on); body.focus(); const cur = getResp(i) || {}; setResp(i, { ...cur, spell: on }); return; }
+    body.focus(); document.execCommand(c, false, null); save();
+  }; });
+};
+
 // ═══════════════════ SHELL CONTROLS ═══════════════════
 function closeMenus() { $('itemsMenu').classList.add('hidden'); const c = $('ctxMenu'); if (c) c.classList.add('hidden'); }
 document.addEventListener('click', (e) => { if (!e.target.closest('#itemsMenu') && !e.target.closest('#btnItems')) $('itemsMenu').classList.add('hidden'); if (!e.target.closest('.item-head')) { const c = $('ctxMenu'); if (c) c.classList.add('hidden'); } });
@@ -740,7 +940,7 @@ $('btnLine').onclick = () => { S.settings.line = S.settings.line ? '' : '1'; app
 document.addEventListener('mousemove', (e) => { if (S && S.settings.line && !$('shell').classList.contains('hidden')) { const lr = $('lineReader'); lr.classList.remove('hidden'); lr.style.top = (e.clientY - 20) + 'px'; } });
 $('btnItems').onclick = (e) => {
   e.stopPropagation(); const m = $('itemsMenu');
-  m.innerHTML = ITEMS.map((it, k) => `<button class="pill ${k === S.idx ? 'cur' : ''} ${isAnswered(it, S.resp[k]) ? '' : 'unans'} ${S.flags[k] ? 'flag' : ''}" data-k="${k}">${k + 1}</button>`).join('') + '<button class="pill" data-k="review">Review</button>';
+  m.innerHTML = ITEMS.map((it, k) => `<button class="pill ${k === S.idx ? 'cur' : ''} ${isAnswered(it, S.resp[k]) ? '' : 'unans'} ${S.flags[k] ? 'flag' : ''}" data-k="${k}">${LABELS[k]}</button>`).join('') + '<button class="pill" data-k="review">Review</button>';
   m.classList.toggle('hidden');
   m.querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { m.classList.add('hidden'); if (b.dataset.k === 'review') openReview(); else { S.idx = +b.dataset.k; persist(); renderItem(); } });
 };
@@ -748,7 +948,7 @@ $('btnNotes').onclick = () => openNotes();
 $('btnHelp').onclick = () => modal('❓', `<h3>Help</h3><p><b>Back / Next</b> move between questions. <b>Items</b> lets you jump to any question.</p><p><b>☰ menu</b> on a question: Mark for Review, Notes.</p><p><b>Keypad</b>: use the buttons to type. ▢/▢ makes a fraction — type the top number, press ➡, then the bottom number.</p><p><b>Line Reader</b> highlights the line under your mouse. <b>Zoom</b> makes things bigger or smaller.</p><p><b>Pause</b> saves everything; you can come back later.</p>`, [{ t: 'Close' }]);
 $('btnPause').onclick = () => { paused = true; persist(); modal('Ⅱ', '<h3>Test paused</h3><p>Your answers are saved. You can resume now, or leave and come back later — press <b>Resume</b> on the test page.</p>', [{ t: 'Resume', fn: () => { paused = false; } }, { t: 'Leave for now', alt: true, fn: () => { clearInterval(timerHandle); renderHome(); } }]); };
 function openNotes() {
-  const i = S.idx; modal('✎', `<h3>Notes for question ${i + 1}</h3><textarea id="notesTxt" placeholder="Use this space to work out your answer…">${esc(S.notes[i] || '')}</textarea>`, [{ t: 'Save', fn: () => { S.notes[i] = $('notesTxt').value; persist(); } }, { t: 'Cancel', alt: true }]);
+  const i = S.idx; modal('✎', `<h3>Notes for question ${LABELS[i]}</h3><textarea id="notesTxt" placeholder="Use this space to work out your answer…">${esc(S.notes[i] || '')}</textarea>`, [{ t: 'Save', fn: () => { S.notes[i] = $('notesTxt').value; persist(); } }, { t: 'Cancel', alt: true }]);
   setTimeout(() => $('notesTxt') && $('notesTxt').focus(), 50);
 }
 function modal(icon, html, buttons) {
@@ -759,7 +959,7 @@ function modal(icon, html, buttons) {
 // ═══════════════════ REVIEW + SUBMIT ═══════════════════
 function openReview() {
   persist(); show('pgReview');
-  $('reviewGrid').innerHTML = ITEMS.map((it, k) => `<button class="pill ${isAnswered(it, S.resp[k]) ? '' : 'unans'} ${S.flags[k] ? 'flag' : ''}" data-k="${k}">${k + 1}</button>`).join('');
+  $('reviewGrid').innerHTML = ITEMS.map((it, k) => `<button class="pill ${isAnswered(it, S.resp[k]) ? '' : 'unans'} ${S.flags[k] ? 'flag' : ''}" data-k="${k}">${LABELS[k]}</button>`).join('');
   $('reviewGrid').querySelectorAll('[data-k]').forEach((b) => b.onclick = () => { S.idx = +b.dataset.k; show('shell'); renderItem(); });
 }
 $('btnBackToTest').onclick = () => { show('shell'); renderItem(); };
@@ -772,12 +972,16 @@ async function submitTest() {
   clearInterval(timerHandle);
   const questions = ITEMS.map((it, k) => {
     const r = S.resp[k];
-    return { n: k + 1, topic: it.topic, std: it.std, type: it.type, stemHtml: it.stem, question: htmlToText(it.stem), userAnswer: isAnswered(it, r) ? answerText(it, r) : '(no answer)', correctAnswer: it.correctText, isCorrect: grade(it, r), explanation: it.explanation };
+    const pts = ptsOf(it), got = isAnswered(it, r) ? earned(it, r) : 0;
+    const q = { n: LABELS[k], topic: it.topic, std: it.std, type: it.type, stemHtml: it.stem + (it.set && SETS[it.set] && it.type !== 'essay' ? '' : ''), question: htmlToText(it.stem), userAnswer: isAnswered(it, r) ? answerText(it, r) : '(no answer)', correctAnswer: it.correctText, isCorrect: got === pts, earned: got, points: pts, explanation: it.explanation, extraHtml: reviewExtra(it, r) };
+    if (it.type === 'short') q.approx = true;
+    if (it.type === 'essay') { const a = it.analyze ? it.analyze(r) : null; q.essay = (r && r.text) || ''; q.rubric = a; q.isCorrect = got >= 8; }
+    return q;
   });
-  const score = questions.filter((q) => q.isCorrect).length;
+  const score = questions.reduce((s, q) => s + (q.earned || 0), 0);
   const sub = {
     studentId: student.id, studentName: student.name, subject: BANK.subject, grade: BANK.grade, category: 'State Test Practice', difficulty: BANK.title, testTitle: BANK.title,
-    score, totalQuestions: ITEMS.length, isTest: true, completedAt: new Date().toISOString(), sessionId: S.sessionId, timeTaken: S.elapsed, seed: S.seed, questions
+    score, totalQuestions: ITEMS.reduce((s, it) => s + ptsOf(it), 0), bankKey: S.bank, isTest: true, completedAt: new Date().toISOString(), sessionId: S.sessionId, timeTaken: S.elapsed, seed: S.seed, questions
   };
   const hist = JSON.parse(localStorage.getItem(histKey()) || '[]'); hist.push(sub);
   while (JSON.stringify(hist).length > 1500000 && hist.length > 1) hist.shift();
@@ -788,10 +992,16 @@ async function submitTest() {
   if (db && !student.id.startsWith('local-')) { try { cloud = await Promise.race([addDoc(collection(db, 'submissions'), sub).then(() => true), new Promise((r) => setTimeout(() => r(false), 8000))]); } catch (e) { cloud = false; } }
   renderResults(sub, false, cloud);
 }
+function reviewExtra(it, r) {
+  if (it.type === 'ebsr') { const L = (P, k, key) => P.options.map((o, j) => `<div class="rv-opt ${j === P.correct ? 'ok' : ''} ${r && r[key] === j && j !== P.correct ? 'no' : ''}">${'ABCD'[j]}. ${o}</div>`).join(''); return `<div class="part-lbl">Part A</div><p>${it.partA.q}</p>${L(it.partA, 0, 'a')}<div class="part-lbl">Part B</div><p>${it.partB.q}</p>${L(it.partB, 1, 'b')}`; }
+  if (it.type === 'hottext') { const sel = r || []; return `<div class="hot rv">${it.excerpt.map((p) => `<div class="hot-p"><span class="ps-n">${p.n}</span><p>${p.s.map((s, k) => { const key = p.n + ':' + k; const ok = it.check([key]); return `<span class="hs ${ok ? 'ok' : ''} ${sel.includes(key) && !ok ? 'no' : ''}">${s}</span>`; }).join(' ')}</p></div>`).join('')}</div>`; }
+  if (it.type === 'editing') { const d = document.createElement('div'); d.innerHTML = it.essayHtml; d.querySelectorAll('.ed-hl').forEach((sp) => { const b = it.blanks[+sp.dataset.b], ch = (r && r[+sp.dataset.b]) || b.orig; sp.className = 'ed-rv ' + (ch === b.correct ? 'ok' : 'no'); sp.innerHTML = ch === b.correct ? esc(ch) : `<s>${esc(ch)}</s> <b>${esc(b.correct)}</b>`; }); return `<div class="ed-essay">${d.innerHTML}</div>`; }
+  return '';
+}
 function htmlToText(h) { const d = document.createElement('div'); d.innerHTML = h.replace(/<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g, ' $1/$2 ').replace(/<svg[\s\S]*?<\/svg>/g, ' [picture] ').replace(/<\/p>|<\/li>/g, ' '); return d.textContent.replace(/\s+/g, ' ').trim(); }
 
 // ═══════════════════ RESULTS ═══════════════════
-function topicStats(qs) { const m = {}; qs.forEach((q) => { m[q.topic] = m[q.topic] || { c: 0, t: 0 }; m[q.topic].t++; if (q.isCorrect) m[q.topic].c++; }); return m; }
+function topicStats(qs) { const m = {}; qs.forEach((q) => { m[q.topic] = m[q.topic] || { c: 0, t: 0 }; m[q.topic].t += q.points || 1; m[q.topic].c += q.earned != null ? q.earned : (q.isCorrect ? 1 : 0); }); return m; }
 function renderResults(sub, fromHistory, cloud) {
   show('pgResults'); document.body.classList.remove('c-rose', 'c-yb', 'c-rev', 'f-dys');
   const pct = Math.round(100 * sub.score / sub.totalQuestions), ts = topicStats(sub.questions || []);
@@ -807,14 +1017,32 @@ function renderResults(sub, fromHistory, cloud) {
     <div class="sec-title">Review your answers</div>
     <div class="filter-row"><button class="btn" data-f="bad">Show mistakes (${missed.length})</button><button class="btn alt" data-f="all">Show all</button></div>
     <div id="revList"></div>`;
-  const drawList = (f) => { const list = (sub.questions || []).filter((q) => f === 'all' || !q.isCorrect); $('revList').innerHTML = list.length ? list.map((q) => `<div class="rev-card ${q.isCorrect ? 'good' : 'bad'}"><div class="hdr"><span>Question ${q.n} · ${q.topic}</span><span>${q.isCorrect ? '✅ Correct' : '❌ Not quite'}</span></div>
-      <div class="stem svgwrap">${q.stemHtml || esc(q.question)}</div>
-      <div class="ans-line"><b>Your answer:</b> ${esc(q.userAnswer)}</div>${q.isCorrect ? '' : `<div class="ans-line"><b>Correct answer:</b> ${esc(q.correctAnswer)}</div>`}
-      <div class="explain">💡 ${esc(q.explanation)}</div></div>`).join('') : '<p>No mistakes — every answer was correct! 🎉</p>'; };
+  const card = (q) => {
+    if (q.essay != null) {
+      const a = q.rubric || { org: 0, ev: 0, conv: 0, total: 0, tips: [] };
+      return `<div class="rev-card ${q.earned >= 8 ? 'good' : 'bad'}"><div class="hdr"><span>Question ${q.n} · ${q.topic}</span><span>Estimated score: ${q.earned}/${q.points}</span></div>
+        <div class="stem">${q.stemHtml}</div>
+        <div class="rubric"><div><b>Organization & purpose</b><span>${a.org}/4</span></div><div><b>Evidence & details</b><span>${a.ev}/4</span></div><div><b>Conventions (spelling, capitals, punctuation)</b><span>${a.conv}/2</span></div></div>
+        <p class="s" style="color:#5d6b73">This is a computer estimate. A teacher (or Dad!) scores the real essay — the email includes your essay so he can read it.</p>
+        ${(a.tips || []).length ? `<div class="explain">💡 <b>Ways to make it stronger:</b><ul>${a.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+        <div class="sec-title" style="font-size:1em">Your essay (${a.words || 0} words)</div><div class="essay-out">${esc(q.essay || '(no essay)')}</div>
+        <button class="btn alt" data-copy="1">Copy essay</button></div>`;
+    }
+    const pl = q.points > 1 ? ` (${q.earned}/${q.points} points)` : '';
+    const verdict = q.approx ? (q.isCorrect ? '✅ Looks good' : '⚠ Check with the sample') : q.isCorrect ? '✅ Correct' + pl : (q.earned ? '🟡 Partly correct' + pl : '❌ Not quite' + pl);
+    return `<div class="rev-card ${q.isCorrect ? 'good' : 'bad'}"><div class="hdr"><span>Question ${q.n} · ${q.topic}</span><span>${verdict}</span></div>
+      <div class="stem svgwrap">${q.stemHtml || esc(q.question)}</div>${q.extraHtml || ''}
+      ${q.extraHtml && q.type !== 'ebsr' ? '' : `<div class="ans-line"><b>Your answer:</b> ${esc(q.userAnswer)}</div>`}
+      ${q.isCorrect && !q.approx ? '' : q.extraHtml && q.type !== 'ebsr' ? '' : `<div class="ans-line"><b>${q.approx ? 'Sample answer' : 'Correct answer'}:</b> ${esc(q.approx ? q.correctAnswer.replace(/^Sample answer: /, '') : q.correctAnswer)}</div>`}
+      ${q.approx ? '<p class="s" style="color:#5d6b73">Written answers are checked by the computer for key ideas, so this mark is only a guess. Compare your answer with the sample.</p>' : ''}
+      <div class="explain">💡 ${esc(q.explanation)}</div></div>`;
+  };
+  const drawList = (f) => { const list = (sub.questions || []).filter((q) => f === 'all' || !q.isCorrect); $('revList').innerHTML = list.length ? list.map(card).join('') : '<p>No mistakes — every answer was correct! 🎉</p>';
+    $('revList').querySelectorAll('[data-copy]').forEach((b) => b.onclick = () => { const t = (sub.questions.find((q) => q.essay != null) || {}).essay || ''; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Essay copied'), () => toast('Could not copy — select the text instead')); }); };
   drawList(missed.length ? 'bad' : 'all');
   $('resultsBody').querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { $('resultsBody').querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('alt', x !== b)); drawList(b.dataset.f); });
   $('btnEmail').onclick = () => emailResults(sub);
-  $('btnAgain').onclick = () => newSession(sub.questions ? 'g3-math' : 'g3-math');
+  $('btnAgain').onclick = () => newSession(sub.bankKey || (BANK && BANK.key) || 'g3-math');
 }
 $('lnkHome').onclick = (e) => { e.preventDefault(); renderHome(); };
 
@@ -823,12 +1051,22 @@ function emailResults(sub) {
   const subject = `${sub.studentName} – ${sub.testTitle}: ${sub.score}/${sub.totalQuestions} (${pct}%)`;
   let body = `Hi Dad,\n\nI finished a practice test!\n\n${sub.testTitle}\nDate: ${new Date(sub.completedAt).toLocaleString()}\nScore: ${sub.score} out of ${sub.totalQuestions} (${pct}%)\nTime: ${fmtTime(sub.timeTaken || 0)}\n\nBy topic:\n`;
   Object.entries(ts).forEach(([t, v]) => body += `- ${t}: ${v.c}/${v.t}\n`);
+  const essayQ = (sub.questions || []).find((q) => q.essay != null);
+  if (essayQ) {
+    const a = essayQ.rubric || {};
+    body += `\nEstimated essay score: ${essayQ.earned}/${essayQ.points} (Organization ${a.org}/4, Evidence ${a.ev}/4, Conventions ${a.conv}/2) — computer estimate, please read it!\nWords: ${a.words || 0}\n\nMy essay:\n`;
+    const t = essayQ.essay || '(no essay)'; body += t.length > 1300 ? t.slice(0, 1300) + '…\n(The rest is in the app.)\n' : t + '\n';
+    body += `\n— Sent from Learning Adventure`;
+    window.location.href = `mailto:${PARENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return;
+  }
   const missed = (sub.questions || []).filter((q) => !q.isCorrect);
   if (missed.length) {
     body += `\nQuestions I missed:\n`;
     let shown = 0;
     for (const q of missed) {
-      const line = `\nQ${q.n} (${q.topic}): ${q.question.slice(0, 160)}${q.question.length > 160 ? '…' : ''}\n   My answer: ${q.userAnswer}\n   Correct: ${q.correctAnswer}\n`;
+      const ua = String(q.userAnswer), ca = String(q.correctAnswer);
+      const line = `\nQ${q.n} (${q.topic})${q.points > 1 ? ` ${q.earned}/${q.points} pts` : ''}: ${q.question.slice(0, 140)}${q.question.length > 140 ? '…' : ''}\n   My answer: ${ua.slice(0, 200)}${ua.length > 200 ? '…' : ''}\n   ${q.approx ? 'Sample' : 'Correct'}: ${ca.slice(0, 200)}${ca.length > 200 ? '…' : ''}\n`;
       if (body.length + line.length > 1700) { body += `\n…and ${missed.length - shown} more (see the app for details).\n`; break; }
       body += line; shown++;
     }
