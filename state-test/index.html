@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>State Test Practice — Learning Adventure</title>
 <script src="g3-math-items.js"></script>
+<script src="g3-ela-reading-lit.js"></script>
+<script src="g3-ela-reading-info.js"></script>
+<script src="g3-ela-reading-edit.js"></script>
 <script src="g3-ela-reading-items.js"></script>
+<script src="g3-ela-writing-topics.js"></script>
 <script src="g3-ela-writing-items.js"></script>
 <style>
 :root { --z:1; --teal:#1f6f7a; --teal-d:#174f57; --green:#2e9e5b; --bg:#fff; --fg:#111; --muted:#5d6b73; --line:#cfd8dc; --panel:#f4f8f9; --sel:#d7ecf0; }
@@ -70,6 +74,10 @@ table.hist th { color:var(--muted); font-weight:600; }
 .stage { flex:1; overflow:auto; background:var(--bg); color:var(--fg); position:relative; }
 .item-area { max-width:1000px; margin:0 auto; padding:26px 20px 140px; font-size:calc(18px * var(--z)); background:var(--bg); color:var(--fg); }
 .item-head { display:flex; align-items:flex-end; border-bottom:1px solid #6aa0ad; margin-bottom:22px; position:relative; }
+.chal-badge { background:#fff3c4; color:#7a5a00; border:1px solid #e6c449; border-radius:14px; padding:3px 10px; font-weight:700; font-size:.9em; margin-left:10px; align-self:center; }
+.chal-mini { color:#7a5a00; font-size:.9em; margin-left:6px; white-space:nowrap; }
+.chal-box { display:flex; gap:16px; align-items:center; background:#fffbea; border:1px solid #e6c449; border-radius:10px; padding:12px 16px; margin:14px 0; }
+.chal-score { font-size:1.8em; font-weight:700; color:#7a5a00; white-space:nowrap; }
 .qnum { background:var(--teal); color:#fff; font-weight:700; font-size:1.25em; padding:6px 10px; min-width:38px; text-align:center; }
 .saved { font-size:11px; color:var(--muted); padding:0 8px 2px; }
 .item-menu-btn { position:absolute; right:0; bottom:6px; width:34px; height:30px; border-radius:50%; border:1px solid #888; background:#fff; font-size:16px; }
@@ -356,9 +364,9 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const student = { name: localStorage.getItem('mathapp-student-name'), id: localStorage.getItem('mathapp-student-id') };
 const BANKS = window.STATE_TEST_BANKS;
 const TESTS = [
-  { key: 'g3-math', title: 'Grade 3 Math Practice Test', desc: '31 questions · not timed · new questions every time' },
+  { key: 'g3-math', title: 'Grade 3 Math Practice Test', desc: '31 questions + 5 ⭐ Grade 4 challenge questions · not timed · questions you haven’t seen come first' },
   { key: 'g3-ela-reading', title: 'Grade 3 ELA Reading Practice Test', desc: '20 questions · stories, articles, listening & editing · not timed' },
-  { key: 'g3-ela-writing', title: 'Grade 3 ELA Writing Practice Test', desc: 'Read 2 sources, write 1 opinion essay · not timed' }
+  { key: 'g3-ela-writing', title: 'Grade 3 ELA Writing Practice Test', desc: 'Read 2 sources, then write 1 essay (opinion, informational, or story) · not timed' }
 ];
 
 // ═══════════════════ state ═══════════════════
@@ -367,10 +375,13 @@ let ITEMS = [];
 let SETS = {};
 let LABELS = [];
 let BANK = null;
+let USED = [];          // ids of the templates / passages / topics this test used (for unseen-first rotation)
+let HIST_ROWS = [];     // finished tests (this device + cloud), refreshed on the home page
+const ENGINE_V = 2;
 const PANE_HTML = {};   // passage panes keep highlights while moving between questions
 function loadTest() {
-  const built = BANK.buildTest(S.seed);
-  ITEMS = Array.isArray(built) ? built : built.items; SETS = (built && built.sets) || {};
+  const built = BANK.buildTest(S.seed, S.usage || {});
+  ITEMS = Array.isArray(built) ? built : built.items; SETS = (built && built.sets) || {}; USED = (built && built.used) || [];
   let n = 1; LABELS = ITEMS.map((it) => { const s = it.span || 1, l = s > 1 ? `${n} - ${n + s - 1}` : String(n); n += s; return l; });
   Object.keys(PANE_HTML).forEach((k) => delete PANE_HTML[k]);
 }
@@ -411,23 +422,32 @@ async function loadHistory() {
     } catch (e) { /* offline: local only */ }
   }
   rows.sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''));
+  HIST_ROWS = rows;
   if (!rows.length) { $('historyBox').innerHTML = '<p class="s" style="color:#5d6b73">No tests finished yet. Your scores will show up here.</p>'; return; }
   $('historyBox').innerHTML = `<table class="hist"><tr><th>Date</th><th>Test</th><th>Score</th><th>Time</th><th></th></tr>${rows.map((r, i) => `<tr>
     <td>${new Date(r.completedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td>
-    <td>${esc(r.testTitle || r.difficulty || 'Practice test')}</td><td><b>${r.score}/${r.totalQuestions}</b> (${Math.round(100 * r.score / r.totalQuestions)}%)</td>
+    <td>${esc(r.testTitle || r.difficulty || 'Practice test')}</td><td><b>${r.score}/${r.totalQuestions}</b> (${Math.round(100 * r.score / r.totalQuestions)}%)${r.challengeTotal ? ` <span class="chal-mini">⭐ ${r.challengeScore}/${r.challengeTotal}</span>` : ''}</td>
     <td>${fmtTime(r.timeTaken || 0)}</td><td>${r.questions ? `<a href="#" data-hist="${i}">Review</a>` : ''}</td></tr>`).join('')}</table>`;
   $('historyBox').querySelectorAll('[data-hist]').forEach((a) => a.onclick = (e) => { e.preventDefault(); renderResults(rows[+a.dataset.hist], true); });
 }
 const fmtTime = (s) => { const m = Math.floor(s / 60); return m ? `${m} min` : `${s} sec`; };
 
 // ═══════════════════ SESSION ═══════════════════
+// how many earlier tests used each template / passage set / writing topic (this device + cloud)
+function usageFor(bankKey) {
+  const rows = HIST_ROWS.slice(), seen = new Set(rows.map((r) => r.sessionId));
+  JSON.parse(localStorage.getItem(histKey()) || '[]').forEach((r) => { if (!seen.has(r.sessionId)) rows.push(r); });
+  const u = {}; rows.forEach((r) => { if (r.bankKey === bankKey && Array.isArray(r.used)) r.used.forEach((k) => { u[k] = (u[k] || 0) + 1; }); });
+  return u;
+}
 function newSession(bankKey) {
-  S = { bank: bankKey, seed: (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0, resp: {}, flags: {}, notes: {}, idx: 0, elapsed: 0, settings: { contrast: '', zoom: 1, font: '', line: '' }, startedAt: new Date().toISOString(), sessionId: 'st-' + Date.now() };
+  S = { v: ENGINE_V, usage: usageFor(bankKey), bank: bankKey, seed: (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0, resp: {}, flags: {}, notes: {}, idx: 0, elapsed: 0, settings: { contrast: '', zoom: 1, font: '', line: '' }, startedAt: new Date().toISOString(), sessionId: 'st-' + Date.now() };
   BANK = BANKS[bankKey]; loadTest();
   openSettings();
 }
 function resumeSession(bankKey) {
   S = JSON.parse(localStorage.getItem(progKey(bankKey)));
+  if (S.v !== ENGINE_V) { localStorage.removeItem(progKey(bankKey)); toast('The practice test was updated — starting a fresh test.'); newSession(bankKey); return; }
   BANK = BANKS[bankKey]; loadTest();
   openSettings();
 }
@@ -611,7 +631,7 @@ function renderItem() {
   savePane();
   const i = S.idx, it = ITEMS[i], area = $('itemArea');
   $('btnBack').disabled = i === 0;
-  const head = `<div class="item-head"><div class="qnum">${LABELS[i]}</div>${S.flags[i] ? '<span class="flag-badge">⚑ Marked for review</span>' : ''}<span class="saved">${S.lastSaved && isAnswered(it, S.resp[i]) ? 'Last Saved: ' + S.lastSaved : ''}</span>
+  const head = `<div class="item-head"><div class="qnum">${LABELS[i]}</div>${it.challenge ? '<span class="chal-badge" title="A Grade 4 question for extra challenge. It does not count in your main score.">⭐ Challenge</span>' : ''}${S.flags[i] ? '<span class="flag-badge">⚑ Marked for review</span>' : ''}<span class="saved">${S.lastSaved && isAnswered(it, S.resp[i]) ? 'Last Saved: ' + S.lastSaved : ''}</span>
     <button class="item-menu-btn" id="itemMenuBtn" title="Item options">☰</button>
     <div class="ctx hidden" id="ctxMenu"><div data-a="flag">${S.flags[i] ? '⚑ Unmark for Review' : '⚑ Mark for Review'}</div>${it.set ? '<div data-a="hl">🖍 Highlight Selection</div><div data-a="unhl">Clear Highlights</div>' : ''}<div data-a="notes">✎ Notes</div></div></div>`;
   const body = `<div class="stem svgwrap">${it.stem}</div><div class="resp" id="resp"></div>`;
@@ -973,15 +993,17 @@ async function submitTest() {
   const questions = ITEMS.map((it, k) => {
     const r = S.resp[k];
     const pts = ptsOf(it), got = isAnswered(it, r) ? earned(it, r) : 0;
-    const q = { n: LABELS[k], topic: it.topic, std: it.std, type: it.type, stemHtml: it.stem + (it.set && SETS[it.set] && it.type !== 'essay' ? '' : ''), question: htmlToText(it.stem), userAnswer: isAnswered(it, r) ? answerText(it, r) : '(no answer)', correctAnswer: it.correctText, isCorrect: got === pts, earned: got, points: pts, explanation: it.explanation, extraHtml: reviewExtra(it, r) };
+    const q = { n: LABELS[k], challenge: !!it.challenge, topic: it.topic, std: it.std, type: it.type, stemHtml: it.stem + (it.set && SETS[it.set] && it.type !== 'essay' ? '' : ''), question: htmlToText(it.stem), userAnswer: isAnswered(it, r) ? answerText(it, r) : '(no answer)', correctAnswer: it.correctText, isCorrect: got === pts, earned: got, points: pts, explanation: it.explanation, extraHtml: reviewExtra(it, r) };
     if (it.type === 'short') q.approx = true;
-    if (it.type === 'essay') { const a = it.analyze ? it.analyze(r) : null; q.essay = (r && r.text) || ''; q.rubric = a; q.isCorrect = got >= 8; }
+    if (it.type === 'essay') { const a = it.analyze ? it.analyze(r) : null; q.essay = (r && r.text) || ''; q.rubric = a; q.rubricLabels = it.rubricLabels || null; q.isCorrect = got >= 8; }
     return q;
   });
-  const score = questions.reduce((s, q) => s + (q.earned || 0), 0);
+  const main = questions.filter((q) => !q.challenge), chal = questions.filter((q) => q.challenge);
+  const score = main.reduce((s, q) => s + (q.earned || 0), 0);
   const sub = {
     studentId: student.id, studentName: student.name, subject: BANK.subject, grade: BANK.grade, category: 'State Test Practice', difficulty: BANK.title, testTitle: BANK.title,
-    score, totalQuestions: ITEMS.reduce((s, it) => s + ptsOf(it), 0), bankKey: S.bank, isTest: true, completedAt: new Date().toISOString(), sessionId: S.sessionId, timeTaken: S.elapsed, seed: S.seed, questions
+    score, totalQuestions: main.reduce((s, q) => s + q.points, 0), bankKey: S.bank, used: USED,
+    challengeScore: chal.reduce((s, q) => s + (q.earned || 0), 0), challengeTotal: chal.reduce((s, q) => s + q.points, 0), isTest: true, completedAt: new Date().toISOString(), sessionId: S.sessionId, timeTaken: S.elapsed, seed: S.seed, questions
   };
   const hist = JSON.parse(localStorage.getItem(histKey()) || '[]'); hist.push(sub);
   while (JSON.stringify(hist).length > 1500000 && hist.length > 1) hist.shift();
@@ -1001,7 +1023,7 @@ function reviewExtra(it, r) {
 function htmlToText(h) { const d = document.createElement('div'); d.innerHTML = h.replace(/<span class="frac"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g, ' $1/$2 ').replace(/<svg[\s\S]*?<\/svg>/g, ' [picture] ').replace(/<\/p>|<\/li>/g, ' '); return d.textContent.replace(/\s+/g, ' ').trim(); }
 
 // ═══════════════════ RESULTS ═══════════════════
-function topicStats(qs) { const m = {}; qs.forEach((q) => { m[q.topic] = m[q.topic] || { c: 0, t: 0 }; m[q.topic].t += q.points || 1; m[q.topic].c += q.earned != null ? q.earned : (q.isCorrect ? 1 : 0); }); return m; }
+function topicStats(qs) { const m = {}; qs.filter((q) => !q.challenge).forEach((q) => { m[q.topic] = m[q.topic] || { c: 0, t: 0 }; m[q.topic].t += q.points || 1; m[q.topic].c += q.earned != null ? q.earned : (q.isCorrect ? 1 : 0); }); return m; }
 function renderResults(sub, fromHistory, cloud) {
   show('pgResults'); document.body.classList.remove('c-rose', 'c-yb', 'c-rev', 'f-dys');
   const pct = Math.round(100 * sub.score / sub.totalQuestions), ts = topicStats(sub.questions || []);
@@ -1012,6 +1034,7 @@ function renderResults(sub, fromHistory, cloud) {
       <div><div style="font-size:1.3em;font-weight:600">${pct}% · ${msg}</div><div class="s" style="color:#5d6b73">${esc(sub.testTitle || '')} · ${new Date(sub.completedAt).toLocaleString()} · Time: ${fmtTime(sub.timeTaken || 0)}</div>
       ${fromHistory ? '' : `<div class="s" style="color:#5d6b73">${cloud ? '✓ Saved to your Learning Adventure account' : '✓ Saved on this device'}</div>`}</div></div>
     <div class="btn-row"><button class="btn green" id="btnEmail">📧 Email results to Dad</button><button class="btn alt" id="btnAgain">Take a new practice test</button></div>
+    ${sub.challengeTotal ? `<div class="chal-box"><div class="chal-score">⭐ ${sub.challengeScore}/${sub.challengeTotal}</div><div><b>Challenge questions (Grade 4)</b><br><span class="s">${sub.challengeScore === sub.challengeTotal ? 'Wow — you got every challenge question! You are working above grade level. 🚀' : sub.challengeScore ? 'Nice stretch! These are next year’s skills, so any right answer is a win.' : 'These are next year’s skills — read the explanations below to learn them early.'} They do <b>not</b> count in your main score.</span></div></div>` : ''}
     <div class="sec-title">How you did in each area</div>
     ${Object.entries(ts).map(([t, v]) => `<div class="topic-row"><div>${t}</div><div class="topic-bar"><div style="width:${100 * v.c / v.t}%"></div></div><div>${v.c}/${v.t}</div></div>`).join('')}
     <div class="sec-title">Review your answers</div>
@@ -1022,7 +1045,7 @@ function renderResults(sub, fromHistory, cloud) {
       const a = q.rubric || { org: 0, ev: 0, conv: 0, total: 0, tips: [] };
       return `<div class="rev-card ${q.earned >= 8 ? 'good' : 'bad'}"><div class="hdr"><span>Question ${q.n} · ${q.topic}</span><span>Estimated score: ${q.earned}/${q.points}</span></div>
         <div class="stem">${q.stemHtml}</div>
-        <div class="rubric"><div><b>Organization & purpose</b><span>${a.org}/4</span></div><div><b>Evidence & details</b><span>${a.ev}/4</span></div><div><b>Conventions (spelling, capitals, punctuation)</b><span>${a.conv}/2</span></div></div>
+        <div class="rubric"><div><b>${(q.rubricLabels || [])[0] || 'Organization & purpose'}</b><span>${a.org}/4</span></div><div><b>${(q.rubricLabels || [])[1] || 'Evidence & details'}</b><span>${a.ev}/4</span></div><div><b>Conventions (spelling, capitals, punctuation)</b><span>${a.conv}/2</span></div></div>
         <p class="s" style="color:#5d6b73">This is a computer estimate. A teacher (or Dad!) scores the real essay — the email includes your essay so he can read it.</p>
         ${(a.tips || []).length ? `<div class="explain">💡 <b>Ways to make it stronger:</b><ul>${a.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
         <div class="sec-title" style="font-size:1em">Your essay (${a.words || 0} words)</div><div class="essay-out">${esc(q.essay || '(no essay)')}</div>
@@ -1030,7 +1053,7 @@ function renderResults(sub, fromHistory, cloud) {
     }
     const pl = q.points > 1 ? ` (${q.earned}/${q.points} points)` : '';
     const verdict = q.approx ? (q.isCorrect ? '✅ Looks good' : '⚠ Check with the sample') : q.isCorrect ? '✅ Correct' + pl : (q.earned ? '🟡 Partly correct' + pl : '❌ Not quite' + pl);
-    return `<div class="rev-card ${q.isCorrect ? 'good' : 'bad'}"><div class="hdr"><span>Question ${q.n} · ${q.topic}</span><span>${verdict}</span></div>
+    return `<div class="rev-card ${q.isCorrect ? 'good' : 'bad'}"><div class="hdr"><span>Question ${q.n} · ${q.challenge ? '⭐ ' : ''}${q.topic}</span><span>${verdict}</span></div>
       <div class="stem svgwrap">${q.stemHtml || esc(q.question)}</div>${q.extraHtml || ''}
       ${q.extraHtml && q.type !== 'ebsr' ? '' : `<div class="ans-line"><b>Your answer:</b> ${esc(q.userAnswer)}</div>`}
       ${q.isCorrect && !q.approx ? '' : q.extraHtml && q.type !== 'ebsr' ? '' : `<div class="ans-line"><b>${q.approx ? 'Sample answer' : 'Correct answer'}:</b> ${esc(q.approx ? q.correctAnswer.replace(/^Sample answer: /, '') : q.correctAnswer)}</div>`}
@@ -1051,10 +1074,11 @@ function emailResults(sub) {
   const subject = `${sub.studentName} – ${sub.testTitle}: ${sub.score}/${sub.totalQuestions} (${pct}%)`;
   let body = `Hi Dad,\n\nI finished a practice test!\n\n${sub.testTitle}\nDate: ${new Date(sub.completedAt).toLocaleString()}\nScore: ${sub.score} out of ${sub.totalQuestions} (${pct}%)\nTime: ${fmtTime(sub.timeTaken || 0)}\n\nBy topic:\n`;
   Object.entries(ts).forEach(([t, v]) => body += `- ${t}: ${v.c}/${v.t}\n`);
+  if (sub.challengeTotal) body += `\n⭐ Grade 4 challenge questions (not in the score above): ${sub.challengeScore}/${sub.challengeTotal}\n`;
   const essayQ = (sub.questions || []).find((q) => q.essay != null);
   if (essayQ) {
     const a = essayQ.rubric || {};
-    body += `\nEstimated essay score: ${essayQ.earned}/${essayQ.points} (Organization ${a.org}/4, Evidence ${a.ev}/4, Conventions ${a.conv}/2) — computer estimate, please read it!\nWords: ${a.words || 0}\n\nMy essay:\n`;
+    body += `\nEstimated essay score: ${essayQ.earned}/${essayQ.points} (${a.type === 'narrative' ? 'Narrative' : a.type === 'informative' ? 'Informational' : 'Opinion'} — Organization ${a.org}/4, ${a.type === 'narrative' ? 'Development' : 'Evidence'} ${a.ev}/4, Conventions ${a.conv}/2) — computer estimate, please read it!\nWords: ${a.words || 0}\n\nMy essay:\n`;
     const t = essayQ.essay || '(no essay)'; body += t.length > 1300 ? t.slice(0, 1300) + '…\n(The rest is in the app.)\n' : t + '\n';
     body += `\n— Sent from Learning Adventure`;
     window.location.href = `mailto:${PARENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -1066,7 +1090,7 @@ function emailResults(sub) {
     let shown = 0;
     for (const q of missed) {
       const ua = String(q.userAnswer), ca = String(q.correctAnswer);
-      const line = `\nQ${q.n} (${q.topic})${q.points > 1 ? ` ${q.earned}/${q.points} pts` : ''}: ${q.question.slice(0, 140)}${q.question.length > 140 ? '…' : ''}\n   My answer: ${ua.slice(0, 200)}${ua.length > 200 ? '…' : ''}\n   ${q.approx ? 'Sample' : 'Correct'}: ${ca.slice(0, 200)}${ca.length > 200 ? '…' : ''}\n`;
+      const line = `\nQ${q.n} (${q.challenge ? '⭐ ' : ''}${q.topic})${q.points > 1 ? ` ${q.earned}/${q.points} pts` : ''}: ${q.question.slice(0, 140)}${q.question.length > 140 ? '…' : ''}\n   My answer: ${ua.slice(0, 200)}${ua.length > 200 ? '…' : ''}\n   ${q.approx ? 'Sample' : 'Correct'}: ${ca.slice(0, 200)}${ca.length > 200 ? '…' : ''}\n`;
       if (body.length + line.length > 1700) { body += `\n…and ${missed.length - shown} more (see the app for details).\n`; break; }
       body += line; shown++;
     }

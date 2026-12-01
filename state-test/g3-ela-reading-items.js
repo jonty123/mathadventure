@@ -330,7 +330,7 @@
     let n = 0, h = '';
     set.passages.forEach((p, k) => {
       h += `<h2 class="ps-title">Passage ${k + 1}: ${p.title}</h2>`;
-      p.paras.forEach((t) => { n++; h += `<div class="ps-para"><span class="ps-n">${n}</span><p>${t}</p></div>`; });
+      p.paras.forEach((t) => { n++; h += `<div class="ps-para${t.includes('\n') ? ' poem' : ''}"><span class="ps-n">${n}</span><p>${t.replace(/\n/g, '<br>')}</p></div>`; });
       if (p.glossary) h += `<div class="ps-gloss"><b>Glossary</b>${p.glossary.map(([w, d]) => `<p><i>${w}</i>: ${d}</p>`).join('')}</div>`;
     });
     if (set.listen) h += `<h2 class="ps-title">Passage 3: ${set.listen.title}</h2><p>${set.listen.intro}</p><div class="listen-box" data-listen="1"></div>`;
@@ -406,9 +406,22 @@
       explanation: 'Check each highlight: ' + blanks.map((b) => `“${b.orig}” should be “${b.correct}”`).join('; ') + '. Read the whole sentence to hear which word fits: verb tense (past or present), spelling, and joining words like but / because / so.' };
   }
 
-  function buildTest(seed) {
-    R = mulberry32(seed >>> 0);
-    const lit = pick(LIT), info = pick(INFO), ed = pick(EDIT);
+  // extra sets live in g3-ela-reading-lit.js / -info.js / -edit.js and are merged in at build time
+  function allSets() {
+    const X = window.G3_READING_EXTRA || {};
+    return { LIT: LIT.concat(X.LIT || []), INFO: INFO.concat(X.INFO || []), EDIT: EDIT.concat(X.EDIT || []) };
+  }
+  // least-used first (usage counts come from earlier finished tests), ties broken by the seed
+  function leastUsed(list, usage, prefix) {
+    const tagged = shuffle(list).map((x, i) => ({ x, u: usage[prefix + x.id] || 0, i }));
+    tagged.sort((a, b) => a.u - b.u || a.i - b.i);
+    return tagged[0].x;
+  }
+
+  function buildTest(seed, usage) {
+    R = mulberry32(seed >>> 0); usage = usage || {};
+    const A = allSets();
+    const lit = leastUsed(A.LIT, usage, 'lit:'), info = leastUsed(A.INFO, usage, 'info:'), ed = leastUsed(A.EDIT, usage, 'edit:');
     const sets = {};
     sets.A = { html: passageHTML(lit), wide: true };
     sets.B = { html: passageHTML(info), listen: info.listen };
@@ -419,9 +432,9 @@
     items.push(buildEditing(ed));
     items.forEach((it, i) => { it.id = i; });
     R = Math.random;
-    return { items, sets };
+    return { items, sets, used: ['lit:' + lit.id, 'info:' + info.id, 'edit:' + ed.id] };
   }
 
   window.STATE_TEST_BANKS = window.STATE_TEST_BANKS || {};
-  window.STATE_TEST_BANKS['g3-ela-reading'] = { key: 'g3-ela-reading', title: 'Grade 3 ELA Reading Practice Test', subject: 'state-test-ela-reading', grade: 'grade3', kind: 'passages', buildTest, _data: { LIT, INFO, EDIT } };
+  window.STATE_TEST_BANKS['g3-ela-reading'] = { key: 'g3-ela-reading', title: 'Grade 3 ELA Reading Practice Test', subject: 'state-test-ela-reading', grade: 'grade3', kind: 'passages', buildTest, allSets, _sentences: sentences, _data: { LIT, INFO, EDIT } };
 })();
