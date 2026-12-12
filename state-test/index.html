@@ -11,6 +11,8 @@
 <script src="g3-ela-reading-items.js"></script>
 <script src="g3-ela-writing-topics.js"></script>
 <script src="g3-ela-writing-items.js"></script>
+<script src="g34-math-bank.js"></script>
+<script src="g34-math-exam.js"></script>
 <style>
 :root { --z:1; --teal:#1f6f7a; --teal-d:#174f57; --green:#2e9e5b; --bg:#fff; --fg:#111; --muted:#5d6b73; --line:#cfd8dc; --panel:#f4f8f9; --sel:#d7ecf0; }
 * { box-sizing:border-box; margin:0; padding:0; }
@@ -92,6 +94,9 @@ table.hist th { color:var(--muted); font-weight:600; }
 .data-table { border-collapse:collapse; margin:4px 0 16px; } .data-table th, .data-table td { border:2px solid var(--fg); padding:6px 18px; text-align:center; }
 .frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:.85em; line-height:1.05; margin:0 2px; }
 .frac > span:first-child { border-bottom:1.5px solid currentColor; padding:0 2px; }
+.g34-tag { display:inline-block; font-size:12px; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:10px; padding:1px 9px; margin-bottom:10px; }
+.g34-fig { margin:12px 0 4px; }
+.card-test.hl { border:2px solid var(--teal); box-shadow:0 0 0 4px var(--sel); }
 .blank-box { display:inline-block; width:.9em; height:.9em; border:1.5px solid currentColor; vertical-align:middle; margin:0 3px; }
 .svgwrap svg text { fill:currentColor; }
 svg { max-width:100%; }
@@ -364,6 +369,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const student = { name: localStorage.getItem('mathapp-student-name'), id: localStorage.getItem('mathapp-student-id') };
 const BANKS = window.STATE_TEST_BANKS;
 const TESTS = [
+  { key: 'g34-math', title: 'Grade 3 & 4 Math Exam', desc: '30 questions mixed from grades 3 and 4 · not timed · new questions each time from a bank of 1,300' },
   { key: 'g3-math', title: 'Grade 3 Math Practice Test', desc: '31 questions + 5 ⭐ Grade 4 challenge questions · not timed · questions you haven’t seen come first' },
   { key: 'g3-ela-reading', title: 'Grade 3 ELA Reading Practice Test', desc: '20 questions · stories, articles, listening & editing · not timed' },
   { key: 'g3-ela-writing', title: 'Grade 3 ELA Writing Practice Test', desc: 'Read 2 sources, then write 1 essay (opinion, informational, or story) · not timed' }
@@ -398,10 +404,10 @@ function persist() { if (!S) return; S.savedAt = Date.now(); localStorage.setIte
 function renderHome() {
   show('pgHome');
   if (!student.name || !student.id) { $('noStudent').classList.remove('hidden'); $('whoLine').textContent = ''; $('testList').innerHTML = ''; $('historyBox').innerHTML = ''; return; }
-  $('whoLine').innerHTML = `Student: <b>${esc(student.name)}</b> · Grade 3`;
+  $('whoLine').innerHTML = `Student: <b>${esc(student.name)}</b>`;
   $('testList').innerHTML = TESTS.map((t) => {
     const ip = !t.soon && localStorage.getItem(progKey(t.key));
-    return `<div class="card-test ${t.soon ? 'soon' : ''}"><div><div class="t">${t.title}</div><div class="s">${t.desc}</div></div>
+    return `<div class="card-test ${t.soon ? 'soon' : ''} ${location.hash === '#' + t.key ? 'hl' : ''}"><div><div class="t">${t.title}</div><div class="s">${t.desc}</div></div>
       <div class="btn-row" style="margin:0">${t.soon ? '' : (ip ? `<button class="btn green" data-resume="${t.key}">Resume</button><button class="btn alt" data-start="${t.key}">Start New</button>` : `<button class="btn" data-start="${t.key}">Start</button>`)}</div></div>`;
   }).join('');
   $('testList').querySelectorAll('[data-start]').forEach((b) => b.onclick = () => { const k = b.dataset.start; if (localStorage.getItem(progKey(k)) && !confirm('Start a brand-new test? Your unfinished test will be thrown away.')) return; newSession(k); });
