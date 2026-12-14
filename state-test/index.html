@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>State Test Practice — Learning Adventure</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6f7a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Practice Tests">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <script src="g3-math-items.js"></script>
 <script src="g3-ela-reading-lit.js"></script>
 <script src="g3-ela-reading-info.js"></script>
@@ -171,6 +178,13 @@ select.dd { font-size:.95em; padding:4px 6px; min-width:150px; border:1px solid 
 .modal .body { padding:18px 20px; flex:1; }
 .modal h3 { margin-bottom:8px; } .modal p { margin:6px 0; line-height:1.45; }
 .modal textarea { width:100%; height:160px; font-size:15px; padding:8px; }
+.offline-box { border-radius:10px; padding:10px 14px; margin:0 0 14px; font-size:.95em; background:#eef3f4; color:#33464d; }
+.offline-box.ok { background:#e3f5ea; color:#1d6b3e; } .offline-box.warn { background:#fff3d6; color:#6b4e00; }
+.send-box { border:2px solid var(--green); background:#f2fbf5; border-radius:12px; padding:14px 18px; margin:14px 0; }
+.send-box .t { font-weight:600; font-size:1.05em; } .send-box .s { color:var(--muted); font-size:.9em; margin-top:4px; }
+.send-box ul { margin:8px 0 0 20px; font-size:.92em; } .send-box .btn-row { margin:10px 0 0; }
+.name-form { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+.name-form input { font-size:1.05em; padding:9px 12px; border:2px solid var(--line); border-radius:10px; min-width:220px; }
 .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#333; color:#fff; padding:8px 18px; border-radius:20px; z-index:120; font-size:14px; }
 
 /* review page */
@@ -252,14 +266,16 @@ mark.hl { background:#ffe46b; color:#111; }
 
 <!-- ═══════════ HOME ═══════════ -->
 <section id="pgHome" class="page">
-  <div class="page-head"><h1>🏁 State Test Practice</h1><a href="../index.html">← Back to Learning Adventure</a></div>
+  <div class="page-head"><h1>🏁 State Test Practice</h1><a href="../index.html" id="lnkBack">← Back to Learning Adventure</a></div>
   <div class="page-body">
+    <div id="offlineBox" class="offline-box hidden"></div>
     <h2>Your Tests</h2>
     <p id="whoLine"></p>
     <div id="noStudent" class="hidden">
-      <p>Please go back to the Learning Adventure home page and enter your name first, so your scores can be saved.</p>
-      <div class="btn-row"><a class="btn" href="../index.html" style="text-decoration:none">Go to home page</a></div>
+      <p>Type your first name so your scores can be saved on this device.</p>
+      <form class="name-form" id="nameForm"><input id="nameInput" maxlength="30" autocomplete="off" placeholder="Your first name"><button class="btn" type="submit">Save my name</button></form>
     </div>
+    <div id="sendBox"></div>
     <div id="testList"></div>
     <div class="sec-title">📈 My past results</div>
     <div id="historyBox"><p class="s">Loading…</p></div>
@@ -366,7 +382,7 @@ const dbReady = (async () => {
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const student = { name: localStorage.getItem('mathapp-student-name'), id: localStorage.getItem('mathapp-student-id') };
+let student = { name: localStorage.getItem('mathapp-student-name'), id: localStorage.getItem('mathapp-student-id') };
 const BANKS = window.STATE_TEST_BANKS;
 const TESTS = [
   { key: 'g34-math', title: 'Grade 3 & 4 Math Exam', desc: '30 questions mixed from grades 3 and 4 · not timed · new questions each time from a bank of 1,300' },
@@ -403,7 +419,10 @@ function persist() { if (!S) return; S.savedAt = Date.now(); localStorage.setIte
 // ═══════════════════ HOME ═══════════════════
 function renderHome() {
   show('pgHome');
-  if (!student.name || !student.id) { $('noStudent').classList.remove('hidden'); $('whoLine').textContent = ''; $('testList').innerHTML = ''; $('historyBox').innerHTML = ''; return; }
+  renderOffline();
+  if (!student.name || !student.id) { $('noStudent').classList.remove('hidden'); $('whoLine').textContent = ''; $('testList').innerHTML = ''; $('sendBox').innerHTML = ''; $('historyBox').innerHTML = ''; return; }
+  $('noStudent').classList.add('hidden');
+  initSendTracking(); renderSendBox();
   $('whoLine').innerHTML = `Student: <b>${esc(student.name)}</b>`;
   $('testList').innerHTML = TESTS.map((t) => {
     const ip = !t.soon && localStorage.getItem(progKey(t.key));
@@ -425,6 +444,7 @@ async function loadHistory() {
       const remote = snap.docs.map((d) => d.data());
       const seen = new Set(rows.map((r) => r.sessionId));
       remote.forEach((r) => { if (!seen.has(r.sessionId)) rows.push(r); });
+      uploadMissing(local, new Set(remote.map((r) => r.sessionId)));
     } catch (e) { /* offline: local only */ }
   }
   rows.sort((a, b) => (b.completedAt || '').localeCompare(a.completedAt || ''));
@@ -702,10 +722,12 @@ function initListen(pane, L) {
     if (LISTEN && !LISTEN.playing && speechSynthesis.paused) { speechSynthesis.resume(); LISTEN.playing = true; btn.textContent = '❚❚'; return; }
     stopListening();
     const u = new SpeechSynthesisUtterance(L.script); u.rate = +box.querySelector('.pl-rate').value; u.lang = 'en-US';
-    const voices = speechSynthesis.getVoices().filter((v) => /^en(-|_)US/i.test(v.lang)); if (voices.length) u.voice = voices.find((v) => /natural|samantha|aria|jenny|google us/i.test(v.name)) || voices[0];
+    let voices = speechSynthesis.getVoices().filter((v) => /^en(-|_)US/i.test(v.lang)); if (!navigator.onLine && voices.some((v) => v.localService)) voices = voices.filter((v) => v.localService); if (voices.length) u.voice = voices.find((v) => /natural|samantha|aria|jenny|google us/i.test(v.name)) || voices[0];
     LISTEN = { playing: true, t0: Date.now(), timer: null };
     u.onboundary = (ev) => { bar.style.width = Math.min(100, 100 * ev.charIndex / L.script.length) + '%'; };
     u.onend = () => { if (LISTEN) clearInterval(LISTEN.timer); bar.style.width = '100%'; btn.textContent = '▶'; LISTEN = null; };
+    u.onerror = (ev) => { if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return; if (LISTEN) clearInterval(LISTEN.timer); LISTEN = null; btn.textContent = '▶';
+      box.querySelector('.pl-note').textContent = 'The voice is not working right now. Read the words instead.'; box.querySelector('.pl-script').classList.remove('hidden'); box.querySelector('.pl-words').textContent = 'Hide the words'; };
     LISTEN.timer = setInterval(() => { if (LISTEN && LISTEN.playing) { const s = Math.round((Date.now() - LISTEN.t0) / 1000); tm.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } }, 500);
     btn.textContent = '❚❚'; bar.style.width = '0'; speechSynthesis.speak(u);
   };
@@ -1017,7 +1039,7 @@ async function submitTest() {
   localStorage.removeItem(progKey(S.bank));
   let cloud = false;
   await Promise.race([dbReady, new Promise((r) => setTimeout(r, 4000))]);
-  if (db && !student.id.startsWith('local-')) { try { cloud = await Promise.race([addDoc(collection(db, 'submissions'), sub).then(() => true), new Promise((r) => setTimeout(() => r(false), 8000))]); } catch (e) { cloud = false; } }
+  if (db && !student.id.startsWith('local-')) { try { cloud = await Promise.race([addDoc(collection(db, 'submissions'), cloudCopy(sub)).then(() => true), new Promise((r) => setTimeout(() => r(false), 8000))]); } catch (e) { cloud = false; } }
   renderResults(sub, false, cloud);
 }
 function reviewExtra(it, r) {
@@ -1070,7 +1092,7 @@ function renderResults(sub, fromHistory, cloud) {
     $('revList').querySelectorAll('[data-copy]').forEach((b) => b.onclick = () => { const t = (sub.questions.find((q) => q.essay != null) || {}).essay || ''; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Essay copied'), () => toast('Could not copy — select the text instead')); }); };
   drawList(missed.length ? 'bad' : 'all');
   $('resultsBody').querySelectorAll('[data-f]').forEach((b) => b.onclick = () => { $('resultsBody').querySelectorAll('[data-f]').forEach((x) => x.classList.toggle('alt', x !== b)); drawList(b.dataset.f); });
-  $('btnEmail').onclick = () => emailResults(sub);
+  $('btnEmail').onclick = () => { markEmailed([sub.sessionId]); emailResults(sub); };
   $('btnAgain').onclick = () => newSession(sub.bankKey || (BANK && BANK.key) || 'g3-math');
 }
 $('lnkHome').onclick = (e) => { e.preventDefault(); renderHome(); };
@@ -1105,9 +1127,142 @@ function emailResults(sub) {
   window.location.href = `mailto:${PARENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+// ═══════════════════ OFFLINE (tablet on vacation) ═══════════════════
+// sw.js keeps every file of this page on the device once it has been opened with internet.
+const swSupported = 'serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+let OFFLINE = { state: swSupported ? 'checking' : 'unsupported' };
+if (swSupported) {
+  navigator.serviceWorker.register('sw.js').catch(() => { OFFLINE = { state: 'failed' }; renderOffline(); });
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  checkOffline();
+}
+async function swStatus() {
+  const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 4000))]);
+  if (!reg || !reg.active) return null;
+  return new Promise((resolve) => {
+    const ch = new MessageChannel(); const t = setTimeout(() => resolve(null), 4000);
+    ch.port1.onmessage = (e) => { clearTimeout(t); resolve(e.data); };
+    reg.active.postMessage({ type: 'offline-status' }, [ch.port2]);
+  });
+}
+async function checkOffline(tries = 0) {
+  let st = null; try { st = await swStatus(); } catch (e) {}
+  if (st && st.ready) OFFLINE = { state: 'ready', version: st.version };
+  else if (!navigator.onLine) OFFLINE = { state: 'notsaved' };
+  else { OFFLINE = { state: 'saving' }; if (tries < 30) setTimeout(() => checkOffline(tries + 1), 3000); else OFFLINE = { state: 'failed' }; }
+  renderOffline();
+}
+function renderOffline() {
+  const box = $('offlineBox'); if (!box) return;
+  const on = navigator.onLine;
+  $('lnkBack').classList.toggle('hidden', !on);
+  const msg = {
+    ready: ['ok', `✓ Ready to use without internet. All the tests are saved on this device.${on ? '' : ' (You are offline right now.)'}`],
+    checking: ['', 'Checking whether the tests are saved on this device…'],
+    saving: ['', 'Saving the tests on this device so they work without internet… keep this page open for a moment.'],
+    notsaved: ['warn', '⚠ The tests are not saved on this device yet. Connect to the internet and open this page once.'],
+    failed: ['warn', on ? '⚠ The tests could not be saved for offline use. Close this page and open it again while you have internet.' : '⚠ The tests are not saved on this device yet. Connect to the internet and open this page once.'],
+    unsupported: ['warn', '⚠ This browser cannot save the tests for use without internet.']
+  }[OFFLINE.state];
+  box.className = 'offline-box ' + msg[0]; box.textContent = msg[1];
+}
+window.addEventListener('online', () => { renderOffline(); if (!$('pgHome').classList.contains('hidden')) { renderSendBox(); loadHistory(); } if (OFFLINE.state !== 'ready') checkOffline(); });
+window.addEventListener('offline', () => { renderOffline(); if (!$('pgHome').classList.contains('hidden')) renderSendBox(); });
+
+// ── first name when this device has none (e.g. the app was never opened online) ──
+$('nameForm').onsubmit = (e) => {
+  e.preventDefault(); const name = $('nameInput').value.trim(); if (!name) { $('nameInput').focus(); return; }
+  const id = 'local-' + Date.now();
+  localStorage.setItem('mathapp-student-name', name); localStorage.setItem('mathapp-student-id', id);
+  student = { name, id }; renderHome();
+};
+
+// ═══════════════════ SEND MY RESULTS ═══════════════════
+// Each finished test stays on this device. Tests nobody has emailed yet are listed
+// under "Send my results"; one tap writes them into an email for Dad.
+const EMAIL_MAX = 1800;   // keep each email short enough for any email app
+const loadHist = () => JSON.parse(localStorage.getItem(histKey()) || '[]');
+const saveHist = (h) => localStorage.setItem(histKey(), JSON.stringify(h));
+function cloudCopy(sub) { const c = Object.assign({}, sub); delete c.emailedAt; return c; }
+function initSendTracking() {
+  // results finished before this feature existed were already shown/emailed: don't list them
+  const k = `stp-sendinit-${student.id}`; if (localStorage.getItem(k)) return;
+  const h = loadHist(); h.forEach((r) => { if (!r.emailedAt) r.emailedAt = 'before'; }); saveHist(h); localStorage.setItem(k, '1');
+}
+function markEmailed(ids) { const h = loadHist(), at = new Date().toISOString(); h.forEach((r) => { if (ids.includes(r.sessionId) && !r.emailedAt) r.emailedAt = at; }); saveHist(h); }
+const unsentRows = () => loadHist().filter((r) => !r.emailedAt).sort((a, b) => (a.completedAt || '').localeCompare(b.completedAt || ''));
+const clip = (t, n) => { t = String(t); return t.length > n ? t.slice(0, n) + '…' : t; };
+function resultBlock(sub, room) {
+  const pct = Math.round(100 * sub.score / sub.totalQuestions), ts = topicStats(sub.questions || []);
+  let b = `\n=== ${sub.testTitle} ===\nDate: ${new Date(sub.completedAt).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}\nScore: ${sub.score}/${sub.totalQuestions} (${pct}%) · Time: ${fmtTime(sub.timeTaken || 0)}\n`;
+  if (sub.challengeTotal) b += `⭐ Grade 4 challenge: ${sub.challengeScore}/${sub.challengeTotal}\n`;
+  const topics = Object.entries(ts); if (topics.length) b += 'By topic: ' + topics.map(([t, v]) => `${t} ${v.c}/${v.t}`).join(', ') + '\n';
+  const essayQ = (sub.questions || []).find((q) => q.essay != null);
+  if (essayQ) {
+    const a = essayQ.rubric || {};
+    b += `Essay estimate: ${essayQ.earned}/${essayQ.points} (Organization ${a.org}/4, ${a.type === 'narrative' ? 'Development' : 'Evidence'} ${a.ev}/4, Conventions ${a.conv}/2, ${a.words || 0} words) — computer estimate\nMy essay:\n`;
+    const left = Math.max(200, room - b.length - 40);
+    b += clip(essayQ.essay || '(no essay)', left) + (String(essayQ.essay || '').length > left ? '\n(The rest is in the app.)' : '') + '\n';
+    return b;
+  }
+  const missed = (sub.questions || []).filter((q) => !q.isCorrect);
+  if (!missed.length) return b + 'Every question right!\n';
+  b += 'Missed:\n';
+  let shown = 0;
+  for (const q of missed) {
+    const line = `- Q${q.n} ${q.topic}: ${clip(q.question, 70)} | me: ${clip(q.userAnswer, 30)} | ${q.approx ? 'sample' : 'answer'}: ${clip(q.correctAnswer, 30)}\n`;
+    if (b.length + line.length > room - 40) { b += `- …and ${missed.length - shown} more (see the app)\n`; break; }
+    b += line; shown++;
+  }
+  return b;
+}
+// Pack unsent results into as few emails as fit EMAIL_MAX each.
+function buildEmails(rows) {
+  const name = student.name || 'Me', emails = []; let cur = null;
+  const head = (n) => `Hi Dad,\n\nHere ${n === 1 ? 'is a test' : 'are tests'} I finished in Learning Adventure.\n`;
+  for (const r of rows) {
+    // keep each test short (scores + first few mistakes) so several fit in one email; essays get more room
+    const essay = (r.questions || []).some((q) => q.essay != null);
+    const block = resultBlock(r, essay ? EMAIL_MAX - head(2).length - 40 : 560);
+    if (!cur || head(2).length + cur.text.length + block.length > EMAIL_MAX) { cur = { ids: [], text: '' }; emails.push(cur); }
+    cur.ids.push(r.sessionId); cur.text += block;
+  }
+  return emails.map((e, i) => ({ ids: e.ids,
+    subject: `${name} – ${e.ids.length} test result${e.ids.length > 1 ? 's' : ''} from Learning Adventure${emails.length > 1 ? ` (part ${i + 1} of ${emails.length})` : ''}`,
+    body: head(e.ids.length) + e.text + '\nAll the questions and explanations are in the app.\n— Sent from Learning Adventure' }));
+}
+function renderSendBox() {
+  const box = $('sendBox'); if (!box || !student.id) return;
+  const rows = unsentRows();
+  if (!rows.length) { box.innerHTML = ''; return; }
+  const emails = buildEmails(rows), on = navigator.onLine;
+  box.innerHTML = `<div class="send-box"><div class="t">📮 ${rows.length} result${rows.length > 1 ? 's' : ''} waiting to send to Dad</div>
+    <ul>${rows.map((r) => `<li>${esc(r.testTitle)} · ${new Date(r.completedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · ${r.score}/${r.totalQuestions}</li>`).join('')}</ul>
+    <div class="s">${on ? (emails.length > 1 ? `They fit in ${emails.length} emails. Tap the button, press Send in the email app, then come back for the next one.` : 'Tap the button, then press Send in the email app.') : 'You are offline. They are saved on this device. When you have wifi, tap the button to send them.'}</div>
+    <div class="btn-row"><button class="btn green" id="btnSendAll">📧 Send my results${emails.length > 1 ? ` (email 1 of ${emails.length})` : ''}</button></div></div>`;
+  $('btnSendAll').onclick = () => {
+    const e = emails[0]; markEmailed(e.ids);
+    toast('Opening your email app — press Send there');
+    setTimeout(renderSendBox, 300);
+    window.location.href = `mailto:${PARENT_EMAIL}?subject=${encodeURIComponent(e.subject)}&body=${encodeURIComponent(e.body)}`;
+  };
+}
+// Back online: copy tests finished offline into the Learning Adventure account too.
+let uploading = false;
+async function uploadMissing(local, remoteIds) {
+  if (uploading || !db || !student.id || student.id.startsWith('local-')) return; uploading = true;
+  try {
+    for (const r of local.filter((x) => x.studentId === student.id && x.sessionId && !remoteIds.has(x.sessionId)).slice(0, 20)) {
+      const ok = await Promise.race([addDoc(collection(db, 'submissions'), cloudCopy(r)).then(() => true, () => false), new Promise((res) => setTimeout(() => res(false), 8000))]);
+      if (!ok) break;
+    }
+  } finally { uploading = false; }
+}
+
 // expose for testing
-window.__stp = { get S() { return S; }, get ITEMS() { return ITEMS; }, grade, isAnswered, renderItem, openReview, submitTest, newSession };
+window.__stp = { get S() { return S; }, get ITEMS() { return ITEMS; }, grade, isAnswered, renderItem, openReview, submitTest, newSession, buildEmails, unsentRows, renderSendBox, get OFFLINE() { return OFFLINE; } };
 renderHome();
+
 </script>
 </body>
 </html>
