@@ -75,6 +75,12 @@ node replenish-questions.js --subject math --grade grade3 --dry-run
 
 Required env vars: `ANTHROPIC_API_KEY` plus Firebase credentials. Copy `.env.example` to `.env` and fill in values. In production these are GitHub Actions secrets (see `.github/workflows/replenish-questions.yml`).
 
+## State test page works offline
+
+`state-test/` (math exam, SAS reading and writing) is an installable offline app: `state-test/sw.js` saves every file listed in its `FILES` once the page is opened online, and `manifest.webmanifest` lets a tablet add it to the home screen. Finished tests are kept in `localStorage`; a "Send my results" box on the home page emails any not yet emailed, and tests finished offline are copied to Firestore the next time the page loads online.
+
+After changing any file in `state-test/` (or adding one to `FILES`), run `node tools/offline/stamp-sw.cjs` so devices pick up the new copy; `--check` fails if it is stale. Tests: `node tools/offline/sw-test.cjs` and (with `npm i --no-save jsdom`) `node tools/offline/page-test.cjs`.
+
 ## edu-app-template
 
 `edu-app-template/` is a standalone, subject-agnostic copy of the app. Edit `edu-app-template/config.js` and `edu-app-template/questions.js` to create a new subject app. Full instructions in `edu-app-template/README.md`.
