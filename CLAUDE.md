@@ -81,6 +81,10 @@ Required env vars: `ANTHROPIC_API_KEY` plus Firebase credentials. Copy `.env.exa
 
 After changing any file in `state-test/` (or adding one to `FILES`), run `node tools/offline/stamp-sw.cjs` so devices pick up the new copy; `--check` fails if it is stale. Tests: `node tools/offline/sw-test.cjs` and (with `npm i --no-save jsdom`) `node tools/offline/page-test.cjs`.
 
+## Highway Rush game (offline)
+
+`highway-rush/` is a standalone racing game for Neo (no shared code with the app). Like `state-test/`, it has a `manifest.webmanifest` and `sw.js` so it can be added to an iPhone Home Screen and play with no internet. After changing any file in `highway-rush/`, change `VERSION` in `highway-rush/sw.js` so devices download the new copy. Live at https://jonty123.github.io/mathadventure/highway-rush/.
+
 ## edu-app-template
 
 `edu-app-template/` is a standalone, subject-agnostic copy of the app. Edit `edu-app-template/config.js` and `edu-app-template/questions.js` to create a new subject app. Full instructions in `edu-app-template/README.md`.
