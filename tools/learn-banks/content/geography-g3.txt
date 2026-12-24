@@ -1,0 +1,76 @@
+# Grade 3 Geography — hand-written questions.
+# Format: question | correct answer | wrong | wrong | wrong | explanation
+
+# Topic: Map Skills
+What part of a map explains what the symbols mean? | the map key (legend) | the compass rose | the title | the scale | The map key, also called the legend, lists each symbol and tells what it stands for.
+What does a compass rose show on a map? | directions | distances | the date | the weather | A compass rose shows north, south, east, and west so you can tell which way is which.
+On most maps, north is toward the ___ of the map. | top | bottom | left | right | Most maps are drawn with north at the top. South is at the bottom, east on the right, and west on the left.
+On a map with north at the top, east is on the ___. | right | left | top | bottom | Facing a map with north up, east is to your right and west is to your left.
+What are the four cardinal directions? | north, south, east, and west | up, down, left, and right | northeast, northwest, southeast, and southwest | front, back, inside, and outside | The cardinal directions are the four main directions: north, south, east, and west.
+Which direction is halfway between north and east? | northeast | southeast | northwest | southwest | Intermediate directions are between the cardinal directions. Northeast is between north and east.
+Which direction is halfway between south and west? | southwest | southeast | northwest | northeast | Southwest is between south and west. On a map with north up, it points to the lower left.
+What does a map scale help you find? | how far apart places really are | which way is north | what symbols mean | the name of the map | A scale compares distance on the map to real distance, like "1 inch = 10 miles."
+A map scale says 1 inch = 5 miles. Two towns are 3 inches apart on the map. How far apart are they really? | 15 miles | 8 miles | 3 miles | 5 miles | Each inch stands for 5 miles, so 3 inches stand for 3 × 5 = 15 miles.
+What is a globe? | a model of Earth shaped like a ball | a flat map of a city | a kind of compass | a picture of the moon | A globe is a round model of Earth. It shows the true shapes and sizes of land and water better than a flat map.
+Why do people use flat maps instead of globes for trips? | They fold up and can show small areas in detail. | They are always more accurate. | Globes do not show oceans. | Flat maps are round. | Flat maps are easy to carry and can zoom in on a small area, like a town. Globes show the whole Earth but not small details.
+On a map, blue usually stands for ___. | water | forests | deserts | cities | Mapmakers usually color oceans, lakes, and rivers blue.
+A star inside a circle on a state map usually shows the ___. | state capital | largest lake | tallest mountain | airport | Many maps use a star, often in a circle, to mark a capital city. Always check the map key to be sure.
+What kind of map shows roads and highways? | a road map | a weather map | a population map | a physical map of oceans | Road maps show highways, streets, and towns so people can plan trips.
+A map grid has letters across the top and numbers down the side. What is a grid used for? | finding a place quickly by its letter and number | measuring temperature | showing elevation | telling time | You can find a place using its square, like "C4," where column C meets row 4.
+
+# Topic: Continents & Oceans
+How many continents are there on Earth? | 7 | 5 | 9 | 50 | The seven continents are North America, South America, Europe, Asia, Africa, Australia, and Antarctica.
+On which continent is the United States? | North America | South America | Europe | Asia | The United States is in North America, along with Canada and Mexico.
+Which is the largest continent? | Asia | Africa | North America | Europe | Asia is the largest continent by both land area and population.
+Which is the smallest continent? | Australia | Europe | Antarctica | South America | Australia is the smallest continent. It is also a country.
+Which continent is covered in ice and is at the South Pole? | Antarctica | Africa | Australia | Asia | Antarctica surrounds the South Pole. It is the coldest continent, and almost all of it is covered by a thick ice sheet.
+How many oceans are there on Earth? | 5 | 3 | 7 | 2 | The five oceans are the Pacific, Atlantic, Indian, Arctic, and Southern Oceans.
+Which is the largest ocean? | the Pacific Ocean | the Atlantic Ocean | the Indian Ocean | the Arctic Ocean | The Pacific Ocean is the biggest and deepest ocean. It covers about one-third of Earth's surface.
+Which ocean lies off the coast of New Hampshire? | the Atlantic Ocean | the Pacific Ocean | the Indian Ocean | the Arctic Ocean | New Hampshire's short coastline is on the Atlantic Ocean, which borders the east coast of the United States.
+Which ocean is the smallest and coldest, near the North Pole? | the Arctic Ocean | the Pacific Ocean | the Indian Ocean | the Atlantic Ocean | The Arctic Ocean surrounds the North Pole. It is the smallest ocean and is covered by sea ice for much of the year.
+Which continent is directly south of North America? | South America | Africa | Europe | Antarctica | South America is connected to North America by the narrow land of Central America.
+Which ocean is between North America and Europe? | the Atlantic Ocean | the Pacific Ocean | the Indian Ocean | the Southern Ocean | The Atlantic Ocean separates the Americas from Europe and Africa.
+Which ocean is on the west coast of the United States? | the Pacific Ocean | the Atlantic Ocean | the Arctic Ocean | the Indian Ocean | California, Oregon, and Washington are on the Pacific coast.
+About how much of Earth's surface is covered by water? | about 70% | about 10% | about 30% | about 100% | About seven-tenths of Earth is covered by water, mostly oceans. That is why Earth looks blue from space.
+Which continent has the most countries? | Africa | Australia | Antarctica | North America | Africa has 54 countries, more than any other continent.
+
+# Topic: Landforms & Water
+A very high landform with steep sides and a peak is a ___. | mountain | plain | valley | lake | Mountains are the highest landforms. Mount Washington is New Hampshire's tallest mountain.
+A large area of flat land is called a ___. | plain | mountain | canyon | island | Plains are wide, flat areas. The Great Plains in the middle of the United States are great for farming.
+Land with water all around it is called a(n) ___. | island | peninsula | valley | plateau | An island is surrounded by water on all sides. Hawaii is made of islands.
+Land with water on three sides is called a ___. | peninsula | island | mountain | plain | A peninsula sticks out into the water. Florida is a large peninsula.
+A low area of land between hills or mountains is a ___. | valley | peak | plateau | mesa | Valleys lie between higher land. Rivers often flow through valleys.
+A body of water with land all around it is a ___. | lake | ocean | river | gulf | A lake is surrounded by land. Lake Winnipesaukee is New Hampshire's largest lake.
+A long stream of water that flows to a lake or ocean is a ___. | river | pond | glacier | bay | Rivers flow downhill toward a larger body of water. The Merrimack River flows through New Hampshire into Massachusetts and the Atlantic.
+A deep, narrow valley with steep sides, often carved by a river, is a ___. | canyon | plain | hill | beach | Canyons are carved over a very long time by rivers. The Grand Canyon is the most famous example.
+A high, flat area of land with steep sides is a ___. | plateau | valley | lake | coast | A plateau is like a raised plain. It is high, but its top is mostly flat.
+Part of an ocean or lake that curves into the land is a ___. | bay | peninsula | mountain range | desert | A bay is a body of water partly surrounded by land. Ships often anchor in bays because the water is calmer.
+A very dry area that gets little rain is a ___. | desert | rainforest | swamp | lake | Deserts get very little rain. They can be hot, like the Sahara, or cold, like parts of Antarctica.
+A mountain that can erupt with lava is a ___. | volcano | plateau | glacier | canyon | Volcanoes are openings in Earth's crust where hot melted rock, gas, and ash can come out.
+A huge, slow-moving mass of ice is a ___. | glacier | river | lake | hill | Glaciers form from snow that piles up and turns to ice. During the Ice Age, glaciers covered New Hampshire.
+The place where a river begins is called its ___. | source | mouth | delta | bank | A river's source is its start, often in mountains. The mouth is where it empties into a larger body of water.
+A narrow strip of water that connects two larger bodies of water is a ___. | strait | peninsula | plain | hill | A strait connects two seas or oceans, like the Strait of Gibraltar between the Atlantic Ocean and the Mediterranean Sea.
+
+# Topic: New Hampshire & New England
+Which state is directly east of New Hampshire? | Maine | Vermont | New York | Rhode Island | Maine is east of New Hampshire. Vermont is to the west, and Massachusetts is to the south.
+Which state is directly west of New Hampshire? | Vermont | Maine | Connecticut | Pennsylvania | Vermont borders New Hampshire on the west. The Connecticut River forms most of that border.
+Which state is directly south of New Hampshire? | Massachusetts | Maine | Vermont | New Jersey | Massachusetts borders New Hampshire to the south.
+Which country borders New Hampshire to the north? | Canada | Mexico | Greenland | England | New Hampshire's northern tip touches the Canadian province of Quebec.
+Which river forms most of the border between New Hampshire and Vermont? | the Connecticut River | the Merrimack River | the Mississippi River | the Hudson River | The Connecticut River runs along New Hampshire's western border, then flows south through Massachusetts and Connecticut to Long Island Sound.
+What mountain range in northern New Hampshire includes Mount Washington? | the White Mountains | the Rocky Mountains | the Green Mountains | the Andes | The White Mountains are part of the Appalachian Mountains. The Green Mountains are in Vermont.
+New Hampshire's coastline on the Atlantic Ocean is about how long? | about 18 miles | about 1,000 miles | about 500 miles | it has no coastline | New Hampshire has the shortest ocean coastline of any coastal U.S. state, about 18 miles.
+What is the largest city in New Hampshire? | Manchester | Concord | Portsmouth | Dover | Manchester, on the Merrimack River, is New Hampshire's largest city. Concord is the capital.
+Mount Washington is famous for having some of the world's ___. | strongest winds | hottest deserts | biggest volcanoes | deepest caves | In 1934, a wind gust of 231 miles per hour was measured on Mount Washington, a world record for many years.
+Which long hiking trail passes through New Hampshire's White Mountains? | the Appalachian Trail | the Oregon Trail | the Pacific Crest Trail | the Silk Road | The Appalachian Trail runs about 2,200 miles from Georgia to Maine and crosses the White Mountains.
+
+# Topic: Highways & Getting Around
+What is an interstate highway? | a big highway that connects states | a dirt road on a farm | a street in one neighborhood | a train track | Interstate highways are large, fast roads with no traffic lights. Many cross several states.
+Interstate highways with odd numbers, like I-95, usually run ___. | north and south | east and west | in circles | only inside one city | Odd-numbered interstates run north–south. Even-numbered ones run east–west.
+Interstate highways with even numbers, like I-90, usually run ___. | east and west | north and south | up mountains only | in a circle | Even-numbered interstates mostly run east–west, like I-90 from Boston to Seattle.
+Which main interstate runs north–south through the middle of New Hampshire, past Manchester and Concord? | I-93 | I-90 | I-10 | I-80 | I-93 runs from near Boston, Massachusetts, north through Manchester, Concord, and the White Mountains, ending in Vermont.
+Which interstate runs along the East Coast from Maine to Florida? | I-95 | I-5 | I-10 | I-70 | I-95 runs from Houlton, Maine, to Miami, Florida, passing through New Hampshire near Portsmouth.
+Which interstate runs along the West Coast from Mexico to Canada? | I-5 | I-95 | I-90 | I-93 | I-5 runs through California, Oregon, and Washington, from the Mexican border near San Diego to the Canadian border.
+What is the longest interstate highway in the United States? | I-90 | I-93 | I-89 | I-5 | I-90 stretches about 3,000 miles, from Seattle, Washington, to Boston, Massachusetts.
+On a highway, an "exit" is where you ___. | leave the highway | pay for gas | park overnight | turn around in the middle | Exits are ramps that let cars leave the highway. Many exits are numbered so drivers can find them.
+Which interstate connects Concord, New Hampshire, to Vermont and Canada? | I-89 | I-95 | I-10 | I-35 | I-89 begins at I-93 near Concord and runs northwest through Vermont to the Canadian border.
+Which is a way people travel across an ocean? | by airplane or ship | by bicycle | by car on an interstate | by train on a bridge across the ocean | Oceans are too wide for roads, so people cross them by plane or by ship.

@@ -1,0 +1,78 @@
+# Grade 3 English (grammar, usage, vocabulary) — hand-written questions.
+# Format: question | correct answer | wrong | wrong | wrong | explanation
+
+# Topic: Parts of Speech
+Which word is a noun? <br><i>The happy dog ran to the park.</i> | park | happy | ran | to | A noun names a person, place, thing, or idea. "Park" is a place. (Dog is a noun too, but it is not a choice.)
+Which word is a verb? <br><i>Maya jumped over the puddle.</i> | jumped | Maya | over | puddle | A verb shows action or being. "Jumped" tells what Maya did.
+Which word is an adjective? <br><i>We saw a tall giraffe at the zoo.</i> | tall | saw | giraffe | zoo | An adjective describes a noun. "Tall" tells what the giraffe looked like.
+Which word is an adverb? <br><i>The turtle moved slowly across the road.</i> | slowly | turtle | moved | road | An adverb tells how, when, or where something happens. "Slowly" tells how the turtle moved. Many adverbs end in -ly.
+Which word is a pronoun? <br><i>Ben lost his hat, so he looked everywhere.</i> | he | Ben | lost | everywhere | A pronoun takes the place of a noun. "He" stands for Ben.
+Which word is an abstract noun, an idea you cannot touch? | friendship | table | apple | river | Abstract nouns name ideas or feelings, like friendship, courage, or joy. You cannot see or touch them.
+Which word is a proper noun? | Concord | city | river | teacher | A proper noun names a specific person, place, or thing and starts with a capital letter. "Concord" is a specific city.
+Which word is a common noun? | mountain | Mount Washington | Neo | Monday | A common noun names any person, place, or thing, not a specific one. It does not need a capital letter.
+Which sentence uses a conjunction to join two ideas? | I wanted to play outside, but it was raining. | I wanted to play outside. | It was raining hard. | Outside was wet. | Conjunctions like "and," "but," "or," and "so" join words or ideas. "But" joins the two parts of the first sentence.
+Which word is a preposition? <br><i>The cat hid under the bed.</i> | under | cat | hid | bed | A preposition shows how a noun is related to another word, often telling where or when. "Under" tells where the cat hid.
+What part of speech is the word "quickly"? | adverb | noun | adjective | verb | "Quickly" tells how something is done, so it is an adverb.
+What part of speech is the word "beautiful"? | adjective | adverb | verb | noun | "Beautiful" describes a noun, like a beautiful sunset, so it is an adjective.
+Which pronoun can replace the underlined words? <br><i><u>Mom and I</u> made pancakes.</i> | We | They | Us | Them | "Mom and I" includes the speaker, so the subject pronoun is "We." "Us" is used after a verb, as in "Mom made pancakes for us."
+Which pronoun can replace the underlined word? <br><i>I gave the book to <u>Lily</u>.</i> | her | she | they | it | After a verb or a word like "to," use an object pronoun. "Her" is the object form; "she" is the subject form.
+Which word describes how many? <br><i>Three ducks swam in the pond.</i> | Three | ducks | swam | pond | "Three" is an adjective that tells how many ducks there were.
+
+# Topic: Verbs & Tenses
+Which sentence is in the past tense? | We visited Grandma yesterday. | We visit Grandma every week. | We will visit Grandma tomorrow. | We are visiting Grandma now. | Past tense tells about something that already happened. "Visited" and the word "yesterday" show the past.
+Which sentence is in the future tense? | I will ride my bike after school. | I rode my bike after school. | I ride my bike after school. | I was riding my bike. | Future tense tells what will happen. It often uses the helping verb "will."
+Choose the correct verb: <i>The dogs ___ loudly at night.</i> | bark | barks | barking | is bark | "Dogs" is plural, so it takes the verb "bark" without an -s. A singular subject would use "barks": "The dog barks."
+Choose the correct verb: <i>My sister ___ the piano every day.</i> | practices | practice | practicing | are practice | "Sister" is singular, so the present-tense verb ends in -s: "practices."
+Choose the correct verb: <i>They ___ at the beach last summer.</i> | were | was | is | be | "They" is plural and "last summer" is the past, so use "were." "Was" goes with I, he, she, or it.
+Choose the correct verb: <i>Leo and Zoe ___ my best friends.</i> | are | is | am | be | Two people joined by "and" make a plural subject, so the verb is "are."
+Choose the correct verb: <i>I ___ ready for the spelling test.</i> | am | is | are | be | The subject "I" always uses "am" in the present tense.
+Which sentence uses the verb correctly? | She has eaten her lunch. | She has ate her lunch. | She have eaten her lunch. | She has eat her lunch. | With "has," use "eaten." "Ate" is used alone: "She ate her lunch."
+Choose the correct verb: <i>Yesterday, the bus ___ late.</i> | came | comes | come | coming | "Yesterday" tells us the sentence is in the past. The past tense of "come" is "came."
+Which word is a helping verb? <br><i>We are building a snow fort.</i> | are | building | snow | fort | A helping verb works with the main verb. "Are" helps the main verb "building."
+
+# Topic: Capitalization & Punctuation
+Which sentence uses capital letters correctly? | On Monday, Neo went to Boston. | on monday, Neo went to boston. | On monday, neo went to Boston. | On Monday, neo went to boston. | Capitalize the first word of a sentence, days of the week, names of people, and names of places.
+Which title is capitalized correctly? | The Cat in the Hat | the cat in the hat | The cat In The hat | THE cat in the hat | In titles, capitalize the first word and the important words. Small words like "in" and "the" stay lowercase unless they come first.
+Which sentence is punctuated correctly? | We bought apples, pears, and grapes. | We bought apples pears and grapes. | We bought, apples, pears, and grapes. | We bought apples pears, and grapes. | Use commas to separate three or more items in a list.
+Which is the correct way to write the date? | July 4, 1776 | July, 4 1776 | July 4 1776, | july 4, 1776 | Put a comma between the day and the year, and capitalize the month.
+Which shows the correct way to write a city and state? | Concord, New Hampshire | Concord New Hampshire, | concord, New Hampshire | Concord, new hampshire | Put a comma between the city and the state, and capitalize both names.
+Which sentence needs a question mark? | Where did you put my shoes | Please close the door | I love pizza | The sky is blue | A sentence that asks something ends with a question mark: "Where did you put my shoes?"
+Which sentence should end with an exclamation point? | Watch out for that car | The book is on the table | I have a red pencil | We eat at six | An exclamation shows strong feeling or a warning: "Watch out for that car!"
+Which sentence uses quotation marks correctly? | "Let's go to the park," said Mom. | "Let's go to the park, said Mom." | Let's go "to the park," said Mom. | "Let's go to the park" said, Mom. | Quotation marks go around the exact words someone says. The comma goes inside the closing quotation mark.
+What is the correct contraction for "do not"? | don't | do'nt | dont' | dont | An apostrophe takes the place of the missing letter. In "don't," the apostrophe replaces the "o" in "not."
+What is the correct contraction for "I am"? | I'm | Im' | I'am | Ia'm | The apostrophe replaces the letter "a," so "I am" becomes "I'm."
+Which shows something belonging to one dog? | the dog's bone | the dogs bone | the dogs' bone | the dog bone's | For one owner, add apostrophe + s: "dog's." For many dogs, write "dogs'."
+Which shows toys that belong to more than one child? | the children's toys | the childrens toys | the childrens' toys | the children toys' | "Children" is already plural and does not end in s, so add apostrophe + s: "children's."
+Which greeting in a letter is written correctly? | Dear Grandpa, | dear grandpa, | Dear Grandpa. | Dear, Grandpa | Capitalize "Dear" and the name, and put a comma after the greeting.
+
+# Topic: Sentences
+Which is a complete sentence? | The puppy chased its tail. | Chased its tail. | The puppy in the yard. | Running and jumping. | A complete sentence has a subject (who or what) and a predicate (what they do) and expresses a complete thought.
+Which is a sentence fragment? | Under the big oak tree. | The kids played tag. | Birds sing in the morning. | We ate lunch outside. | A fragment is missing a subject or a verb, so it does not express a complete thought.
+What is the subject of the sentence? <br><i>The red kite flew high in the sky.</i> | The red kite | flew | high in the sky | the sky | The subject tells who or what the sentence is about. The sentence is about the red kite.
+What is the predicate of the sentence? <br><i>My uncle drives a blue truck.</i> | drives a blue truck | My uncle | blue | My | The predicate tells what the subject does. It includes the verb, "drives," and the words that go with it.
+What kind of sentence is this? <br><i>Please pass the salt.</i> | a command | a question | an exclamation | a statement of fact | A command (imperative sentence) tells someone to do something. It usually ends with a period.
+Which is a compound sentence? | I like soccer, and my brother likes baseball. | I like soccer. | My brother and I like soccer. | Soccer is fun to play. | A compound sentence joins two complete sentences with a comma and a conjunction like "and," "but," or "so."
+Which is the best way to fix this run-on sentence? <br><i>The rain stopped we went outside.</i> | The rain stopped, so we went outside. | The rain stopped we, went outside. | The rain, stopped we went outside. | The rain stopped we went, outside. | A run-on joins two sentences without the right punctuation. Adding ", so" correctly connects the two ideas.
+Which sentence combines these best? <br><i>The cat is soft. The cat is gray.</i> | The cat is soft and gray. | The cat is soft the cat is gray. | Soft, the cat, gray. | The cat soft gray. | Joining the two describing words with "and" makes one smooth sentence without repeating "The cat is."
+
+# Topic: Vocabulary & Word Study
+What does the prefix "re-" mean in the word "rewrite"? | again | not | before | under | "Re-" means again. To rewrite is to write again.
+What does the prefix "un-" mean in the word "unhappy"? | not | again | very | after | "Un-" means not. Unhappy means not happy.
+What does the suffix "-less" mean in the word "fearless"? | without | full of | again | before | "-less" means without. Fearless means without fear.
+What does the suffix "-ful" mean in the word "helpful"? | full of | without | not | again | "-ful" means full of. Helpful means full of help, or giving help.
+What does the word "preview" mean? | to see before | to see again | to not see | to see badly | "Pre-" means before. A preview is a look at something before it happens.
+What does "dislike" mean? | to not like | to like again | to like very much | to like before | "Dis-" means not or the opposite of. Dislike means not like.
+What does "careless" mean? | without care | full of care | care again | care before | Careless means without care, or not paying attention.
+Which word is a compound word? | sunflower | sunny | sunning | suns | A compound word is made of two smaller words. Sunflower = sun + flower.
+Read the sentence: <i>The soup was so <b>scalding</b> that I had to wait for it to cool.</i> What does "scalding" mean? | very hot | very cold | very salty | very old | The clue "had to wait for it to cool" tells you the soup was very hot.
+Read the sentence: <i>Ava was <b>exhausted</b> after the long hike, so she took a nap.</i> What does "exhausted" mean? | very tired | very hungry | very excited | very angry | Taking a nap after a long hike is a clue that "exhausted" means very tired.
+Which is the root word in "replaying"? | play | re | ing | lay | Take away the prefix "re-" and the suffix "-ing," and the root word left is "play."
+Which word has the most syllables? | butterfly | dog | apple | sunshine | Butterfly has three syllables: but-ter-fly. Apple and sunshine have two, and dog has one.
+Which words would come first in ABC (alphabetical) order? | apple | banana | cherry | grape | Alphabetical order goes by the first letter. A comes before b, c, and g.
+
+# Topic: Figurative Language
+Which sentence is a simile? | Her smile was as bright as the sun. | Her smile was bright. | She smiled at me. | The sun is bright. | A simile compares two things using "like" or "as."
+What does the idiom "it's raining cats and dogs" mean? | It is raining very hard. | Animals are falling from the sky. | It is sunny. | Pets are playing outside. | An idiom is a saying that does not mean exactly what the words say. This one means it is raining heavily.
+What does "break a leg" mean when someone says it before a play? | Good luck! | Be careful on the stairs. | Run fast. | You will get hurt. | "Break a leg" is an idiom actors use to wish each other good luck.
+What does it mean to be "all ears"? | to listen carefully | to have big ears | to hear badly | to wear earmuffs | Someone who is "all ears" is listening very carefully.
+Which words in this sentence are a simile? <i>The baby slept like a log.</i> | slept like a log | The baby | baby slept | a log | "Slept like a log" compares the baby's sleep to a log, using "like." It means the baby slept very soundly.

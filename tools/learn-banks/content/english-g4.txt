@@ -1,0 +1,76 @@
+# Grade 4 English (grammar, usage, vocabulary) — hand-written questions.
+# Format: question | correct answer | wrong | wrong | wrong | explanation
+
+# Topic: Pronouns & Relative Words
+Choose the relative pronoun that best completes the sentence: <i>The girl ___ won the race is my cousin.</i> | who | which | whose | where | "Who" refers to people. It connects "the girl" to the information about her.
+Choose the relative pronoun: <i>The book ___ I borrowed is overdue.</i> | that | who | whose | when | "That" (or "which") refers to things. "Who" is used for people.
+Choose the relative pronoun: <i>That is the boy ___ dog chased the mail truck.</i> | whose | who | which | where | "Whose" shows ownership. It is the boy's dog.
+Choose the relative adverb: <i>This is the park ___ we had our picnic.</i> | where | when | why | who | "Where" refers to a place. The park is the place of the picnic.
+Choose the relative adverb: <i>I remember the day ___ we got our puppy.</i> | when | where | why | whose | "When" refers to a time. "The day" is a time.
+Choose the relative adverb: <i>Nobody knows the reason ___ the lights went out.</i> | why | when | where | who | "Why" refers to a reason.
+Choose the correct pronoun: <i>Between you and ___, the test was easy.</i> | me | I | myself | mine | After a preposition like "between," use an object pronoun: "me."
+Choose the correct pronoun: <i>Sam and ___ went to the library.</i> | I | me | myself | mine | In the subject of a sentence, use "I." Try it alone: "I went to the library," not "Me went."
+Choose the correct pronoun: <i>The coach gave the trophy to Ava and ___.</i> | me | I | myself | we | After "to," use an object pronoun. Try it alone: "gave the trophy to me."
+Choose the correct pronoun: <i>The players cheered when ___ team scored.</i> | their | there | they're | them | "Their" shows that the team belongs to the players. "There" is a place, and "they're" means "they are."
+
+# Topic: Verb Tenses & Helping Verbs
+Which sentence uses the present progressive tense? | I am reading a mystery book. | I read a mystery book. | I was reading a mystery book. | I will read a mystery book. | The progressive tense shows ongoing action. Present progressive uses am, is, or are + a verb ending in -ing.
+Which sentence uses the past progressive tense? | We were walking home when it started to snow. | We walk home every day. | We are walking home. | We will be walking home. | Past progressive uses was or were + an -ing verb to show something that was happening in the past.
+Which sentence uses the future progressive tense? | Tomorrow at noon, I will be flying to Florida. | I flew to Florida. | I am flying now. | I fly often. | Future progressive uses "will be" + an -ing verb to show an action that will be ongoing in the future.
+Which modal verb shows that something is required? | must | might | may | could | "Must" shows that something is necessary or required: "You must wear a seatbelt."
+Which modal verb shows that something is possible but not certain? | might | must | will | shall | "Might" shows possibility: "It might rain later."
+Which modal verb asks for permission politely? | May I borrow your pencil? | Must I borrow your pencil? | Will I borrow your pencil? | Should I borrow your pencil now? | "May" is used to ask for or give permission.
+Choose the correct verb: <i>Yesterday, Leo ___ a picture of a dragon.</i> | drew | drawed | draws | drawn | "Draw" is irregular. Its past tense is "drew," not "drawed."
+Choose the correct verb: <i>The bell has already ___.</i> | rung | rang | ringed | ring | With "has," use the past participle "rung." Use "rang" alone: "The bell rang."
+Choose the correct verb: <i>She ___ her keys on the table and forgot them.</i> | left | leaved | leaves | leave | The past tense of "leave" is "left."
+Choose the correct verb: <i>Before the storm, we had ___ the windows.</i> | shut | shutted | shuts | shutting | "Shut" stays the same in the present, past, and past participle.
+
+# Topic: Commonly Confused Words
+Choose the correct word: <i>___ going to the game after school.</i> | They're | Their | There | Theyre | "They're" is a contraction of "they are." "Their" shows ownership, and "there" tells a place.
+Choose the correct word: <i>The students put on ___ coats.</i> | their | there | they're | thier | "Their" shows that the coats belong to the students.
+Choose the correct word: <i>Please put the box over ___.</i> | there | their | they're | the're | "There" tells where, a place.
+Choose the correct word: <i>The dog wagged ___ tail.</i> | its | it's | its' | it is | "Its" (no apostrophe) shows ownership. "It's" means "it is."
+Choose the correct word: <i>___ cold outside today.</i> | It's | Its | Its' | It | "It's" is a contraction for "it is": "It is cold outside today."
+Choose the correct word: <i>I want to go ___.</i> | too | to | two | toe | "Too" means also. "To" shows direction, and "two" is the number 2.
+Choose the correct word: <i>The cookies are ___ hot to eat.</i> | too | to | two | tow | "Too" can also mean "more than enough" or "very." The cookies are very hot.
+Choose the correct word: <i>___ is your backpack?</i> | Where | Wear | Were | We're | "Where" asks about a place. "Wear" is what you do with clothes, and "were" is a past verb.
+Choose the correct word: <i>The wind ___ the leaves off the trees.</i> | blew | blue | blow | blewed | "Blew" is the past tense of "blow." "Blue" is a color.
+Choose the correct word: <i>Can you ___ the waves crashing?</i> | hear | here | heer | heard | "Hear" means to listen with your ears. Notice "hear" has "ear" in it. "Here" means this place.
+Choose the correct word: <i>I ate the ___ pizza by myself!</i> | whole | hole | hold | holl | "Whole" means all of something. A "hole" is an opening.
+
+# Topic: Punctuation & Capitalization
+Which sentence uses a comma correctly before a conjunction in a compound sentence? | I wanted to go swimming, but the pool was closed. | I wanted, to go swimming but the pool was closed. | I wanted to go swimming but, the pool was closed. | I, wanted to go swimming but the pool was closed. | In a compound sentence, put a comma before the conjunction ("and," "but," "or," "so") that joins the two sentences.
+Which sentence uses quotation marks correctly? | Dad asked, "Who wants pancakes?" | Dad asked, "Who wants pancakes"? | Dad asked "Who wants pancakes?" | Dad asked, Who wants "pancakes?" | Put a comma after "asked," and put the question mark inside the closing quotation marks because the quote is a question.
+Which sentence is capitalized correctly? | We read about the Pacific Ocean in our science book. | We read about the pacific ocean in our science book. | We read about the Pacific ocean in our Science book. | we read about the Pacific Ocean in our science book. | Capitalize the names of specific places, like the Pacific Ocean. School subjects like science are not capitalized (except languages, like English).
+Which sentence uses commas correctly? | Yes, I would love to come to your party. | Yes I would love, to come to your party. | Yes I would, love to come to your party. | Yes I would love to, come to your party. | Use a comma after an introductory word like "yes," "no," or "well."
+Which sentence uses a comma correctly to speak to someone directly? | Mia, please hand me the scissors. | Mia please, hand me the scissors. | Mia please hand me, the scissors. | Mia please hand me the scissors, | When you speak directly to someone by name, set the name off with a comma.
+Which shows the title of a book capitalized correctly? | Charlotte's Web | charlotte's web | Charlotte's web | charlotte's Web | Book titles are underlined or written in italics, and the important words are capitalized.
+
+# Topic: Sentences
+Which is a run-on sentence? | My dog loves to fetch he runs fast. | My dog loves to fetch. | My dog runs fast. | My dog loves to fetch, and he runs fast. | "My dog loves to fetch he runs fast" joins two sentences without a comma and conjunction or a period.
+Which is a complete sentence? | After the game ended, we went home. | After the game ended. | When the bell rang. | Because it was late. | "After the game ended" by itself is a fragment. Adding "we went home" completes the thought.
+Which prepositional phrase is in this sentence? <i>The kitten slept on the warm blanket.</i> | on the warm blanket | The kitten | slept | warm | A prepositional phrase starts with a preposition (on) and ends with a noun (blanket).
+Which adjectives are in the correct order? | a lovely little red ball | a red little lovely ball | a little red lovely ball | a red lovely little ball | English adjectives usually go in this order: opinion (lovely), size (little), then color (red).
+Which adjectives are in the correct order? | a big old wooden box | a wooden old big box | an old wooden big box | a wooden big old box | The usual order is size (big), age (old), then material (wooden).
+What is the complete subject? <i>The tall boy in the blue jacket waved at me.</i> | The tall boy in the blue jacket | The tall boy | boy | waved at me | The complete subject includes the main noun (boy) and all the words that describe it.
+
+# Topic: Vocabulary & Word Study
+What does the Greek root "tele" mean, as in "telephone" and "telescope"? | far away | sound | small | write | "Tele" means far. A telephone carries sound from far away, and a telescope helps you see things far away.
+What does the root "graph" mean, as in "autograph" and "paragraph"? | write | see | hear | carry | "Graph" means to write. An autograph is a name written by the person.
+What does the prefix "mis-" mean in "misunderstand"? | wrongly | again | before | not enough | "Mis-" means wrongly or badly. To misunderstand is to understand wrongly.
+What does the prefix "pre-" mean in "preheat"? | before | after | again | not | To preheat the oven is to heat it before you cook.
+What does the suffix "-able" mean in "breakable"? | able to be | full of | without | one who | Breakable means able to be broken.
+What does the suffix "-er" mean in "teacher"? | one who | without | again | before | "-er" can mean one who does something. A teacher is one who teaches.
+What does the root "port" mean, as in "transport" and "portable"? | carry | build | see | write | "Port" means carry. Something portable can be carried easily.
+Read the sentence: <i>The <b>enormous</b> whale was longer than our school bus.</i> What does "enormous" mean? | very large | very small | very fast | very loud | The clue "longer than our school bus" shows that "enormous" means very large.
+Read the sentence: <i>Unlike his <b>timid</b> sister, Max was brave and loved meeting new people.</i> What does "timid" mean? | shy and easily scared | brave | loud | happy | "Unlike" signals a contrast. Max is brave, so his sister must be the opposite: shy.
+Read the sentence: <i>The path was <b>treacherous</b>, full of loose rocks and steep drops.</i> What does "treacherous" mean? | dangerous | wide | pretty | short | Loose rocks and steep drops are clues that the path was dangerous.
+
+# Topic: Figurative Language
+Which sentence is a metaphor? | The classroom was a zoo after recess. | The classroom was as loud as a zoo. | We went to the zoo. | The zoo has lions. | A metaphor compares two things without using "like" or "as." It says the classroom *was* a zoo.
+Which sentence uses personification? | The wind whispered through the trees. | The wind was strong. | The trees are tall. | It was windy. | Personification gives human actions to something that is not human. Wind cannot really whisper.
+What does the idiom "hit the books" mean? | to study | to throw books | to buy books | to read comics | "Hit the books" means to study hard.
+What does the idiom "piece of cake" mean? | very easy | a dessert | very hard | a small part | Saying a test was "a piece of cake" means it was very easy.
+What does the adage "Don't judge a book by its cover" mean? | Don't decide what something is like just by how it looks. | Never buy books with ugly covers. | Read every book you see. | Covers are more important than stories. | An adage is a well-known saying with a lesson. This one means looks can fool you.
+Which is an example of hyperbole (a big exaggeration)? | I'm so hungry I could eat a horse! | I am hungry. | I ate a sandwich. | Horses eat hay. | Hyperbole exaggerates to make a point. Nobody could really eat a horse.
+What does the proverb "Actions speak louder than words" mean? | What you do shows more than what you say. | It is better to shout. | Words are always loud. | Never talk. | The saying means people learn more about you from your actions than from your promises.

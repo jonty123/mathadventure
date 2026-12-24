@@ -1,0 +1,81 @@
+# Grade 4 History & Social Studies — hand-written questions.
+# Format: question | correct answer | wrong | wrong | wrong | explanation
+
+# Topic: Regions of the United States
+The United States is often divided into five regions: the Northeast, Southeast, Midwest, Southwest, and ___. | West | Arctic | Central | Pacific Islands | Geographers often group the states into five regions: Northeast, Southeast, Midwest, Southwest, and West.
+In which region is New Hampshire? | the Northeast | the Southwest | the Midwest | the Southeast | New Hampshire is one of the six New England states, which are part of the Northeast region.
+Which region is known for flat farmland that grows lots of corn and wheat? | the Midwest | the Northeast | the Southwest | New England | The Midwest has rich soil and flat plains, so it produces huge amounts of corn, wheat, and soybeans.
+Which region has deserts and canyons, like the Grand Canyon? | the Southwest | the Northeast | the Midwest | the Southeast | The Southwest, including Arizona and New Mexico, is mostly dry with deserts, mesas, and canyons.
+Which region has a warm climate, long growing seasons, and states like Florida and Georgia? | the Southeast | the Midwest | the Northeast | the West | The Southeast has hot summers and mild winters, which are good for crops like oranges, peanuts, and cotton.
+Which region includes the Rocky Mountains and the Pacific coast? | the West | the Northeast | the Southeast | the Midwest | The West includes mountains like the Rockies and Sierra Nevada, and states along the Pacific Ocean.
+Which six states make up New England? | Maine, New Hampshire, Vermont, Massachusetts, Rhode Island, Connecticut | New York, New Jersey, Pennsylvania, Delaware, Maryland, Ohio | Maine, New York, Vermont, Ohio, Rhode Island, Virginia | Florida, Georgia, Alabama, Texas, Ohio, Maine | New England is the northeastern corner of the country: Maine, New Hampshire, Vermont, Massachusetts, Rhode Island, and Connecticut.
+Why is the Northeast's coast important for its economy? | Ports allow shipping, fishing, and trade. | It has the most deserts. | It has no cities. | It grows the most oranges. | Harbors like Boston, New York, and Portsmouth let ships carry goods, and the ocean supports fishing and lobstering.
+Maple syrup is an important product of which region? | the Northeast | the Southwest | the Southeast | Hawaii | Sugar maple trees grow well in the cold climate of the Northeast. Vermont makes the most maple syrup in the country.
+
+# Topic: Native American Cultures
+How did the environment shape the way Native American groups lived? | They used the plants, animals, and materials found near them. | They all lived the same way. | They bought supplies from stores. | They ignored their surroundings. | Each group adapted to its region, for example hunting buffalo on the Plains or fishing salmon in the Northwest.
+The Plains peoples, such as the Lakota, depended on the ___ for food, clothing, and shelter. | buffalo (bison) | salmon | whale | alligator | Plains nations hunted bison and used almost every part of the animal for food, tipis, clothing, and tools.
+What kind of home did many Plains peoples use because they moved to follow herds? | tipi | longhouse | igloo | pueblo | Tipis were made of poles and buffalo hides. They could be taken down and moved quickly.
+The Haudenosaunee (Iroquois) of the Northeast lived in long houses made of wood and bark called ___. | longhouses | tipis | pueblos | igloos | Several families lived together in a longhouse, a long building with fires down the middle.
+The Pueblo peoples of the Southwest built homes from ___. | adobe (sun-dried clay bricks) and stone | buffalo hides | ice blocks | bark | Adobe keeps homes cool in the hot desert day and warm at night. Pueblo homes were often built in stacked levels.
+Native peoples of the Pacific Northwest were known for carving ___. | totem poles | pyramids | marble statues | ice sculptures | Peoples such as the Haida and Tlingit carved tall cedar totem poles that told family histories and stories.
+The Haudenosaunee Confederacy joined several nations together. What did this help them do? | make decisions together and keep peace | stop growing food | move to Europe | build railroads | The Confederacy, also called the Iroquois League, united several nations under a Great Law of Peace to settle disagreements together.
+What did Native peoples of the Pacific Northwest rely on for much of their food? | salmon | buffalo | corn only | camels | Rivers full of salmon and a rich ocean gave Northwest peoples plenty of food.
+Wampum, made from shells, was used by Eastern Woodlands peoples to ___. | record events and agreements and to trade | build homes | make canoes | hunt buffalo | Wampum belts made of shell beads recorded treaties and important events, and were also used in trade.
+
+# Topic: Explorers
+Why did European explorers sail west across the Atlantic in the 1400s and 1500s? | to find new trade routes to Asia | to go on vacation | to visit relatives | to find colder weather | Explorers wanted a faster way to reach Asia's spices and silk. Instead, many reached the Americas.
+In 1492, Christopher Columbus sailed for which country? | Spain | England | France | China | Columbus sailed for King Ferdinand and Queen Isabella of Spain. He reached islands in the Caribbean.
+What were Columbus's three ships? | the Niña, the Pinta, and the Santa María | the Mayflower, the Speedwell, and the Discovery | the Titanic, the Lusitania, and the Britannic | the Half Moon, the Victoria, and the Golden Hind | Columbus's 1492 voyage used three ships: the Niña, the Pinta, and the Santa María.
+Which explorer's crew was the first to sail all the way around the world? | Ferdinand Magellan's | Christopher Columbus's | Henry Hudson's | Hernán Cortés's | Magellan's expedition started in 1519. Magellan died on the way, but his crew finished the trip around the world in 1522.
+Henry Hudson explored a river in New York that is now named after him. Which country was he sailing for in 1609? | the Netherlands | Spain | Portugal | Russia | In 1609, Hudson sailed for the Dutch East India Company and explored the Hudson River.
+What tool helped explorers find direction at sea? | a compass | a telephone | a thermometer | a microscope | A magnetic compass points north, which helped sailors keep their direction far from land.
+What was one effect of European exploration on Native Americans? | Many died from diseases Europeans brought. | Nothing changed for them. | They all moved to Europe. | They got smartphones. | Europeans brought diseases like smallpox. Native peoples had never been exposed to them, and millions died.
+Which explorer claimed land along the St. Lawrence River for France? | Jacques Cartier | Christopher Columbus | Vasco da Gama | Leif Erikson | Jacques Cartier explored the St. Lawrence River in the 1530s, which led to French claims in Canada.
+Which Norse explorer reached North America around the year 1000, long before Columbus? | Leif Erikson | Marco Polo | John Cabot | Juan Ponce de León | Leif Erikson led Vikings to a land they called Vinland, in what is now Canada, about 500 years before Columbus.
+
+# Topic: Colonial America
+How many English colonies were there along the Atlantic coast before the American Revolution? | 13 | 10 | 50 | 7 | There were 13 colonies, grouped as the New England, Middle, and Southern colonies.
+The New England colonies had rocky soil and cold winters. What did many colonists there do for work? | fishing, shipbuilding, and trade | growing tobacco on large plantations | raising cotton | mining gold | Poor farmland led New Englanders to the sea. They fished, built ships, and traded.
+Why were the Middle Colonies called the "breadbasket colonies"? | They grew lots of wheat and other grains. | They made bread for England only. | They had many bakeries. | They grew only fruit. | Good soil and a mild climate let the Middle Colonies grow large amounts of wheat, corn, and oats.
+The Southern Colonies had large farms called plantations. What crops did they grow? | tobacco, rice, and indigo | maple syrup and apples | wheat only | potatoes and cranberries | The warm climate and long growing season were good for cash crops. Enslaved Africans were forced to do much of the work.
+In colonial New England, many towns made decisions at a ___. | town meeting | king's palace | castle | stock market | Town meetings let colonists gather to vote on local matters. Many New Hampshire towns still hold town meetings today.
+A person who learned a trade by working for a skilled craftsperson for several years was called a(n) ___. | apprentice | governor | explorer | senator | Young apprentices learned trades like blacksmithing, printing, or shoemaking by working for a master.
+Which colony was started by William Penn as a place of religious freedom? | Pennsylvania | Virginia | Georgia | Massachusetts | William Penn, a Quaker, founded Pennsylvania in 1681 and welcomed people of many religions.
+Which colony was founded by Roger Williams after he was forced out of Massachusetts? | Rhode Island | New Hampshire | Maryland | New York | Roger Williams believed in religious freedom and founded Providence in 1636, which became Rhode Island.
+What was the main way goods were transported between the colonies and England? | by sailing ship | by airplane | by train | by truck | Sailing ships crossed the Atlantic carrying goods like furs, lumber, fish, and tobacco to England and bringing back manufactured goods.
+
+# Topic: The American Revolution
+Why were the colonists angry about British taxes like the Stamp Act? | They had no representatives in Parliament to vote on them. | The taxes were too low. | They wanted to pay more. | They loved taxes. | Colonists protested "taxation without representation." They felt it was unfair to be taxed by a government they could not vote for.
+At the Boston Tea Party in 1773, colonists dumped ___ into Boston Harbor. | tea | gold | coffee | fish | Colonists protested a tax on tea by dumping 342 chests of British tea into the harbor.
+Where were the first battles of the American Revolution fought in 1775? | Lexington and Concord, Massachusetts | Yorktown, Virginia | New York City | Philadelphia | The war began on April 19, 1775, at Lexington and Concord in Massachusetts.
+Who rode at night to warn colonists that British soldiers were coming? | Paul Revere | George Washington | Benjamin Franklin | Thomas Jefferson | Paul Revere and William Dawes rode on the night of April 18, 1775, to warn that British troops were marching.
+Who wrote most of the Declaration of Independence? | Thomas Jefferson | George Washington | Benjamin Franklin | Paul Revere | Thomas Jefferson was the main writer. Franklin and John Adams helped edit it.
+In what year was the Declaration of Independence adopted? | 1776 | 1492 | 1620 | 1812 | The Continental Congress adopted it on July 4, 1776.
+Who led the Continental Army during the American Revolution? | George Washington | King George III | Thomas Jefferson | John Adams | George Washington commanded the Continental Army throughout the war.
+Which country helped the Americans win the Revolution by sending soldiers, ships, and money? | France | Spain only | China | Russia | France became an ally after the American victory at Saratoga in 1777. French help was key to winning at Yorktown.
+Where did the British army surrender in 1781, ending the major fighting of the war? | Yorktown, Virginia | Boston | Lexington | New Hampshire | General Cornwallis surrendered at Yorktown in 1781. The war officially ended with the Treaty of Paris in 1783.
+Colonists who wanted to stay loyal to Britain were called ___. | Loyalists | Patriots | Minutemen | Pilgrims | Loyalists (also called Tories) supported the king. Patriots wanted independence.
+Militia members who were ready to fight at a minute's notice were called ___. | Minutemen | Redcoats | Loyalists | Hessians | Minutemen were colonial militia ready to fight quickly. British soldiers were called Redcoats.
+Which New Hampshire general led troops at the Battle of Bennington and wrote "Live free or die"? | John Stark | Benedict Arnold | Nathanael Greene | Henry Knox | John Stark won the Battle of Bennington in 1777. His words "Live free or die" became New Hampshire's motto.
+
+# Topic: Government & the Constitution
+What is the U.S. Constitution? | the plan for how the U.S. government works | a famous ship | a type of tax | a list of state capitals | The Constitution sets up the government, divides its powers, and protects people's rights. It was written in 1787.
+Where was the Constitution written in 1787? | Philadelphia | Boston | Washington, D.C. | New York City | Delegates met at Independence Hall in Philadelphia during the Constitutional Convention.
+The first ten amendments to the Constitution are called the ___. | Bill of Rights | Declaration of Independence | Mayflower Compact | Articles of Confederation | The Bill of Rights, added in 1791, protects freedoms like speech, religion, and the press.
+Which freedom is protected by the First Amendment? | freedom of speech | the right to drive | the right to free candy | the right to skip school | The First Amendment protects freedom of speech, religion, the press, peaceful assembly, and the right to petition the government.
+Why does the Constitution divide the government into three branches? | so no single branch becomes too powerful | so the government is slower to pay people | so there can be three presidents | to make more holidays | Separation of powers and "checks and balances" let each branch limit the others, so no one has too much power.
+Congress is made up of the Senate and the ___. | House of Representatives | Supreme Court | Cabinet | White House | Congress has two parts. Each state has 2 senators, and the number of representatives depends on the state's population.
+How many senators does each state have? | 2 | 1 | 4 | It depends on the state's size. | Every state, big or small, has two U.S. senators.
+How long is a U.S. president's term? | 4 years | 2 years | 6 years | 10 years | A president is elected for a four-year term and can serve at most two terms.
+An addition or change to the Constitution is called an ___. | amendment | election | bill of sale | anthem | Amendments change or add to the Constitution. There are 27 amendments so far.
+The national government, state governments, and local governments share power. This is called ___. | federalism | monarchy | colonialism | dictatorship | In federalism, some powers belong to the national government and some to the states.
+Which is a job of state government? | running state highways and setting driver's license rules | printing money | declaring war | making treaties with other countries | States handle things like highways, driver's licenses, and state parks. Printing money and declaring war belong to the national government.
+
+# Topic: Economics & Trade
+When people specialize, they ___. | focus on making one kind of good or service | do every job themselves | stop working | only buy things | Specializing means getting very good at one job. People then trade for the other things they need.
+Goods sold to another country are called ___. | exports | imports | taxes | savings | Exports leave a country to be sold elsewhere. Imports are goods brought into a country.
+Goods brought into a country from another country are called ___. | imports | exports | services | resources | The United States imports many goods, such as bananas and coffee, that grow better in other places.
+If many people want a toy but only a few are made, the price will probably ___. | go up | go down | stay at zero | disappear | When demand is high and supply is low, prices tend to rise.
+Money that a business earns after paying its costs is called ___. | profit | a loan | a tax | a wage | Profit is what's left after costs. A lemonade stand that earns $20 and spends $8 on supplies makes a $12 profit.
+Natural, human, and capital resources are used to make goods. Which is a capital resource? | a tractor | a farmer | soil | rain | Capital resources are tools and machines made by people to produce other goods. A farmer is a human resource, and soil is a natural resource.
