@@ -1,0 +1,15 @@
+{
+  "name": "Learning Adventure",
+  "short_name": "Learning",
+  "description": "Math, science, English, history, geography and reading practice for grades 3, 4 and 5. Works without internet.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fc",
+  "theme_color": "#2f6fde",
+  "icons": [
+    { "src": "learn/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "learn/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

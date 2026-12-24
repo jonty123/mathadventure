@@ -1,0 +1,62 @@
+# Grade 4 Geography — hand-written questions.
+# Format: question | correct answer | wrong | wrong | wrong | explanation
+
+# Topic: U.S. Geography
+Which is the largest U.S. state by area? | Alaska | Texas | California | Montana | Alaska is by far the biggest state, more than twice the size of Texas.
+Which is the smallest U.S. state by area? | Rhode Island | Delaware | Connecticut | New Hampshire | Rhode Island is the smallest state. Delaware is the second smallest.
+Which state has the most people? | California | Texas | Florida | New York | California has the largest population of any state, almost 40 million people.
+Which two states are not connected to the other 48 states? | Alaska and Hawaii | Maine and Florida | Texas and California | Washington and Oregon | Alaska is northwest of Canada, and Hawaii is a chain of islands in the Pacific Ocean.
+What is the longest river in the United States? | the Missouri River | the Mississippi River | the Hudson River | the Connecticut River | The Missouri River is slightly longer than the Mississippi. The Missouri flows into the Mississippi, and together they form one of the world's longest river systems.
+Into which body of water does the Mississippi River flow? | the Gulf of Mexico | the Atlantic Ocean | the Pacific Ocean | Lake Michigan | The Mississippi flows south through the middle of the country and empties into the Gulf of Mexico near New Orleans.
+Which mountains run along the eastern United States, from Alabama into Canada? | the Appalachian Mountains | the Rocky Mountains | the Sierra Nevada | the Cascade Mountains | The Appalachians are very old mountains that have been worn down over time. The White Mountains of New Hampshire are part of them.
+Which tall mountain range runs through the western United States and Canada? | the Rocky Mountains | the Appalachian Mountains | the White Mountains | the Ozarks | The Rockies stretch more than 3,000 miles. They are younger and taller than the Appalachians.
+How many Great Lakes are there? | 5 | 3 | 7 | 10 | The five Great Lakes are Superior, Michigan, Huron, Erie, and Ontario. A trick to remember them: HOMES.
+Which Great Lake is the largest? | Lake Superior | Lake Erie | Lake Ontario | Lake Michigan | Lake Superior is the largest of the Great Lakes and one of the largest freshwater lakes in the world.
+Which Great Lake is completely inside the United States? | Lake Michigan | Lake Superior | Lake Erie | Lake Ontario | The other four Great Lakes are shared with Canada. Lake Michigan is entirely in the United States.
+Which country borders the United States to the north? | Canada | Mexico | Cuba | Russia | Canada is north of the United States. The border between them is the longest international border in the world.
+Which country borders the United States to the south? | Mexico | Canada | Brazil | Cuba | Mexico shares a border with California, Arizona, New Mexico, and Texas.
+Which body of water is south of Texas, Louisiana, and Florida? | the Gulf of Mexico | Hudson Bay | the Arctic Ocean | Lake Superior | The Gulf of Mexico borders the southern coast of five states: Texas, Louisiana, Mississippi, Alabama, and Florida.
+Which state is shaped like a mitten? | Michigan | Ohio | Maine | Florida | Michigan's Lower Peninsula is shaped like a mitten, surrounded by Great Lakes.
+Which state is a peninsula that sticks out between the Atlantic Ocean and the Gulf of Mexico? | Florida | Georgia | Texas | Maine | Florida is a large peninsula. Water surrounds it on three sides.
+Which is the highest mountain in North America? | Denali | Mount Washington | Pikes Peak | Mount Whitney | Denali, in Alaska, is 20,310 feet tall, the highest peak in North America.
+What is the hottest and lowest place in North America? | Death Valley, California | the Grand Canyon | Mount Washington | the Everglades | Death Valley drops to 282 feet below sea level and holds the record for the hottest temperature ever measured on Earth.
+A large wetland in southern Florida, home to alligators, is called the ___. | Everglades | Great Plains | Grand Canyon | Badlands | The Everglades is a huge, slow-moving river of grass and wetlands in southern Florida.
+The 48 states that touch each other are often called the ___. | contiguous (lower 48) states | island states | border states | capital states | Contiguous means touching. The lower 48 states are all connected; Alaska and Hawaii are not.
+
+# Topic: Latitude, Longitude & Hemispheres
+The imaginary line around the middle of Earth, halfway between the poles, is the ___. | equator | prime meridian | Arctic Circle | Tropic of Cancer | The equator is at 0° latitude. It divides Earth into the Northern and Southern Hemispheres.
+Lines that run east–west around Earth and measure distance north or south of the equator are lines of ___. | latitude | longitude | elevation | time | Lines of latitude are parallel to the equator. They measure degrees north or south.
+Lines that run from the North Pole to the South Pole are lines of ___. | longitude | latitude | elevation | the equator | Lines of longitude (meridians) measure degrees east or west of the prime meridian.
+The prime meridian is the line of ___ longitude. | 0° | 90° | 180° | 45° | The prime meridian, at 0° longitude, passes through Greenwich, England. It divides the Eastern and Western Hemispheres.
+In which two hemispheres is the United States? | Northern and Western | Southern and Eastern | Northern and Eastern | Southern and Western | The United States is north of the equator and west of the prime meridian.
+Places near the equator usually have a ___ climate. | hot | very cold | snowy | icy | Sunlight hits the equator most directly all year, so places near it are usually warm or hot.
+Which pole is in the Arctic? | the North Pole | the South Pole | both poles | neither pole | The Arctic is the region around the North Pole. The Antarctic is around the South Pole.
+Which continent is completely in the Southern Hemisphere and the Eastern Hemisphere? | Australia | North America | Europe | South America | Australia lies south of the equator and east of the prime meridian.
+Latitude 45° N is about halfway between the equator and the ___. | North Pole | South Pole | prime meridian | Tropic of Capricorn | The equator is 0° and the North Pole is 90° N, so 45° N is halfway. It passes near northern New Hampshire.
+When it is summer in New Hampshire, what season is it in Australia? | winter | summer | spring | it never has seasons | The Northern and Southern Hemispheres have opposite seasons because of Earth's tilt.
+
+# Topic: Interstate Highways
+Which interstate runs east–west across the southern United States, from California to Florida? | I-10 | I-90 | I-95 | I-5 | I-10 runs from Santa Monica, California, to Jacksonville, Florida. It is the southernmost coast-to-coast interstate.
+Which interstate runs east–west across the northern United States, from Seattle to Boston? | I-90 | I-10 | I-40 | I-20 | I-90 is the longest interstate, about 3,000 miles across the northern states.
+Even-numbered interstates get bigger as you go ___. | north | south | east | west | Even-numbered (east–west) routes start with low numbers in the south, like I-10, and go up to I-90 and I-94 in the north.
+Odd-numbered interstates get bigger as you go ___. | east | west | north | south | Odd-numbered (north–south) routes start low in the west, like I-5, and go up to I-95 in the east.
+A three-digit interstate starting with an even number, like I-495 around Boston, usually ___. | loops around a city | goes to Canada | runs coast to coast | ends at a beach | A three-digit route with an even first digit usually goes around a city as a loop or beltway, like I-495.
+A three-digit interstate starting with an odd number, like I-393 in Concord, is usually a ___. | spur route into or out of a city | loop around the whole country | road that runs coast to coast | bike path | A three-digit route with an odd first digit is usually a spur that branches off the main route into a city.
+Which interstate runs north–south through the middle of the country, from Texas to Minnesota? | I-35 | I-95 | I-80 | I-10 | I-35 runs from Laredo, Texas, near Mexico, to Duluth, Minnesota.
+Which interstate crosses the country from San Francisco to near New York City? | I-80 | I-10 | I-5 | I-93 | I-80 runs from San Francisco, California, to Teaneck, New Jersey, near New York City.
+I-93 begins near Boston and ends in which state? | Vermont | Maine | Canada | Connecticut | I-93 runs north through New Hampshire and ends in St. Johnsbury, Vermont, where it meets I-91.
+Which interstate runs from New Haven, Connecticut, north through Vermont to Canada? | I-91 | I-95 | I-93 | I-89 | I-91 follows the Connecticut River valley north to Derby Line, Vermont, at the Canadian border.
+Interstate highways were built starting in 1956, signed into law by which president? | Dwight D. Eisenhower | Abraham Lincoln | George Washington | Theodore Roosevelt | President Eisenhower signed the Federal-Aid Highway Act of 1956. He had seen Germany's highways during World War II.
+Why do interstates have no traffic lights? | so traffic can move quickly and safely without stopping | because lights are too expensive | because drivers do not like lights | so cars can park on them | Interstates use ramps and bridges instead of intersections, so cars can keep moving at highway speeds.
+The shield-shaped interstate sign is colored ___. | red, white, and blue | green and yellow | orange and black | purple and gold | Interstate signs are red, white, and blue shields with the route number in the middle.
+
+# Topic: Physical & Human Geography
+How do mountains affect where people live? | Fewer people live high in mountains because the land is steep and cold. | Everyone lives on mountaintops. | Mountains make the land warmer. | Mountains always have big cities. | Steep, rocky land is hard to farm and build on, so many more people live in valleys and plains.
+Why are many big cities located on coasts or rivers? | Water makes trade and travel easier. | Coasts never have storms. | People cannot live inland. | Rivers keep cities cool in winter. | Ports and rivers let ships carry goods. Cities like New York, Boston, and New Orleans grew because of water routes.
+What is a natural resource found in New Hampshire's forests? | timber (wood) | oil | gold | coral | About four-fifths of New Hampshire is forest. Trees provide lumber, paper, and maple syrup.
+Why does the Southwest have few large farms that are not watered by people? | It is very dry, so crops need irrigation. | It is always snowy. | It has no soil at all. | It rains every day. | The Southwest gets little rain. Farmers there must bring water to crops through irrigation canals and pipes.
+Elevation means ___. | how high land is above sea level | how cold a place is | how many people live there | how old the land is | Elevation tells the height of land above sea level. Mount Washington's elevation is 6,288 feet.
+A map that shows where mountains, rivers, and plains are is called a ___ map. | physical | political | road | population | Physical maps show natural features. Political maps show borders, states, countries, and cities.
+A map that shows borders between states and countries is called a ___ map. | political | physical | weather | elevation | Political maps focus on borders and capital cities, made by people, not nature.
+Why do people build dams on rivers? | to control floods, store water, and make electricity | to make rivers flow backward | to stop all fish | to make rivers saltier | Dams hold back water in reservoirs. They help prevent floods, supply water, and spin turbines for electricity.
+How do people change the land to make room for farms? | by clearing forests and plowing fields | by building volcanoes | by moving mountains to the ocean | by melting glaciers | Farmers clear trees and plow land to plant crops. This changes the environment and wildlife habitats.

@@ -1,0 +1,64 @@
+# Grade 5 English (grammar, usage, vocabulary) — hand-written questions.
+# Format: question | correct answer | wrong | wrong | wrong | explanation
+
+# Topic: Verb Tenses
+Which sentence uses the present perfect tense? | I have finished my homework. | I finished my homework. | I will finish my homework. | I am finishing my homework. | The present perfect uses "has" or "have" + a past participle. It shows an action that happened at some time before now.
+Which sentence uses the past perfect tense? | By the time we arrived, the movie had started. | The movie starts at seven. | The movie started. | The movie will start soon. | The past perfect uses "had" + a past participle. It shows an action that finished before another past action.
+Which sentence uses the future perfect tense? | By June, I will have read twenty books. | I read twenty books. | I am reading twenty books. | I have read twenty books. | The future perfect uses "will have" + a past participle. It shows an action that will be finished before a future time.
+Which sentence has an incorrect shift in verb tense? | Yesterday I walk to the store and bought milk. | Yesterday I walked to the store and bought milk. | Today I walk to the store and buy milk. | Tomorrow I will walk to the store and buy milk. | "Yesterday" means past tense, so both verbs should be past: "walked" and "bought." "Walk" shifts to present by mistake.
+Choose the verb that keeps the tense consistent: <i>Mia opened the door and ___ inside.</i> | stepped | steps | will step | is stepping | "Opened" is past tense, so the second verb should be past tense too: "stepped."
+Choose the correct verb: <i>She has ___ in the choir for three years.</i> | sung | sang | sing | singed | With "has," use the past participle "sung."
+Choose the correct verb: <i>The pond had ___ solid by morning.</i> | frozen | froze | freezed | freezing | With "had," use the past participle "frozen."
+Choose the correct verb: <i>They have ___ the whole pizza already!</i> | eaten | ate | eated | eat | With "have," use the past participle "eaten."
+Choose the correct verb: <i>I had never ___ such a big fish before.</i> | seen | saw | seed | see | With "had," use the past participle "seen." "Saw" is the simple past.
+
+# Topic: Conjunctions, Prepositions & Interjections
+Which pair of words are correlative conjunctions? <i>Either we leave now, or we will miss the bus.</i> | either / or | we / now | leave / miss | the / bus | Correlative conjunctions work in pairs: either/or, neither/nor, both/and, not only/but also.
+Choose the correct conjunction pair: <i>___ my brother ___ my sister likes spinach.</i> | Neither / nor | Either / nor | Neither / or | Both / or | "Neither" goes with "nor." The sentence means that not one of them likes spinach.
+Choose the correct pair: <i>She is ___ smart ___ kind.</i> | both / and | either / nor | neither / or | not only / and | "Both" pairs with "and." Another correct pair would be "not only... but also."
+Which word is an interjection? <i>Wow, that roller coaster is huge!</i> | Wow | that | roller coaster | huge | An interjection shows strong feeling or surprise. It is often followed by a comma or an exclamation point.
+Which word is a subordinating conjunction? <i>We stayed inside because it was storming.</i> | because | We | inside | storming | "Because" begins a part of the sentence that cannot stand alone and tells why. Other examples are "although," "since," "when," and "if."
+Which sentence uses a subordinating conjunction correctly? | Although it was cold, we played outside. | Although it was cold. | Although, it was cold we played. | It was although cold outside. | A subordinate clause ("Although it was cold") needs to be joined to a main clause ("we played outside").
+Which word is a preposition? <i>The bird flew across the lake.</i> | across | bird | flew | lake | "Across" shows the relationship between "flew" and "the lake." It begins the prepositional phrase "across the lake."
+
+# Topic: Punctuation
+Which sentence uses a comma correctly after an introductory phrase? | After the long hike, we rested by the stream. | After the long hike we, rested by the stream. | After, the long hike we rested by the stream. | After the long hike we rested, by the stream. | Use a comma after an introductory phrase or clause that comes before the main part of the sentence.
+Which sentence uses commas correctly to set off a tag question? | It's a beautiful day, isn't it? | It's a beautiful day isn't it? | It's a beautiful, day isn't it? | It's, a beautiful day isn't it? | A short question added to the end of a statement, like "isn't it?", is set off with a comma.
+Which sentence uses commas correctly with a direct address? | Will you help me, Mr. Lee? | Will you help me Mr., Lee? | Will, you help me Mr. Lee? | Will you, help me Mr. Lee? | Use a comma to separate the name of the person you are speaking to.
+How should the title of a song be written? | in quotation marks, like "Yankee Doodle" | in italics only | in all capital letters | with no capitals | Shorter works, like songs, poems, and short stories, go in quotation marks. Longer works, like books and movies, go in italics or are underlined.
+How should the title of a movie or a book be written? | in italics or underlined | in quotation marks | in parentheses | in all lowercase letters | Long works such as books, movies, and magazines are italicized when typed or underlined when handwritten.
+Which sentence uses commas correctly in a series? | We need flour, sugar, eggs, and butter. | We need flour sugar eggs and butter. | We need, flour, sugar, eggs and, butter. | We need flour, sugar eggs and butter. | Use commas to separate items in a list of three or more.
+
+# Topic: Sentences & Style
+Which sentence is the most precise? | The golden retriever bounded across the muddy field. | The dog went across the field. | A dog moved. | The animal was there. | Precise words (golden retriever, bounded, muddy) paint a clearer picture than vague words (dog, went).
+Which sentence avoids a double negative? | I don't have any money. | I don't have no money. | I haven't got no money. | I don't never have money. | Using two negative words ("don't" and "no") cancels the meaning. Use one negative: "I don't have any money."
+Which sentence uses formal language, the kind used in a report? | Many scientists believe that bees are important for growing food. | Bees are, like, super important. | Bees rock! | Bees are kinda cool, I guess. | Formal writing avoids slang. It uses complete, clear sentences and specific facts.
+Which is a complex sentence? | When the alarm rang, everyone left the building. | Everyone left the building. | The alarm rang, and everyone left. | The alarm rang. | A complex sentence has a main clause and a dependent clause, often starting with a word like "when," "because," or "although."
+Which transition word shows contrast? | however | also | first | for example | "However" signals that the next idea is different from the one before. "Also" adds, "first" orders, and "for example" gives an example.
+Which transition word best shows a result? <i>It rained all week. ___, the soccer game was canceled.</i> | As a result | For instance | Similarly | In addition | The game being canceled was caused by the rain, so "As a result" shows the cause-and-effect link.
+
+# Topic: Vocabulary & Word Study
+What does the Latin root "aud" mean, as in "audience" and "audio"? | hear | see | speak | carry | "Aud" means hear. An audience listens, and audio is sound you hear.
+What does the Latin root "vis" or "vid" mean, as in "vision" and "video"? | see | hear | touch | write | "Vis" and "vid" mean see. Vision is the ability to see.
+What does the Greek root "bio" mean, as in "biology" and "biography"? | life | earth | light | water | "Bio" means life. Biology is the study of life, and a biography is the story of a person's life.
+What does the Greek root "geo" mean, as in "geography" and "geology"? | earth | life | star | time | "Geo" means earth. Geography studies Earth's places, and geology studies Earth's rocks.
+What does the Latin root "rupt" mean, as in "erupt" and "interrupt"? | break or burst | build | carry | write | "Rupt" means break or burst. A volcano erupts, or bursts out, and to interrupt is to break into a conversation.
+What does the Greek root "chron" mean, as in "chronological"? | time | color | sound | order of size | "Chron" means time. Chronological order is time order.
+What does the Latin root "dict" mean, as in "dictionary" and "predict"? | say or speak | look | carry | break | "Dict" means say. To predict is to say what will happen before it does.
+What does the prefix "inter-" mean in "international"? | between | under | above | without | "Inter-" means between. International means between nations.
+What does the prefix "sub-" mean in "submarine"? | under | over | again | before | "Sub-" means under. A submarine travels under the sea.
+What does the prefix "trans-" mean in "transatlantic"? | across | under | before | against | "Trans-" means across. A transatlantic flight goes across the Atlantic Ocean.
+Read the sentence: <i>The hikers were <b>famished</b> after skipping lunch, so they ate everything in their packs.</i> What does "famished" mean? | extremely hungry | very cold | lost | lazy | Skipping lunch and eating everything are clues that "famished" means extremely hungry.
+Read the sentence: <i>The scientist was <b>meticulous</b>; she checked every measurement three times.</i> What does "meticulous" mean? | very careful and precise | careless | in a hurry | forgetful | Checking every measurement three times shows great care, so "meticulous" means very careful.
+Read the sentence: <i>The <b>arid</b> desert had not seen rain in months.</i> What does "arid" mean? | very dry | very wet | crowded | noisy | No rain for months is a clue that "arid" means very dry.
+Which word is a synonym for "reluctant"? | unwilling | eager | happy | quick | Reluctant means not wanting to do something, the same as unwilling.
+Which word is an antonym for "generous"? | selfish | kind | giving | friendly | Generous means happy to give. Its opposite is selfish.
+
+# Topic: Figurative Language
+Which line uses alliteration? | Silly snakes slither slowly south. | The snake moved slowly. | Snakes are reptiles. | I saw a snake today. | Alliteration repeats the same beginning sound in nearby words. Here, the "s" sound repeats.
+Which word is an example of onomatopoeia? | buzz | quiet | blue | happy | Onomatopoeia is a word that sounds like what it means, like buzz, sizzle, or crash.
+In "The stars danced in the night sky," what kind of figurative language is used? | personification | simile | onomatopoeia | alliteration | Stars cannot really dance. Giving them a human action is personification.
+In "Life is a roller coaster," what is being compared? | life and a roller coaster ride, with its ups and downs | two amusement parks | a car and a train | a song and a poem | This metaphor compares life to a roller coaster to show that life has good times and hard times.
+What does the idiom "let the cat out of the bag" mean? | to tell a secret | to free a pet | to go shopping | to clean up | Letting the cat out of the bag means accidentally revealing a secret.
+What does the idiom "the ball is in your court" mean? | It's your turn to decide or act. | You are playing tennis. | You lost the game. | You need a new ball. | When the ball is in your court, the next move is up to you.
+What does the phrase "a blessing in disguise" mean? | something that seemed bad but turned out to be good | a surprise party | a costume | a magic trick | Missing the bus might be a blessing in disguise if you then see a rainbow on the walk home.

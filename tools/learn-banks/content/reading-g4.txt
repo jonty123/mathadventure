@@ -1,0 +1,142 @@
+# Grade 4 Reading Comprehension — original passages and questions.
+# "@passage id | title | genre" starts a passage; its text runs until "@questions".
+# "@standalone" starts questions that carry their own short text.
+# Format: question | correct answer | wrong | wrong | wrong | explanation
+
+@passage g4-eisenhower | The Road Trip That Built the Interstates | Informational
+In the summer of 1919, a young army officer named Dwight Eisenhower joined a convoy of about 80 army trucks. Their mission was to drive from Washington, D.C., to San Francisco, California. The army wanted to find out how quickly it could move soldiers and supplies across the country.
+
+The trip was a disaster. Many roads were just dirt or mud. Trucks sank in sand, slid off muddy roads, and broke down. Wooden bridges cracked under the heavy weight. The trip took 62 days, about two months, to cross the country.
+
+Many years later, during World War II, Eisenhower saw the autobahn, Germany's network of wide, smooth highways. He was impressed by how fast vehicles could travel on it. He remembered his slow trip in 1919 and thought America needed roads like these.
+
+In 1956, Eisenhower was President of the United States. He signed a law that created the Interstate Highway System. Today, more than 48,000 miles of interstate highways connect the country, and a trip that once took two months can be driven in about a week.
+@questions
+What was the purpose of the 1919 army convoy? | to find out how quickly the army could cross the country | to visit friends in California | to build new bridges | to race other trucks | The first paragraph says the army "wanted to find out how quickly it could move soldiers and supplies across the country."
+Why does the author describe the trip as "a disaster"? | Bad roads and broken bridges made the trip slow and difficult. | The trucks were too fast. | The soldiers got lost in a city. | The weather was perfect. | The second paragraph lists problems: mud, sand, breakdowns, and cracked bridges.
+What did Eisenhower see in Germany that gave him an idea? | wide, smooth highways called the autobahn | a fast train | new army trucks | tall bridges made of wood | The third paragraph says Eisenhower saw the autobahn and "thought America needed roads like these."
+How is this passage mainly organized? | in time order (chronological) | as a list of rules | by comparing two animals | as questions and answers | The passage moves from 1919 to World War II to 1956 to today, which is time order.
+Which detail best supports the idea that interstates made travel faster? | A trip that once took two months can be driven in about a week. | The convoy had about 80 trucks. | Eisenhower was an army officer. | Wooden bridges cracked. | Comparing two months to about a week directly shows how much faster travel became.
+What can you infer about Eisenhower? | He learned from his experiences and used them to solve a problem. | He did not like driving. | He never left the United States. | He wanted roads to stay muddy. | Eisenhower remembered the 1919 trip and the autobahn, and later used those lessons to create the interstates.
+
+@passage g4-coral | The Secret Life of Coral | Informational
+At first glance, a coral reef looks like a garden of colorful rocks. But coral is actually alive! Each coral is made of hundreds or thousands of tiny animals called polyps. A polyp is soft and about the size of a pencil eraser or smaller.
+
+Polyps build hard skeletons out of limestone around their soft bodies. Over many years, millions of these skeletons pile up and form a reef. The Great Barrier Reef near Australia is so large it can be seen from space.
+
+Coral gets most of its color and food from tiny algae that live inside the polyps. The algae use sunlight to make food and share it with the coral. In return, the coral gives the algae a safe home. This partnership helps both of them survive.
+
+Today, many reefs are in danger. When ocean water gets too warm, the coral pushes out its algae and turns white. This is called coral bleaching. Without the algae, the coral may starve. Scientists around the world are working to protect reefs and the many fish and animals that depend on them.
+@questions
+What is a polyp? | a tiny, soft animal that is part of a coral | a kind of rock | a fish that lives in reefs | a type of seaweed | The first paragraph says coral is made of "tiny animals called polyps."
+How does a coral reef form? | Polyp skeletons pile up over many years. | Rocks fall into the ocean. | Fish build it with sand. | Waves push shells together in one day. | The second paragraph explains that millions of limestone skeletons "pile up and form a reef."
+How do coral and algae help each other? | The algae share food and the coral gives the algae a home. | The coral eats the algae. | The algae protect the coral from sharks. | They do not help each other. | The third paragraph describes the partnership: food from the algae, a safe home from the coral.
+What causes coral bleaching? | ocean water that is too warm | too many fish | cold winter storms | too much sunlight on land | The last paragraph says bleaching happens "when ocean water gets too warm."
+What does "partnership" mean in the third paragraph? | a relationship where two partners help each other | a fight between two animals | a kind of reef | a type of food | The coral and algae each give the other something, which is a partnership.
+What is the author's main purpose? | to explain what coral is and why reefs need protection | to persuade readers to buy fish | to tell a story about a diver | to give directions to Australia | The passage explains how coral lives and ends with the dangers reefs face.
+
+@passage g4-tryouts | The Tryouts | Literary
+Maya had practiced her free throws every day for a month. She shot baskets in the driveway until the streetlights came on. Now it was the day of basketball tryouts, and her hands were shaking.
+
+When it was her turn, Maya stepped to the line and bounced the ball three times, just like she practiced. She shot. The ball hit the rim and bounced away. She shot again. Another miss. A few kids giggled, and Maya felt her face turn hot.
+
+Coach Rivera walked over. "Take a breath," she said quietly. "Pretend you're in your driveway." Maya closed her eyes and pictured the old hoop with the crooked net. She could almost hear the crickets.
+
+She opened her eyes, bounced the ball three times, and shot. Swish. Then another. Swish. By the end, she had made eight out of ten. The next day, Maya's name was on the team list. She smiled, knowing that all those evenings in the driveway had paid off.
+@questions
+Why were Maya's hands shaking at the start? | She was nervous about tryouts. | She was cold. | She was very hungry. | She had hurt her hands. | It was the day of tryouts, and her shaking hands show nervousness.
+What does "Maya felt her face turn hot" show? | She felt embarrassed. | She had a fever. | She was standing in the sun. | She was angry at the coach. | After missing and hearing giggles, a hot face is a sign of embarrassment.
+What advice did Coach Rivera give? | Take a breath and pretend you're in your driveway. | Shoot harder. | Give up and try next year. | Close your eyes and shoot without looking. | The coach told Maya to breathe and imagine her driveway.
+Why did the coach's advice help? | Picturing the driveway helped Maya feel calm and confident. | The driveway was closer to the hoop. | The coach moved the hoop. | The other kids stopped watching. | Imagining the place where she practiced helped Maya relax and shoot the way she usually did.
+What is the theme of the story? | Hard work and staying calm can help you succeed. | Basketball is the best sport. | Never practice at night. | Coaches are always strict. | Maya's daily practice and her ability to calm down led to making the team.
+How many free throws did Maya make by the end? | eight out of ten | two out of ten | ten out of ten | five out of ten | The story says, "By the end, she had made eight out of ten."
+
+@passage g4-library | Two Kinds of Libraries | Informational
+Long ago, libraries were very different from the ones we visit today. In ancient times, books were copied by hand on scrolls. Libraries were rare and often only open to rich or powerful people.
+
+In the 1800s, things began to change. Many towns started free public libraries that anyone could use. In 1833, the town of Peterborough, New Hampshire, opened what is often called the first free public library in the United States paid for by taxes. Soon, other towns copied the idea.
+
+Today's libraries still lend books, but they offer much more. Visitors can borrow e-books and audiobooks, use computers, join reading clubs, and even check out unusual items like telescopes or cake pans at some libraries.
+
+Some things have not changed. Libraries are still places where people can learn for free. Whether a book is printed on paper or read on a screen, libraries help people find information and discover new stories.
+@questions
+How were books made in ancient times, according to the passage? | They were copied by hand on scrolls. | They were printed by machines. | They were typed on computers. | They were carved in wood. | The first paragraph says books "were copied by hand on scrolls."
+What happened in Peterborough, New Hampshire, in 1833? | It opened what is often called the first free, tax-supported public library in the U.S. | It closed all its libraries. | It printed the first book. | It built a school. | The second paragraph describes Peterborough's library in 1833.
+Which is something modern libraries offer that older libraries did not? | e-books and computers | books | a place to read | librarians | The third paragraph lists e-books, audiobooks, and computers as newer services.
+How does the author show the difference between old and new libraries? | by comparing what libraries were like long ago with today | by telling a story about a dragon | by listing library rules | by giving a recipe | The passage compares libraries in ancient times and the 1800s with libraries today.
+What idea does the last paragraph express? | Libraries are still places where anyone can learn for free. | Paper books are no longer allowed. | Libraries will soon close. | Only adults can use libraries. | The last paragraph explains what has not changed: free learning for everyone.
+In this passage, "rare" most nearly means ___. | not common | very old | very large | expensive | The passage says ancient libraries were rare and open only to a few people, so "rare" means not found often.
+
+@passage g4-lighthouse | The Keeper's Daughter | Literary
+The storm had been raging for two days when Abbie's father rowed to the mainland for supplies. "I'll be back by nightfall," he promised. But the waves grew taller, and his small boat could not return to the island.
+
+Abbie was seventeen. Her mother was sick, and her younger sisters were frightened. The lighthouse lamps had to be lit every night, or ships would crash on the rocks. Abbie climbed the winding stairs, trimmed the wicks, and filled the lamps with oil. All night long, she kept the lights burning.
+
+The storm lasted for weeks. Waves crashed over the island and even flooded the family's home. Abbie moved her family into the lighthouse tower, where they would be safe. Each evening, tired as she was, she climbed the stairs and lit the lamps again.
+
+When her father finally returned, every ship had passed safely. Abbie never once let the light go out. Years later, people still told the story of the brave girl who kept the lighthouse shining.
+@questions
+Why couldn't Abbie's father return to the island? | The waves were too big for his small boat. | He forgot the way. | He decided to stay in town. | The lighthouse was closed. | The story says "the waves grew taller, and his small boat could not return."
+Why was it so important to keep the lamps lit? | Without the light, ships could crash on the rocks. | The family needed light to read. | It kept the house warm. | Her father would be angry. | The second paragraph says the lamps had to be lit "or ships would crash on the rocks."
+Which words best describe Abbie? | brave and responsible | lazy and careless | silly and loud | scared and helpless | Abbie took care of her family and kept the lights burning for weeks, which shows bravery and responsibility.
+Why did Abbie move her family into the tower? | Waves flooded their home, and the tower was safer. | The tower was warmer. | Her sisters wanted to play there. | Her father told her to. | The third paragraph says waves flooded the home, so she moved her family "where they would be safe."
+What does "raging" mean in "The storm had been raging for two days"? | blowing with great force | ending | calm and quiet | moving slowly | Later details about huge waves and flooding show the storm was very strong. "Raging" means violent or powerful.
+What is the main message of the story? | One person's courage can protect many others. | Storms are fun. | Lighthouses are easy to run. | Never row a boat. | Abbie's bravery kept every ship safe, showing how one person can make a big difference.
+
+@passage g4-bees | Busy Bees | Informational
+A honeybee colony is like a busy city. A single hive can hold 20,000 to 60,000 bees, and every bee has a job.
+
+The queen bee is the largest bee in the hive. Her job is to lay eggs, as many as 1,500 in one day! Drone bees are males. Their only job is to mate with a queen. Most of the bees in the hive are worker bees, which are all female.
+
+Worker bees do many different jobs as they grow older. Young workers clean the hive and feed the baby bees. Older workers build wax honeycomb and guard the entrance. The oldest workers fly out to collect nectar and pollen from flowers.
+
+Honeybees even have a way to share directions. When a worker finds a good patch of flowers, she returns to the hive and performs a "waggle dance." The direction and length of her dance tell other bees where to find the flowers. This amazing teamwork keeps the whole colony alive.
+@questions
+What is the queen bee's job? | to lay eggs | to collect nectar | to guard the hive | to make wax | The second paragraph says the queen's "job is to lay eggs."
+Which bees make up most of the hive? | worker bees | drones | queens | baby bees | The passage says, "Most of the bees in the hive are worker bees."
+What do the oldest worker bees do? | fly out to collect nectar and pollen | clean the hive | feed baby bees | lay eggs | The third paragraph says the oldest workers collect nectar and pollen.
+What is the purpose of the waggle dance? | to tell other bees where to find flowers | to scare away predators | to celebrate a new queen | to keep warm | The dance's direction and length "tell other bees where to find the flowers."
+Why does the author compare a hive to a busy city? | Many bees live there, and each one has a job. | Hives have roads and cars. | Bees live in tall buildings. | Cities are full of bees. | A city has many people doing different jobs, just like a hive has many bees with jobs.
+Which detail supports the idea that bees work as a team? | Worker bees share directions to flowers with a dance. | The queen is the largest bee. | Drones are male. | A hive can hold 60,000 bees. | Sharing directions so others can find food is an example of teamwork.
+
+@passage g4-garden | The Community Garden | Literary
+The empty lot on Elm Street had been full of weeds and broken glass for as long as Omar could remember. Most people walked past without looking. But one day, Omar's neighbor, Mrs. Chen, stood in the middle of it with a shovel.
+
+"What are you doing?" Omar asked.
+
+"Planting a garden," she said. "Want to help?"
+
+At first, it was just the two of them pulling weeds and picking up trash. Then Omar's sister joined. The next week, the family from the corner store brought seeds. A retired carpenter built wooden boxes for the plants. Soon, a dozen neighbors were working together on Saturday mornings.
+
+By August, the lot was bursting with tomatoes, beans, sunflowers, and squash. Neighbors who had never spoken before shared recipes and stories. On the last day of summer, they held a picnic in the garden. Omar looked around at all the smiling faces and realized that Mrs. Chen had planted more than vegetables.
+@questions
+What was the empty lot like at the beginning of the story? | full of weeds and broken glass | a beautiful park | a parking lot | a busy store | The first sentence describes the lot as "full of weeds and broken glass."
+Who started the garden? | Mrs. Chen | Omar's sister | the carpenter | the corner store family | Mrs. Chen is the first one in the lot with a shovel, planting a garden.
+How did the garden change over time? | More and more neighbors joined in to help. | It got smaller each week. | It became a parking lot. | Only Omar worked on it. | First two people, then Omar's sister, then other families, and soon a dozen neighbors were helping.
+What does the author mean by "Mrs. Chen had planted more than vegetables"? | The garden also brought the neighbors together as friends. | She planted flowers too. | She planted trees in the street. | She planted seeds in other towns. | The garden helped neighbors meet and become a community, which is more than growing vegetables.
+What is the theme of this story? | Working together can make a community stronger. | Gardening is boring. | Weeds are hard to pull. | Summer is the best season. | Neighbors who worked together changed the lot and became friends.
+Which event happened last? | The neighbors held a picnic in the garden. | Mrs. Chen stood in the lot with a shovel. | The carpenter built wooden boxes. | Omar's sister joined. | The picnic happened "on the last day of summer," at the end of the story.
+
+@passage g4-volcano | Kīlauea: A Volcano That Builds Land | Informational
+On the Big Island of Hawaii, one of the world's most active volcanoes is still building new land. Its name is Kīlauea (kee-low-AY-uh).
+
+Kīlauea is a shield volcano. Instead of exploding violently, it usually lets out rivers of runny lava that flow slowly down its gentle slopes. When the lava reaches the ocean, it cools quickly and hardens into new black rock. Over time, the island grows larger.
+
+Living near Kīlauea can be dangerous. In 2018, lava flows destroyed hundreds of homes. Scientists at the Hawaiian Volcano Observatory watch the volcano closely. They measure earthquakes, gases, and changes in the ground to warn people before an eruption.
+
+For Native Hawaiians, Kīlauea is also a sacred place. In traditional stories, it is the home of Pele, the goddess of volcanoes and fire. Visitors to Hawaiʻi Volcanoes National Park can see steaming craters and learn both the science and the stories of this amazing place.
+@questions
+What kind of volcano is Kīlauea? | a shield volcano | an ice volcano | an underwater-only volcano | a mountain with no lava | The second paragraph says, "Kīlauea is a shield volcano."
+How does Kīlauea build new land? | Lava flows into the ocean and hardens into new rock. | Sand piles up on the beach. | Earthquakes push up mountains. | People build islands with rocks. | When lava reaches the ocean, it "hardens into new black rock," and the island grows.
+How do scientists help keep people safe? | They watch for earthquakes, gases, and ground changes to warn people. | They stop the lava with walls. | They move the island. | They cool the lava with fans. | The third paragraph says scientists measure these signs "to warn people before an eruption."
+Why does the author include the information about Pele? | to show that Kīlauea is important in Native Hawaiian culture | to prove that the volcano is not real | to explain how lava cools | to describe the weather | The last paragraph explains that Kīlauea is a sacred place in Native Hawaiian traditions.
+What happened in 2018? | Lava flows destroyed hundreds of homes. | Kīlauea stopped erupting forever. | A new island was named. | The national park closed for good. | The third paragraph says that in 2018, lava flows destroyed hundreds of homes.
+What does "sacred" most likely mean? | holy or deeply respected | very dangerous | hot | new | The sentence connects Kīlauea to a goddess in traditional stories, so "sacred" means holy or deeply respected.
+
+@standalone
+<i>The ancient Egyptians built the pyramids as tombs for their kings, called pharaohs. The Great Pyramid took about 20 years to build and used more than two million stone blocks.</i><br>Why were the pyramids built? | as tombs for pharaohs | as homes for farmers | as schools | as lighthouses | The paragraph says the pyramids were built "as tombs for their kings, called pharaohs."
+<i>Jamal tiptoed down the stairs, careful to skip the creaky step. He didn't want to wake anyone before he finished wrapping Mom's present.</i><br>Why did Jamal tiptoe? | He wanted to keep his surprise a secret. | His feet hurt. | He was scared of the dark. | He was playing a game. | Jamal didn't want to wake anyone before he finished wrapping the present, so he wanted to keep the surprise.
+<i>Octopuses have three hearts and blue blood. They can also change the color and texture of their skin in less than a second to blend in with rocks or coral.</i><br>What is the main idea of this paragraph? | Octopuses have amazing body features. | Octopuses live in rocks. | Coral is colorful. | Blood can be different colors. | The paragraph lists unusual traits: three hearts, blue blood, and color-changing skin.
+<i>Some people think video games are a waste of time. However, studies show that certain games can improve problem-solving skills and hand-eye coordination.</i><br>What does the word "However" signal? | an idea that contrasts with the first sentence | an example of the first sentence | the end of the paragraph | a list of games | "However" introduces an idea that is different from or opposite to what came before.
+<i>When Grandma stepped off the plane, Isla raced across the airport and threw her arms around her. "I missed you so much!" she cried.</i><br>How does Isla feel about Grandma? | She loves her and is excited to see her. | She is afraid of her. | She is angry with her. | She does not know her. | Racing to hug Grandma and saying "I missed you" show love and excitement.
+<i>The Wright brothers' first flight in 1903 lasted only 12 seconds and covered 120 feet. Less than 70 years later, astronauts flew all the way to the moon.</i><br>What point is the author making? | Flight technology improved very quickly. | The Wright brothers flew to the moon. | Airplanes are slow. | Astronauts were born in 1903. | Comparing a 12-second flight to a trip to the moon less than 70 years later shows rapid progress.

@@ -1,0 +1,54 @@
+# Grade 5 Geography — hand-written questions.
+# Format: question | correct answer | wrong | wrong | wrong | explanation
+
+# Topic: Latitude, Longitude & Time
+Which coordinates name a point exactly on the equator? | 0° latitude | 0° longitude | 90° N latitude | 180° longitude | The equator is the line of 0° latitude. The prime meridian is 0° longitude.
+What is the latitude of the North Pole? | 90° N | 0° | 180° | 45° N | Latitude goes from 0° at the equator to 90° at each pole. The North Pole is 90° N.
+Which line of longitude is on the opposite side of Earth from the prime meridian? | 180° | 90° W | 0° | 45° E | The prime meridian is 0°. Halfway around the world is 180°, near where the International Date Line is drawn.
+A city is at 40° N, 75° W. In which hemispheres is it? | Northern and Western | Southern and Western | Northern and Eastern | Southern and Eastern | "N" means north of the equator, and "W" means west of the prime meridian. (40° N, 75° W is near Philadelphia.)
+Why is the world divided into time zones? | Because Earth rotates, it is daytime in some places and night in others. | Because clocks were invented in different countries. | So every place has the same time. | Because the moon moves. | As Earth spins, the sun rises at different times in different places. Time zones let noon be roughly when the sun is highest.
+How many hours does Earth take to rotate once? | about 24 | 12 | 365 | 7 | Earth spins once on its axis about every 24 hours. Dividing 360° by 24 hours gives 15° of longitude per hour, roughly one time zone.
+When it is 3:00 p.m. in New Hampshire (Eastern Time), what time is it in California (Pacific Time)? | 12:00 noon | 6:00 p.m. | 3:00 p.m. | 9:00 p.m. | Pacific Time is 3 hours behind Eastern Time, so 3:00 p.m. minus 3 hours is 12:00 noon.
+How many main time zones cover the contiguous (lower 48) United States? | 4 | 2 | 6 | 1 | The four are Eastern, Central, Mountain, and Pacific. Alaska and Hawaii have their own time zones too.
+The International Date Line is where ___. | the calendar date changes | the equator meets the prime meridian | all time zones begin at noon | the North Pole is located | Crossing the date line westward, you skip ahead one day. Crossing eastward, you go back one day.
+The Tropic of Cancer and the Tropic of Capricorn mark the area where ___. | the sun can shine directly overhead | it always snows | there are no oceans | there are no people | The tropics lie between about 23.5° N and 23.5° S. Only there can the sun be straight overhead at noon on some days.
+The Arctic Circle is at about ___ latitude. | 66.5° N | 23.5° N | 0° | 45° N | North of the Arctic Circle, at about 66.5° N, there is at least one day each year when the sun never sets and one when it never rises.
+
+# Topic: World Geography
+What is the longest river in the world? | the Nile | the Amazon | the Mississippi | the Yangtze | The Nile in Africa is usually listed as the longest river, about 4,100 miles. The Amazon is close behind and carries the most water.
+Which river carries more water than any other river on Earth? | the Amazon | the Nile | the Mississippi | the Thames | The Amazon in South America carries more water than the next several largest rivers combined.
+What is the tallest mountain on Earth above sea level? | Mount Everest | Denali | Mount Kilimanjaro | Mount Washington | Mount Everest, on the border of Nepal and China in the Himalayas, is about 29,032 feet tall.
+What is the largest hot desert in the world? | the Sahara | the Gobi | the Mojave | the Atacama | The Sahara covers much of northern Africa and is about the size of the United States.
+What is the largest rainforest in the world? | the Amazon rainforest | the Black Forest | the Sahara | the Great Plains | The Amazon rainforest covers much of northern South America, mostly in Brazil. It is home to millions of species.
+Which is the largest country in the world by area? | Russia | Canada | China | the United States | Russia is the largest country, stretching across Europe and Asia. Canada is second.
+Which country has the most people? | India | the United States | Brazil | Russia | India passed China in 2023 as the country with the most people. Each has more than 1.4 billion people.
+On which continent is Egypt? | Africa | Asia | Europe | South America | Egypt is in the northeast corner of Africa. The Nile River flows through it.
+On which continent is Brazil? | South America | Africa | North America | Europe | Brazil is the largest country in South America.
+On which continent is Japan? | Asia | Europe | Australia | Africa | Japan is an island country off the east coast of Asia, in the Pacific Ocean.
+Which mountain range is the longest on land in the world? | the Andes | the Alps | the Himalayas | the Appalachians | The Andes run about 4,300 miles down the west side of South America.
+Which mountain range includes Mount Everest? | the Himalayas | the Alps | the Andes | the Rockies | The Himalayas in Asia formed as India's tectonic plate pushed into Asia. They hold the world's highest peaks.
+The Panama Canal connects which two oceans? | the Atlantic and Pacific | the Atlantic and Indian | the Pacific and Arctic | the Indian and Southern | The canal cuts across Panama so ships don't have to sail all the way around South America.
+Which is the largest island in the world (not counting Australia, a continent)? | Greenland | Madagascar | Hawaii | Iceland | Greenland is the largest island. Australia is larger but is counted as a continent.
+Which sea lies between Europe and Africa? | the Mediterranean Sea | the Caribbean Sea | the Red Sea | the Bering Sea | The Mediterranean Sea is almost surrounded by land: Europe to the north, Africa to the south, and Asia to the east.
+What is the capital of Canada? | Ottawa | Toronto | Montreal | Vancouver | Ottawa, in the province of Ontario, is Canada's capital. Toronto is the largest city.
+What is the capital of Mexico? | Mexico City | Cancún | Tijuana | Guadalajara | Mexico City is the capital and one of the largest cities in the world.
+What is the capital of the United Kingdom? | London | Paris | Dublin | Edinburgh | London is the capital of the United Kingdom. Paris is the capital of France.
+
+# Topic: Climate & Environment
+Why is it colder at the top of a mountain than at its base? | Air gets thinner and colder as elevation increases. | The top is closer to the moon. | Mountains make their own snow machines. | The sun does not reach mountaintops. | Air is thinner higher up and holds less heat. That is why tall mountains can have snow even in summer.
+A climate zone near the equator that is hot and wet all year is a ___. | tropical climate | polar climate | desert climate | tundra | Tropical climates get direct sun and lots of rain. Rainforests grow there.
+Which climate is cold all year, with ice and snow? | polar | tropical | Mediterranean | humid subtropical | Polar climates are near the poles, where sunlight is weakest. Antarctica and much of Greenland have polar climates.
+A treeless, frozen plain in the far north is called a ___. | tundra | rainforest | savanna | swamp | In the tundra, the ground below the surface stays frozen (permafrost), so trees cannot grow. Small plants, mosses, and lichens grow there.
+A grassland with scattered trees, like in parts of Africa, is called a ___. | savanna | tundra | glacier | rainforest | Savannas have warm temperatures and a wet and a dry season. Lions, zebras, and elephants live on African savannas.
+How do oceans affect the climate of places near the coast? | They keep temperatures milder, warmer in winter and cooler in summer. | They make coasts the hottest places. | They have no effect. | They make coasts the coldest places. | Water heats up and cools down slowly, so coastal areas usually have milder temperatures than places far inland.
+How did people adapt to living in the cold Arctic? | by wearing warm furs and building shelters to keep in heat | by wearing shorts | by growing bananas | by building homes from palm leaves | Arctic peoples such as the Inuit used animal furs, skins, and snow houses or sod houses to stay warm.
+What is one way people have changed Earth's environment? | building cities and cutting down forests | changing the number of continents | moving the North Pole | stopping the tides | Building, farming, and burning fuels change land, air, and water. People can also protect environments with parks and conservation.
+Why are rainforests important to the whole planet? | Their plants make oxygen and they hold many species. | They are the coldest places. | They stop earthquakes. | They make the oceans salty. | Rainforests have more kinds of plants and animals than anywhere else and play a big role in Earth's air and climate.
+
+# Topic: Human Geography
+Why do many people move from rural areas to cities? | to find jobs, schools, and services | to find more open land | because cities are quieter | to grow more crops | Cities have more businesses, jobs, hospitals, and schools, which attract people from the countryside.
+The movement of people from one place to another to live is called ___. | migration | erosion | rotation | precipitation | Migration can happen within a country or between countries, for jobs, safety, family, or a better life.
+The number of people living in a certain area is called the ___. | population density | elevation | latitude | climate | Population density compares how many people live in an area. Cities have high density; deserts and tundras have low density.
+A good or idea spreading from one culture to another is called ___. | cultural diffusion | erosion | condensation | migration of birds | Foods like pizza and tacos, sports, and music spread around the world. This sharing is cultural diffusion.
+What do we call a region's way of life, including its language, food, beliefs, and customs? | culture | climate | landform | latitude | Culture is the shared way of life of a group of people.
+Why did many early cities in the world grow up along rivers like the Nile and the Tigris and Euphrates? | Rivers gave water for crops and a way to travel and trade. | Rivers kept enemies away completely. | Rivers made the land a desert. | There was no other land. | River valleys had fertile soil from floods and fresh water, so farming communities grew into the world's first cities.

@@ -1,0 +1,158 @@
+# Grade 3 Reading Comprehension — original passages and questions.
+# "@passage id | title | genre" starts a passage; its text runs until "@questions".
+# Question lines after it belong to that passage until the next @passage. "@standalone" starts questions that carry their own short text.
+# Format: question | correct answer | wrong | wrong | wrong | explanation
+
+@passage g3-interstates | How Interstates Get Their Numbers | Informational
+Have you ever wondered why a highway is called I-95 or I-90? The numbers are not random. They follow a simple pattern that helps drivers know which way a road goes.
+
+Interstate highways with odd numbers, like 5, 35, or 95, run mostly north and south. The smallest odd numbers are in the west. I-5 runs along the Pacific coast, and I-95 runs along the Atlantic coast in the east.
+
+Interstate highways with even numbers, like 10, 40, or 90, run mostly east and west. The smallest even numbers are in the south. I-10 crosses the southern states, while I-90 crosses the northern states, from Seattle all the way to Boston.
+
+Some interstates have three numbers, like I-293 in Manchester, New Hampshire. The last two numbers tell you which main highway it connects to. I-293 connects to I-93. So the next time you take a road trip, look at the signs. The numbers are like a secret map!
+@questions
+What is the main idea of this passage? | Interstate numbers follow a pattern that tells which way the roads go. | I-95 is the longest road in America. | Driving on highways is fun. | Manchester has many roads. | Every paragraph explains part of the numbering pattern, so the main idea is that the numbers follow a pattern.
+Which way do highways with odd numbers mostly run? | north and south | east and west | in circles | only in cities | The second paragraph says interstates with odd numbers "run mostly north and south."
+According to the passage, where are the smallest even-numbered interstates? | in the south | in the north | in the west | in the east | The third paragraph says, "The smallest even numbers are in the south."
+Which highway does I-293 connect to? | I-93 | I-95 | I-90 | I-29 | The last two numbers of a three-digit interstate tell the main highway it connects to. The last two digits of 293 are 93.
+Why does the author say the numbers are "like a secret map"? | The numbers give clues about where the roads go. | The numbers are written in code. | Maps are hidden on the signs. | Only spies can read the signs. | The author means that once you know the pattern, the numbers tell you the direction of a road, just like a map would.
+Which interstate would you expect to find in the far west of the country? | I-5 | I-95 | I-91 | I-93 | Odd-numbered roads get bigger from west to east, so a small odd number like 5 is in the far west.
+
+@passage g3-maple | Grandpa's Sugar House | Literary
+Every March, Nora helped Grandpa in his sugar house in the woods of New Hampshire. The snow was still deep, but the days were getting warmer. "Warm days and cold nights make the sap run," Grandpa said.
+
+Together they walked from tree to tree, checking the metal buckets that hung on the maple trees. Drip, drip, drip went the clear sap. Nora tasted a drop. It was only a little bit sweet, like water with a whisper of sugar.
+
+Back in the sugar house, Grandpa poured the sap into a wide, flat pan over a roaring fire. Steam filled the air and fogged Nora's glasses. "It takes about forty buckets of sap to make one bucket of syrup," Grandpa explained. "We boil away the water, and the sweet part stays."
+
+Hours later, the sap had turned thick and golden. Grandpa poured a little on a plate of clean snow, and it hardened into a chewy candy. Nora took a bite and grinned. "All that work was worth it," she said.
+@questions
+In what season does this story take place? | late winter, in March | summer | fall | the middle of July | The story says "Every March" and the snow is still deep, which is late winter.
+What did the sap taste like at first? | only a little sweet | very salty | sour | like chocolate | The passage says the sap was "only a little bit sweet, like water with a whisper of sugar."
+Why did Grandpa boil the sap? | to boil away the water so the sweet part stays | to make it cold | to clean the buckets | to melt the snow | Grandpa explains, "We boil away the water, and the sweet part stays."
+What does "fogged" mean in "Steam filled the air and fogged Nora's glasses"? | covered with a cloudy mist | broke | cleaned | made bigger | Steam is warm water vapor. When it touches glasses, it makes them cloudy and hard to see through.
+How does Nora feel at the end of the story? | happy and proud | angry | bored | scared | Nora grins and says the work was worth it, which shows she is happy and proud.
+Which detail shows that making syrup takes a lot of sap? | It takes about forty buckets of sap to make one bucket of syrup. | The snow was still deep. | Nora tasted a drop. | Steam filled the air. | The forty-to-one comparison shows that a lot of sap is needed for a little syrup.
+
+@passage g3-beavers | Beavers: Nature's Builders | Informational
+Beavers are some of the best builders in the animal world. These furry animals live in ponds and streams across North America, including in New Hampshire.
+
+A beaver's front teeth never stop growing. The teeth are orange because they contain iron, which makes them very strong. Beavers use them to chew through tree trunks. A beaver can cut down a small tree in just a few minutes!
+
+Beavers use sticks, logs, and mud to build dams across streams. The dam blocks the water and makes a deep, calm pond. In the middle of the pond, beavers build a home called a lodge. The entrance to the lodge is underwater, which keeps out predators like coyotes.
+
+Beaver ponds help other animals too. Frogs, ducks, fish, and moose all use the ponds for food and shelter. That is why scientists call beavers "ecosystem engineers." By building their homes, they change the land for many other living things.
+@questions
+Why are a beaver's teeth orange? | They contain iron, which makes them strong. | Beavers eat carrots. | They are painted. | They are dirty from the mud. | The passage says the teeth "are orange because they contain iron."
+Why is the entrance to a beaver lodge underwater? | to keep out predators | to keep the lodge warm | so the beaver can catch fish | because beavers cannot walk | The passage says the underwater entrance "keeps out predators like coyotes."
+What does a beaver dam do? | blocks the water and makes a deep pond | dries up the stream | makes the stream flow faster | turns the water into ice | The dam "blocks the water and makes a deep, calm pond."
+What does "engineers" mean in this passage? | builders who design and change things | animals that eat fish | people who drive trains | scientists who study stars | Engineers design and build things. Beavers are called engineers because their dams change the land.
+What is the main idea of the last paragraph? | Beaver ponds help many other animals. | Beavers eat frogs. | Moose are bigger than beavers. | Scientists study ponds. | The last paragraph explains how frogs, ducks, fish, and moose all use beaver ponds.
+Which sentence is a fact, not an opinion? | Beavers build dams with sticks, logs, and mud. | Beavers are the cutest animals. | Everyone should love beavers. | Beaver ponds are the prettiest ponds. | A fact can be proven true. Words like "cutest" and "prettiest" show opinions.
+
+@passage g3-race | The Downhill Derby | Literary
+Theo had worked on his wooden race car for three weeks. He sanded the wheels until they spun without a sound, and he painted a bright red stripe down the middle. He named it the Rocket.
+
+On race day, the cars lined up at the top of the long hill. Theo's best friend, Kai, was in the lane next to him. Kai's car was blue and shiny. "Good luck," Kai said. Theo's stomach felt full of butterflies.
+
+The flag dropped, and the cars rolled down the hill. The Rocket zoomed ahead! But halfway down, one of its wheels wobbled and came loose. The Rocket slowed and drifted to the side. Kai's car crossed the finish line first.
+
+Theo looked at the loose wheel and sighed. Then Kai ran over. "Your car was so fast at the start!" he said. "Want to fix it together for next year's race?" Theo smiled. Maybe losing wasn't so bad when you had a good friend.
+@questions
+How long did Theo work on his car? | three weeks | one day | three hours | a whole year | The first sentence says Theo "had worked on his wooden race car for three weeks."
+What does "his stomach felt full of butterflies" mean? | He felt nervous. | He was very hungry. | He ate butterflies. | He felt sick from candy. | "Butterflies in your stomach" is an idiom that means feeling nervous.
+Why did the Rocket slow down? | One of its wheels came loose. | It ran out of gas. | Kai pushed it. | The hill was too flat. | The story says a wheel "wobbled and came loose," and then the Rocket slowed.
+How does Kai show that he is a good friend? | He compliments Theo's car and offers to help fix it. | He laughs at Theo. | He takes Theo's car. | He leaves without talking. | Kai says the Rocket was fast and offers to fix it together, which is kind.
+What lesson does Theo learn? | Friendship matters more than winning. | Always paint your car red. | Never enter a race. | Blue cars are faster. | At the end Theo thinks "losing wasn't so bad when you had a good friend."
+What happened right after the flag dropped? | The cars rolled down the hill. | Kai crossed the finish line. | A wheel came loose. | Theo painted his car. | The story says, "The flag dropped, and the cars rolled down the hill." The other events came later or earlier.
+
+@passage g3-monarch | The Monarch's Long Trip | Informational
+Each fall, millions of orange and black monarch butterflies begin an amazing journey. They fly from the northern United States and Canada all the way to the mountains of central Mexico. Some fly almost 3,000 miles!
+
+Monarchs cannot survive cold winters. In Mexico, they gather by the millions on fir trees, where the weather is cool but not freezing. They rest there until spring.
+
+The trip north in spring is different. No single butterfly makes the whole trip back. Instead, monarchs lay eggs along the way, and their children and grandchildren keep flying north. It takes several generations to reach Canada again.
+
+Monarch caterpillars only eat one kind of plant: milkweed. Without milkweed, monarchs cannot survive. Many people now plant milkweed in their gardens to help these special butterflies.
+@questions
+Where do monarchs go for the winter? | the mountains of central Mexico | Canada | the Arctic | Florida beaches | The first paragraph says they fly "to the mountains of central Mexico."
+Why do monarchs fly south? | They cannot survive cold winters. | They want to see the ocean. | They are following birds. | They need to find sand. | The second paragraph says, "Monarchs cannot survive cold winters."
+How is the trip north different from the trip south? | It takes several generations to finish the trip north. | Monarchs fly backward. | The trip north is shorter. | Monarchs ride on birds. | No single butterfly makes the whole trip north; their children and grandchildren keep going.
+What is the only plant monarch caterpillars eat? | milkweed | maple leaves | grass | roses | The last paragraph says monarch caterpillars "only eat one kind of plant: milkweed."
+What is the author's purpose? | to inform readers about monarch butterflies | to tell a funny story | to sell butterflies | to explain how to fly a plane | The passage gives facts about monarchs, so its purpose is to inform.
+What is one way people can help monarchs? | plant milkweed | cut down fir trees | catch them in nets | spray gardens | The passage says, "Many people now plant milkweed in their gardens to help these special butterflies."
+
+@passage g3-snowfort | The Snow Fort | Literary
+The snow had fallen all night, and by morning the backyard was a white sea. Ruby and her little brother Max pulled on their boots and raced outside.
+
+"Let's build the biggest snow fort ever!" Ruby shouted. She started rolling a giant snowball, but it grew so heavy she couldn't push it. Max tried to help, but he was too small to make a difference.
+
+Ruby sat in the snow, frustrated. Then Max had an idea. "What if we make lots of little snow bricks?" He packed snow into his sand bucket and turned it over. Out came a perfect square block.
+
+Ruby's eyes lit up. They took turns filling the bucket, and Ruby stacked the bricks into walls. By lunchtime, they had a fort with a doorway and a window. Ruby put her arm around Max. "Your idea saved the day," she said.
+@questions
+Why couldn't Ruby push the giant snowball? | It became too heavy. | It melted. | Max took it. | It rolled away. | The story says the snowball "grew so heavy she couldn't push it."
+What does "the backyard was a white sea" mean? | The yard was completely covered in snow. | The yard was flooded. | The yard was painted white. | There were boats in the yard. | The author compares the snowy yard to a sea to show it was covered everywhere with snow. This is a metaphor.
+How did Ruby feel when she sat in the snow? | frustrated | proud | sleepy | silly | The story uses the word "frustrated" to describe Ruby when her plan did not work.
+What was Max's idea? | to make small snow bricks with a bucket | to give up | to build a snowman | to go inside for cocoa | Max packed snow into his sand bucket to make square snow bricks.
+What is the theme of this story? | Working together and listening to others' ideas can solve problems. | Big snowballs are best. | Little brothers are annoying. | Snow is cold. | Ruby's plan failed until she tried Max's idea and they worked together.
+How did Ruby's feelings change from the middle to the end? | from frustrated to happy | from happy to sad | from proud to angry | from bored to sleepy | Ruby is frustrated when her snowball fails, but happy and thankful at the end.
+
+@passage g3-leaves | Why Leaves Change Color | Informational
+In the fall, New Hampshire's forests turn red, orange, and yellow. People drive from all over the world to see them. But why do leaves change color?
+
+During spring and summer, leaves are full of a green material called chlorophyll. Chlorophyll helps the tree use sunlight to make food. There is so much green chlorophyll that it hides the other colors in the leaf.
+
+When fall arrives, the days get shorter and cooler. Trees stop making chlorophyll. As the green fades, the yellow and orange colors that were hiding all along begin to show. Some trees, like red maples, also make new red colors in the fall.
+
+Finally, the leaves dry up and fall to the ground. The tree rests through the winter. In spring, new green leaves will grow, and the cycle will start again.
+@questions
+What is chlorophyll? | a green material that helps trees make food | a red paint | a kind of bug | a type of tree | The second paragraph explains that chlorophyll is green and "helps the tree use sunlight to make food."
+Why can't we see yellow and orange in summer leaves? | The green chlorophyll hides them. | They are not in the leaf yet. | It is too sunny. | They only come in winter. | The passage says the green chlorophyll "hides the other colors in the leaf."
+What causes trees to stop making chlorophyll? | shorter, cooler days | more rain | hungry animals | strong winds | The third paragraph says when the days get shorter and cooler, trees stop making chlorophyll.
+How is the passage organized? | It explains causes and effects in time order through the seasons. | It compares two different trees. | It tells a story about a girl. | It lists rules for hiking. | The passage moves from summer to fall to winter to spring, explaining what causes each change.
+Which word in the last paragraph shows that the process repeats? | cycle | rests | winter | ground | A cycle is something that happens again and again, in the same order.
+Which trees make new red colors in the fall, according to the passage? | red maples | pine trees | palm trees | apple trees | The passage says, "Some trees, like red maples, also make new red colors in the fall."
+
+@passage g3-pancakes | The Pancake Plan | Literary
+Leo wanted to surprise his mom on her birthday. "I'll make pancakes!" he whispered to his dad on Saturday morning. Dad nodded and handed him an apron.
+
+Leo read the recipe carefully. He measured one cup of flour, cracked two eggs, and poured in the milk. He stirred until the lumps disappeared. Dad helped him heat the pan, because the stove was hot.
+
+The first pancake came out lumpy and too dark. Leo frowned. "Don't worry," Dad said. "The first pancake is always for practice." The next one was golden and round. So was the next, and the next.
+
+When Mom came downstairs, the table was set with a tall stack of pancakes, a bowl of blueberries, and a card that said "Happy Birthday!" in Leo's best handwriting. Mom gave Leo a huge hug. "This is the best birthday breakfast ever," she said.
+@questions
+Why did Leo make pancakes? | to surprise his mom on her birthday | because he was very hungry | for a school project | because Dad asked him to | The first sentence says Leo "wanted to surprise his mom on her birthday."
+Why did Dad help Leo heat the pan? | because the stove was hot | because Leo could not read | because Mom was watching | because Leo was too tall | The story says Dad helped heat the pan "because the stove was hot," which keeps Leo safe.
+What happened to the first pancake? | It came out lumpy and too dark. | It was perfect. | It fell on the floor. | The dog ate it. | The story says, "The first pancake came out lumpy and too dark."
+What did Dad mean by "The first pancake is always for practice"? | It's normal for the first try not to be perfect. | Never eat the first pancake. | Pancakes are only for practice. | Leo should stop cooking. | Dad was telling Leo that first tries are often not perfect, so he should keep going.
+Which word best describes Leo? | thoughtful | lazy | rude | sleepy | Leo plans a birthday surprise and works hard to make it nice, which shows he is thoughtful.
+What happened last in the story? | Mom hugged Leo. | Leo cracked two eggs. | Leo read the recipe. | The first pancake came out dark. | The hug happens at the very end, after Mom sees the breakfast.
+
+@passage g3-mtwashington | The Windiest Mountain | Informational
+Mount Washington is the tallest mountain in New Hampshire and in the whole northeastern United States. It rises 6,288 feet above sea level. On a clear day, you can see four states and even the Atlantic Ocean from the top.
+
+But clear days are rare. The summit is famous for terrible weather. Fog covers the top on most days of the year. In winter, temperatures can drop far below zero, and snow can fall in any month, even in summer!
+
+Mount Washington is also very windy. In 1934, scientists at the weather station on the summit measured a wind gust of 231 miles per hour. For many years it was the fastest wind ever recorded on Earth.
+
+Why is the weather so wild? The mountain is tall, and it sits where several storm paths meet. Today, scientists at the Mount Washington Observatory still study the weather there every day.
+@questions
+How tall is Mount Washington? | 6,288 feet | 231 feet | 1,934 feet | 3,000 feet | The first paragraph says the mountain "rises 6,288 feet above sea level."
+What happened on Mount Washington in 1934? | Scientists measured a 231 mile-per-hour wind gust. | The mountain was discovered. | It snowed for the first time. | A road was built to the top. | The third paragraph tells about the record wind gust measured in 1934.
+What does "rare" mean in "But clear days are rare"? | not common | very hot | very common | windy | The next sentences say fog covers the top most days, so clear days do not happen often. "Rare" means not common.
+Which is one reason the weather is so wild, according to the passage? | The mountain sits where several storm paths meet. | The mountain is near the equator. | The mountain is made of ice. | The mountain is short. | The last paragraph says the mountain "sits where several storm paths meet."
+What is the main idea of the passage? | Mount Washington has extreme and dangerous weather. | Mount Washington is a good place for a picnic. | The Atlantic Ocean is cold. | Scientists like snow. | Most of the passage describes fog, cold, snow, and record winds, so it is about the mountain's extreme weather.
+What can you see from the top on a clear day? | four states and the Atlantic Ocean | the Pacific Ocean | Mexico | the moon up close | The first paragraph says you can see four states and the Atlantic Ocean.
+
+@standalone
+<i>Kai's soccer team lost the game 3 to 1. Kai's shoulders drooped as he walked off the field, and he didn't say a word on the ride home.</i><br>How does Kai feel? | sad and disappointed | excited | silly | proud | Drooping shoulders and silence are clues that Kai feels sad about losing.
+<i>The sky turned dark gray. The wind began to blow, and people on the beach quickly packed their towels.</i><br>What will most likely happen next? | It will start to rain or storm. | The sun will get hotter. | People will go swimming. | It will become night right away. | Dark clouds, wind, and people packing up are clues that a storm is coming.
+<i>Penguins are birds, but they cannot fly. Instead, their wings work like flippers, helping them swim fast through icy water.</i><br>How do penguins use their wings? | to swim | to fly high | to dig | to keep their eggs warm | The paragraph says penguin wings "work like flippers, helping them swim."
+<i>Zoe forgot her lunch at home. Her friend Hana broke her sandwich in half and gave one piece to Zoe.</i><br>Which word best describes Hana? | generous | selfish | lazy | shy | Hana shares her food with a friend, which shows she is generous.
+<i>First, Ben put on his helmet. Next, he checked the air in his tires. Then he rode to his friend's house.</i><br>What did Ben do right after putting on his helmet? | checked the air in his tires | rode to his friend's house | ate breakfast | fixed his chain | The words "First" and "Next" show the order. Right after the helmet, he checked his tires.
+<i>The old lighthouse stood on the rocky point. For more than one hundred years, its bright beam had warned ships to stay away from the dangerous rocks.</i><br>What was the lighthouse's job? | to warn ships about the rocks | to light up the town | to be a home for birds | to help planes land | The paragraph says the beam "warned ships to stay away from the dangerous rocks."
+<i>Sloths move so slowly that tiny green plants called algae grow on their fur. The green color helps them hide in the trees.</i><br>How do the algae help sloths? | They help sloths hide in the trees. | They make sloths move faster. | They keep sloths warm. | They feed baby birds. | The paragraph says the green color "helps them hide in the trees."
+<i>"I can't find my homework anywhere!" cried Lily. She looked under her bed, in her backpack, and behind the couch.</i><br>What is Lily's problem? | She cannot find her homework. | She lost her dog. | Her couch is broken. | She forgot how to read. | Lily says she can't find her homework and searches several places for it.
