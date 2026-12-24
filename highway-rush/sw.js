@@ -8,7 +8,7 @@
  * VERSION too (any new value) so devices download the new copies the next
  * time they are online.
  */
-const VERSION = 'v-065f8e1433';
+const VERSION = 'v-2236ab09ef';
 const CACHE = 'hr-offline-' + VERSION;
 const FILES = [
   'index.html',
